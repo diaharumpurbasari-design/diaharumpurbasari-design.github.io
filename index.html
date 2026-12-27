@@ -52,10 +52,7 @@
 
       <div class="fs-env-caption">
         <span class="fs-env-kicker" data-i18n="introKicker">Ada surat spesial buatmu!</span>
-        <span class="fs-env-hint">
-          <span data-i18n="introHint">Ketuk amplop untuk membuka</span>
-          <svg class="ui-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5B4233" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 6 L12 13 L2 6"/></svg>
-        </span>
+        <span class="fs-env-hint" data-i18n="introHint">Ketuk amplop untuk membuka</span>
       </div>
     </div>
   </div>
@@ -111,22 +108,25 @@
         <span id="envelope-name-tag" class="envelope-name-tag">untukmu</span>
       </button>
 
-      <!-- Opened Letter Paper (Revealed on Click!) -->
+      <!-- Opened Letter Paper (Symmetrical & Highlighted!) -->
       <article id="letter-paper" class="opened-letter-card" hidden>
-        <div class="letter-lace-border" aria-hidden="true"></div>
         <span class="letter-kicker" data-i18n="letterHeader">UNTUKMU YANG SEDANG BERKUNJUNG</span>
         <p id="letter-body-p1" data-i18n="letterBody1">
-          Hai! Terima kasih sudah mampir. Saat ini aku sedang terbuka untuk kesempatan magang (internship), proyek kolaborasi, maupun eksplorasi.
+          Hai! Terima kasih sudah mampir. Saat ini aku sedang terbuka untuk kesempatan <span class="hl-rose">magang (internship)</span>, <span class="hl-blue">proyek kolaborasi</span>, maupun <span class="hl-sage">eksplorasi</span>.
         </p>
         <p data-i18n="letterBody2">
-          Kalau kamu tertarik berdiskusi atau bekerja sama, jangan ragu hubungi aku lewat media sosial atau email di bawah ini ya:
+          Kalau kamu tertarik berdiskusi atau bekerja sama, jangan ragu hubungi aku lewat <span class="hl-caramel">media sosial</span> atau email di bawah ini ya:
         </p>
         <a href="mailto:diaharum.purbasari@gmail.com" class="letter-email-link">diaharum.purbasari@gmail.com</a>
         <p class="letter-closing">
           <span data-i18n="letterThanks">Terima kasih banyak!</span><br />
           <span class="letter-sign-row">
             <strong data-i18n="letterSign">— Salam hangat, Harum</strong>
-            <svg class="ui-ico" viewBox="0 0 28 32" width="17" height="20" aria-hidden="true"><path d="M14 16 V30" stroke="#7A9C7A" stroke-width="2.6" stroke-linecap="round"/><path d="M7 11 C7 4 11 1 14 7 C17 1 21 4 21 11 C21 16 17 18 14 18 C11 18 7 16 7 11 Z" fill="#FADADD" stroke="#9E475B" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <svg class="ui-ico" viewBox="0 0 36 44" width="20" height="24" aria-hidden="true">
+              <path d="M18 22 V42" stroke="#7A9C7A" stroke-width="3" stroke-linecap="round"/>
+              <path d="M18 35 C10 31 6 25 8 21 C12 23 15 27 18 33 Z" fill="#D4E2D4" stroke="#5B4233" stroke-width="1.6"/>
+              <path d="M9 14 C9 6 14 2 18 10 C22 2 27 6 27 14 C27 21 22 24 18 24 C14 24 9 21 9 14 Z" fill="#FADADD" stroke="#5B4233" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
           </span>
         </p>
       </article>
@@ -139,10 +139,11 @@
   <header class="navbar-outer">
     <nav class="navbar-pill" aria-label="Navigasi Utama">
       <a href="#home" class="nav-brand">
-        <span class="nav-brand-bow" aria-hidden="true">
-          <svg viewBox="0 0 28 20" width="22" height="16">
-            <path d="M14 9 C8 1 1 5 3 13 C4 17 10 15 14 10 C18 15 24 17 25 13 C27 5 20 1 14 9 Z" fill="#FADADD" stroke="#5B4233" stroke-width="1.8" stroke-linejoin="round"/>
-            <circle cx="14" cy="10" r="2.8" fill="#FFFDFB" stroke="#5B4233" stroke-width="1.6"/>
+        <span class="nav-brand-flower" aria-hidden="true">
+          <svg viewBox="0 0 36 44" width="20" height="24">
+            <path d="M18 22 V42" stroke="#7A9C7A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M18 35 C10 31 6 25 8 21 C12 23 15 27 18 33 Z" fill="#D4E2D4" stroke="#5B4233" stroke-width="1.6"/>
+            <path d="M9 14 C9 6 14 2 18 10 C22 2 27 6 27 14 C27 21 22 24 18 24 C14 24 9 21 9 14 Z" fill="#FADADD" stroke="#5B4233" stroke-width="1.8" stroke-linejoin="round"/>
           </svg>
         </span>
         <span>Harum</span>
@@ -168,7 +169,7 @@
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#5B4233" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 6 L12 13 L2 6"/></svg>
         </button>
         <a href="#contact" class="btn-nav-cta">
-          <span data-i18n="navCta">Yuk Terhubung</span>
+          <span data-i18n="navCta">Hubungi Aku</span>
           <svg class="ui-ico" viewBox="0 0 24 24" width="13" height="13" fill="#D96B84" stroke="#9E475B" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7.5-4.8-9.5-9C.8 8.3 3.2 4.5 7 4.5c2 0 3.7 1.1 5 2.8 1.3-1.7 3-2.8 5-2.8 3.8 0 6.2 3.8 4.5 7.5-2 4.2-9.5 9-9.5 9z"/></svg>
         </a>
         <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Buka menu">☰</button>
@@ -188,30 +189,43 @@
   <main>
     <!-- ==================== 1. HOME / HERO ==================== -->
     <section id="home" class="hero-section">
-      <!-- Cute Decorative Scrapbook Stickers (New Sticker Set — NO strawberries, NO emojis!) -->
+      <!-- Hand-drawn Aesthetic Pastel SVGs ONLY: Tulips, Hearts & Sparkle Stars (Scattered Cleanly!) -->
       <div class="deco-layer" aria-hidden="true">
-        <img src="assets/stiker/3.png" alt="" class="stiker-deco st-butterfly" />
-        <img src="assets/stiker/10.png" alt="" class="stiker-deco st-yellow-bf" />
-        <img src="assets/stiker/11.png" alt="" class="stiker-deco st-pink-sparkle" />
-        <img src="assets/stiker/12.png" alt="" class="stiker-deco st-blue-flowers" />
-        <img src="assets/stiker/13.png" alt="" class="stiker-deco st-gold-stars" />
-        <span class="deco-svg d-cloud">
-          <svg viewBox="0 0 64 38" width="58" height="34">
-            <path d="M16 32 H48 C56 32 60 27 58 21 C57 16 52 13 47 14 C44 6 35 3 28 7 C22 10 19 15 19 19 C12 18 7 22 8 27 C9 30 12 32 16 32 Z" fill="#D6E6F2" stroke="#5B4233" stroke-width="2" stroke-linejoin="round"/>
-          </svg>
+        <!-- Tulips -->
+        <span class="deco-svg d-tulip-1">
+          <svg viewBox="0 0 36 44" width="32" height="40"><path d="M18 22 V42" stroke="#7A9C7A" stroke-width="3" stroke-linecap="round"/><path d="M18 35 C10 31 6 25 8 21 C12 23 15 27 18 33 Z" fill="#D4E2D4" stroke="#5B4233" stroke-width="1.6"/><path d="M9 14 C9 6 14 2 18 10 C22 2 27 6 27 14 C27 21 22 24 18 24 C14 24 9 21 9 14 Z" fill="#FADADD" stroke="#5B4233" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </span>
-        <span class="deco-svg d-tulip">
-          <svg viewBox="0 0 36 44" width="32" height="40">
-            <path d="M18 22 V42" stroke="#7A9C7A" stroke-width="3" stroke-linecap="round"/>
-            <path d="M18 35 C10 31 6 25 8 21 C12 23 15 27 18 33 Z" fill="#D4E2D4" stroke="#5B4233" stroke-width="1.6"/>
-            <path d="M9 14 C9 6 14 2 18 10 C22 2 27 6 27 14 C27 21 22 24 18 24 C14 24 9 21 9 14 Z" fill="#FADADD" stroke="#5B4233" stroke-width="1.8" stroke-linejoin="round"/>
-          </svg>
+        <span class="deco-svg d-tulip-2">
+          <svg viewBox="0 0 36 44" width="28" height="35"><path d="M18 22 V42" stroke="#7A9C7A" stroke-width="3" stroke-linecap="round"/><path d="M18 34 C26 30 30 24 28 20 C24 22 21 26 18 32 Z" fill="#D4E2D4" stroke="#5B4233" stroke-width="1.6"/><path d="M9 14 C9 6 14 2 18 10 C22 2 27 6 27 14 C27 21 22 24 18 24 C14 24 9 21 9 14 Z" fill="#FFF3B0" stroke="#5B4233" stroke-width="1.8" stroke-linejoin="round"/></svg>
         </span>
-        <span class="deco-svg d-leaf">
-          <svg viewBox="0 0 32 32" width="26" height="26">
-            <path d="M6 26 C6 12 16 4 26 6 C28 16 20 26 6 26 Z" fill="#D4E2D4" stroke="#5B4233" stroke-width="1.8" stroke-linejoin="round"/>
-            <path d="M7 25 L20 12" stroke="#7A9C7A" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
+        <span class="deco-svg d-tulip-3">
+          <svg viewBox="0 0 36 44" width="26" height="32"><path d="M18 22 V42" stroke="#7A9C7A" stroke-width="3" stroke-linecap="round"/><path d="M18 35 C10 31 6 25 8 21 C12 23 15 27 18 33 Z" fill="#D4E2D4" stroke="#5B4233" stroke-width="1.6"/><path d="M9 14 C9 6 14 2 18 10 C22 2 27 6 27 14 C27 21 22 24 18 24 C14 24 9 21 9 14 Z" fill="#D6E6F2" stroke="#5B4233" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </span>
+        <!-- Bling / 4-point Sparkle Stars -->
+        <span class="deco-svg d-star-1">
+          <svg viewBox="0 0 28 28" width="24" height="24"><path d="M14 2 L16.8 11.2 L26 14 L16.8 16.8 L14 26 L11.2 16.8 L2 14 L11.2 11.2 Z" fill="#FFF3B0" stroke="#C4962C" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="deco-svg d-star-2">
+          <svg viewBox="0 0 28 28" width="20" height="20"><path d="M14 2 L16.8 11.2 L26 14 L16.8 16.8 L14 26 L11.2 16.8 L2 14 L11.2 11.2 Z" fill="#FADADD" stroke="#B66478" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="deco-svg d-star-3">
+          <svg viewBox="0 0 28 28" width="22" height="22"><path d="M14 2 L16.8 11.2 L26 14 L16.8 16.8 L14 26 L11.2 16.8 L2 14 L11.2 11.2 Z" fill="#D6E6F2" stroke="#5B86A8" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="deco-svg d-star-4">
+          <svg viewBox="0 0 28 28" width="18" height="18"><path d="M14 2 L16.8 11.2 L26 14 L16.8 16.8 L14 26 L11.2 16.8 L2 14 L11.2 11.2 Z" fill="#D4E2D4" stroke="#6D916D" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="deco-svg d-star-5">
+          <svg viewBox="0 0 28 28" width="19" height="19"><path d="M14 2 L16.8 11.2 L26 14 L16.8 16.8 L14 26 L11.2 16.8 L2 14 L11.2 11.2 Z" fill="#FFF3B0" stroke="#C4962C" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </span>
+        <!-- Hearts / Love -->
+        <span class="deco-svg d-heart-1">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 20.5s-7-4.5-9-8.5C1.4 8.5 3.6 5 7 5c1.9 0 3.5 1 5 2.7C13.5 6 15.1 5 17 5c3.4 0 5.6 3.5 4 7-2 4-9 8.5-9 8.5z" fill="#FADADD" stroke="#9E475B" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="deco-svg d-heart-2">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 20.5s-7-4.5-9-8.5C1.4 8.5 3.6 5 7 5c1.9 0 3.5 1 5 2.7C13.5 6 15.1 5 17 5c3.4 0 5.6 3.5 4 7-2 4-9 8.5-9 8.5z" fill="#D6E6F2" stroke="#5B86A8" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="deco-svg d-heart-3">
+          <svg viewBox="0 0 24 24" width="19" height="19"><path d="M12 20.5s-7-4.5-9-8.5C1.4 8.5 3.6 5 7 5c1.9 0 3.5 1 5 2.7C13.5 6 15.1 5 17 5c3.4 0 5.6 3.5 4 7-2 4-9 8.5-9 8.5z" fill="#FFF3B0" stroke="#C4962C" stroke-width="1.6" stroke-linejoin="round"/></svg>
         </span>
       </div>
 
@@ -223,9 +237,9 @@
             <span id="personalized-greeting">Hai Bestie, salam kenal!</span>
           </div>
 
-          <p class="hero-script" data-i18n="heroScript">Halo dunia, aku...</p>
+          <p class="hero-script" data-i18n="heroScript">Hai semua, aku...</p>
           <h1 class="hero-title">Dia Harum<br />Purbasari</h1>
-          <p class="hero-subtitle" data-i18n="heroSubtitle">Mahasiswa Teknik Informatika • Belajar, Ngoding &amp; Berkarya</p>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">Mahasiswa Teknik Informatika • Belajar &amp; Berkarya</p>
 
           <p class="hero-lead" data-i18n="heroLead">
             Di sini aku mendokumentasikan hal-hal seru yang aku temui di dunia teknologi—karena aku masih dalam tahap belajar, bertumbuh, dan terus mencoba hal baru di setiap projek.
@@ -233,25 +247,24 @@
 
           <div class="hero-ctas">
             <a href="#about" class="btn-pill btn-pink">
-              <span data-i18n="heroBtnJourney">Lihat Perjalananku</span>
-              <span aria-hidden="true">↓</span>
+              <span data-i18n="heroBtnJourney">Kenalan Yuk!</span>
             </a>
             <!-- Placeholder Curriculum Vitae button (ready for PDF / Drive link later!) -->
             <button type="button" id="btn-download-cv" class="btn-pill btn-cream">
               <span data-i18n="heroBtnCv">Curriculum Vitae</span>
-              <span aria-hidden="true">↓</span>
             </button>
           </div>
 
           <div class="hero-mini-socials">
-            <a href="https://github.com/diaharumpurbasari-design" target="_blank" rel="noopener noreferrer" class="mini-soc-chip">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/dia-harum-b8278a311/" target="_blank" rel="noopener noreferrer" class="mini-soc-chip">LinkedIn ↗</a>
+            <a href="https://github.com/diaharumpurbasari-design" target="_blank" rel="noopener noreferrer" class="mini-soc-chip">GitHub</a>
+            <a href="https://www.linkedin.com/in/dia-harum-b8278a311/" target="_blank" rel="noopener noreferrer" class="mini-soc-chip">LinkedIn</a>
             <a href="https://www.instagram.com/i.amarum?igsh=MXY5OXA1Y3l2dzZ6aw==" target="_blank" rel="noopener noreferrer" class="mini-soc-chip">@i.amarum</a>
           </div>
         </div>
 
         <!-- Hero Portrait INSIDE Harum's Pink Ribbon & Cherry Frame (Stiker_Pertama/1.png)! -->
         <div class="hero-right reveal-pop">
+          <div class="cherry-frame-halo" aria-hidden="true"></div>
           <div class="cherry-frame-stage">
             <div class="hero-portrait-inside">
               <img src="assets/chibi/hallo.jpg" alt="Stiker chibi Harum menyapa ceria" />
@@ -259,11 +272,7 @@
             <img src="assets/stiker/1.png" alt="" class="cherry-ribbon-frame" aria-hidden="true" />
           </div>
 
-          <span class="floating-badge fb-hi">
-            <span data-i18n="heroBadgeHi">Hai, salam kenal!</span>
-            <svg class="ui-ico" viewBox="0 0 24 24" width="14" height="14" fill="#FADADD" stroke="#9E475B" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7.5-4.8-9.5-9C.8 8.3 3.2 4.5 7 4.5c2 0 3.7 1.1 5 2.8 1.3-1.7 3-2.8 5-2.8 3.8 0 6.2 3.8 4.5 7.5-2 4.2-9.5 9-9.5 9z"/></svg>
-          </span>
-          <img src="assets/stiker/9.png" alt="" class="hero-mini-jam" aria-hidden="true" />
+          <span class="floating-badge fb-hi" data-i18n="heroBadgeHi">Hai, salam kenal</span>
         </div>
       </div>
 
