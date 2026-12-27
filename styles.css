@@ -333,7 +333,7 @@ button { cursor: pointer; }
   flex-direction: column;
   align-items: center;
   gap: 20px;
-  max-width: 460px;
+  max-width: min(560px, 94vw);
   width: 100%;
   cursor: default;
   animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -354,6 +354,9 @@ button { cursor: pointer; }
 
 .envelope-wrap {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   background: transparent;
   border: none;
   padding: 12px;
@@ -420,21 +423,24 @@ button { cursor: pointer; }
 }
 
 .envelope-name-tag {
-  position: absolute;
-  right: -28px;
-  top: 50%;
-  transform: translateY(-50%) rotate(6deg);
+  position: relative;
+  display: inline-block;
+  margin-top: 14px;
   background: var(--butter-yellow);
   border: 2px solid var(--ink-muted);
   border-radius: 9999px;
-  padding: 6px 16px;
+  padding: 6px 20px;
   font-family: 'Halimun', 'Sacramento', cursive;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 400;
   line-height: 1.4;
   color: var(--ink);
   box-shadow: 0 4px 10px rgba(91, 66, 51, 0.15);
-  white-space: nowrap;
+  max-width: min(320px, 86vw);
+  text-align: center;
+  overflow-wrap: anywhere;
+  z-index: 8;
+  transform: rotate(-1.5deg);
 }
 
 .opened-letter-card {
@@ -495,9 +501,11 @@ button { cursor: pointer; }
 
 .letter-hint {
   font-family: 'Halimun', 'Sacramento', cursive;
-  font-size: 1.25rem;
+  font-size: clamp(1.08rem, 2.8vw, 1.32rem);
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.45;
+  text-align: center;
+  max-width: min(460px, 90vw);
   color: #FFFFFF;
   text-shadow: 0 2px 8px rgba(58, 46, 43, 0.48);
 }
@@ -760,11 +768,11 @@ button { cursor: pointer; }
 }
 
 .hero-script {
-  font-family: var(--font-script);
-  font-size: 2.35rem;
-  font-weight: 700;
+  font-family: 'Halimun', 'Sacramento', cursive;
+  font-size: clamp(1.85rem, 3.2vw, 2.25rem);
+  font-weight: 400;
   color: var(--rose-ink);
-  line-height: 1.1;
+  line-height: 1.4;
 }
 
 /* Clean Display Title (no awkward flat highlight block!) */
@@ -795,14 +803,19 @@ button { cursor: pointer; }
 
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; }
 
-.hero-mini-socials { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-mini-socials { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .mini-soc-chip {
-  padding: 5px 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  padding: 7px 16px;
   border-radius: 9999px;
   background: #FFFFFF;
   border: 1.4px solid var(--milk-tea);
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
+  line-height: 1.2;
   color: var(--ink-muted);
   transition: all 0.16s ease;
 }
@@ -837,33 +850,12 @@ button { cursor: pointer; }
   animation: floatBob 5.2s ease-in-out infinite;
 }
 
-.hero-portrait-inside {
-  width: 72%;
-  aspect-ratio: 1 / 1.15;
-  border-radius: 50%;
-  overflow: hidden;
-  background: #FFFDFB;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-.hero-portrait-inside img {
-  width: 88%;
-  height: 84%;
-  object-fit: contain;
-  object-position: center bottom;
-  transform: translateY(-2%);
-  mix-blend-mode: multiply;
-}
-
-.cherry-ribbon-frame {
-  position: absolute;
-  inset: 0;
+.hero-combined-frame {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  pointer-events: none;
-  filter: drop-shadow(0 12px 22px rgba(158, 71, 91, 0.16));
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 14px 24px rgba(158, 71, 91, 0.14));
 }
 
 .floating-badge {
@@ -1390,5 +1382,4 @@ button { cursor: pointer; }
   .skills-grid, .projects-grid, .about-quick-stats { grid-template-columns: 1fr; }
   .contact-box { padding: 24px 18px; }
   .contact-email-card { flex-direction: column; align-items: stretch; }
-  .envelope-name-tag { right: -6px; }
 }
