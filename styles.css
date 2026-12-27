@@ -201,12 +201,14 @@ button { cursor: pointer; }
 }
 
 .fs-env-kicker {
-  font-family: var(--font-script);
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 700;
+  font-family: 'Halimun', 'Sacramento', cursive;
+  font-size: clamp(1.95rem, 3.6vw, 2.75rem);
+  font-weight: 400;
   color: #FFFFFF;
-  text-shadow: 0 3px 12px rgba(58, 12, 22, 0.45);
-  line-height: 1.08;
+  text-shadow: 0 3px 12px rgba(58, 12, 22, 0.42);
+  line-height: 1.45;
+  letter-spacing: 0.015em;
+  padding-inline: 12px;
 }
 
 .fs-env-hint {
