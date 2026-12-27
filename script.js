@@ -1,9 +1,7 @@
 const I18N = {
   id: {
     introKicker: 'Ada surat spesial buatmu!',
-    introLetterPeek: 'Hai! ✨',
-    introLetterSub: 'dari Harum',
-    introHint: 'Ketuk amplop merah untuk membuka',
+    introHint: 'Ketuk amplop untuk membuka ✉',
     welcomeTitle: 'Kenalan dulu, yuk! ✨',
     welcomeSub: 'Biar lebih akrab, aku panggil kamu siapa?',
     welcomePlaceholder: 'Tulis namamu di sini...',
@@ -18,10 +16,10 @@ const I18N = {
     letterHintOpen: 'Klik di mana saja untuk membuka',
     letterHintClose: 'Klik di luar surat untuk menutup',
     navHome: 'Beranda',
-    navAbout: 'Tentang',
-    navSkills: 'Yang Kucoba',
-    navProjects: 'Proyek',
-    navAchievements: 'Prestasi',
+    navAbout: 'Tentangku',
+    navSkills: 'Keahlian',
+    navProjects: 'Projek',
+    navAchievements: 'Jejak',
     navContact: 'Kontak',
     navCta: 'Yuk Terhubung ♡',
     heroScript: 'Halo dunia, aku...',
@@ -104,9 +102,7 @@ const I18N = {
   },
   en: {
     introKicker: 'A special letter for you!',
-    introLetterPeek: 'Hi there! ✨',
-    introLetterSub: 'from Harum',
-    introHint: 'Tap the red envelope to open',
+    introHint: 'Tap the envelope to open ✉',
     welcomeTitle: "Let's say hi first! ✨",
     welcomeSub: 'What should I call you?',
     welcomePlaceholder: 'Write your name here...',
@@ -122,7 +118,7 @@ const I18N = {
     letterHintClose: 'Tap outside the letter to close',
     navHome: 'Home',
     navAbout: 'About',
-    navSkills: "What I've Tried",
+    navSkills: 'Skills',
     navProjects: 'Projects',
     navAchievements: 'Achievements',
     navContact: 'Contact',
@@ -431,25 +427,13 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => applyLanguage(btn.dataset.langSet));
   });
 
-  // 0. Intro BIG Red Envelope -> opens flap -> reveals Popup 1 (Kenalan dulu yuk!)
+  // 0. Full-Screen Red Envelope -> flap opens -> pulls out real Welcome Popup while envelope slides down!
   const introOverlay = document.getElementById('intro-envelope-overlay');
-  const bigEnvBtn = document.getElementById('big-red-envelope');
+  const bigEnvShell = document.getElementById('big-red-envelope');
   const welcomeModal = document.getElementById('welcome-modal');
   const welcomeForm = document.getElementById('welcome-form');
   const skipBtn = document.getElementById('welcome-skip-btn');
   const nameInput = document.getElementById('visitor-name-input');
-
-  function openWelcomePopup() {
-    if (introOverlay) {
-      introOverlay.hidden = true;
-      introOverlay.setAttribute('aria-hidden', 'true');
-    }
-    if (welcomeModal) {
-      welcomeModal.hidden = false;
-      welcomeModal.setAttribute('aria-hidden', 'false');
-      setTimeout(() => { if (nameInput) nameInput.focus(); }, 180);
-    }
-  }
 
   function finishWelcome(nameVal) {
     visitorName = (nameVal || '').trim();
@@ -467,13 +451,28 @@ document.addEventListener('DOMContentLoaded', () => {
     if (welcomeModal) welcomeModal.hidden = true;
   }
 
-  if (bigEnvBtn) {
+  if (introOverlay && bigEnvShell) {
     let envOpening = false;
-    bigEnvBtn.addEventListener('click', () => {
+    introOverlay.addEventListener('click', (e) => {
+      if (e.target.closest('.fs-env-lang')) return;
       if (envOpening) return;
       envOpening = true;
-      bigEnvBtn.classList.add('is-opening');
-      setTimeout(openWelcomePopup, 950);
+      bigEnvShell.classList.add('is-opening');
+
+      // Show welcome popup right as the red envelope starts sliding down so it feels pulled out!
+      setTimeout(() => {
+        if (welcomeModal) {
+          welcomeModal.hidden = false;
+          welcomeModal.setAttribute('aria-hidden', 'false');
+        }
+      }, 280);
+
+      setTimeout(() => {
+        introOverlay.classList.add('is-done');
+        introOverlay.hidden = true;
+        introOverlay.setAttribute('aria-hidden', 'true');
+        if (nameInput) nameInput.focus();
+      }, 980);
     });
   }
   if (welcomeForm) {
