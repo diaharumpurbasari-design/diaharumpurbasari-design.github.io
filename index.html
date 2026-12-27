@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Harum — Portofolio Dia Harum Purbasari</title>
   <meta name="description" content="Portofolio Dia Harum Purbasari (Harum) — Mahasiswa Teknik Informatika Universitas Budi Luhur yang aktif belajar, bertumbuh, dan terus mencoba hal baru di setiap projek." />
-  <link rel="icon" type="image/jpeg" href="assets/chibi/hallo.jpg" />
+  <link rel="icon" type="image/png" href="assets/chibi/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manjari:wght@400;700&family=Quicksand:wght@500;600;700&family=Sacramento&display=swap" rel="stylesheet" />
@@ -13,9 +13,6 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle Floating Sparkle Cursor (Desktop) -->
-  <div id="cursor-sparkle" class="cursor-sparkle" aria-hidden="true">✦</div>
-
   <!-- Soft Pastel Scroll Progress Ribbon -->
   <div class="scroll-progress-bar" aria-hidden="true">
     <div id="scroll-progress-fill" class="scroll-progress-fill"></div>
@@ -55,7 +52,10 @@
 
       <div class="fs-env-caption">
         <span class="fs-env-kicker" data-i18n="introKicker">Ada surat spesial buatmu!</span>
-        <span class="fs-env-hint" data-i18n="introHint">Ketuk amplop untuk membuka ✉</span>
+        <span class="fs-env-hint">
+          <span data-i18n="introHint">Ketuk amplop untuk membuka</span>
+          <svg class="ui-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#5B4233" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 6 L12 13 L2 6"/></svg>
+        </span>
       </div>
     </div>
   </div>
@@ -77,7 +77,7 @@
         <button type="button" class="lang-btn" data-lang-set="en">EN</button>
       </div>
 
-      <h2 id="welcome-title" data-i18n="welcomeTitle">Kenalan dulu, yuk! ✨</h2>
+      <h2 id="welcome-title" data-i18n="welcomeTitle">Kenalan dulu, yuk!</h2>
       <p class="welcome-sub" data-i18n="welcomeSub">Biar lebih akrab, aku panggil kamu siapa?</p>
 
       <form id="welcome-form" class="welcome-form">
@@ -104,7 +104,9 @@
               <path d="M18 29 C18 29 3 19.5 3 10.5 C3 5.5 7 2.5 11.2 2.5 C14.2 2.5 16.5 4.2 18 6.2 C19.5 4.2 21.8 2.5 24.8 2.5 C29 2.5 33 5.5 33 10.5 C33 19.5 18 29 18 29 Z" fill="#FFFDFB" stroke="#9E475B" stroke-width="2.2"/>
             </svg>
           </div>
-          <span class="envelope-ribbon-left" aria-hidden="true">🎀</span>
+          <span class="envelope-ribbon-left" aria-hidden="true">
+            <svg viewBox="0 0 36 26" width="32" height="23"><path d="M18 12 C10 1 2 6 4 16 C5 22 13 19 18 13 C23 19 31 22 32 16 C34 6 26 1 18 12 Z" fill="#FADADD" stroke="#8C2638" stroke-width="2" stroke-linejoin="round"/><circle cx="18" cy="12" r="3.4" fill="#FFFDFB" stroke="#8C2638" stroke-width="1.8"/></svg>
+          </span>
         </div>
         <span id="envelope-name-tag" class="envelope-name-tag">untukmu</span>
       </button>
@@ -122,7 +124,10 @@
         <a href="mailto:diaharum.purbasari@gmail.com" class="letter-email-link">diaharum.purbasari@gmail.com</a>
         <p class="letter-closing">
           <span data-i18n="letterThanks">Terima kasih banyak!</span><br />
-          <strong data-i18n="letterSign">— Salam hangat, Harum 🌷</strong>
+          <span class="letter-sign-row">
+            <strong data-i18n="letterSign">— Salam hangat, Harum</strong>
+            <svg class="ui-ico" viewBox="0 0 28 32" width="17" height="20" aria-hidden="true"><path d="M14 16 V30" stroke="#7A9C7A" stroke-width="2.6" stroke-linecap="round"/><path d="M7 11 C7 4 11 1 14 7 C17 1 21 4 21 11 C21 16 17 18 14 18 C11 18 7 16 7 11 Z" fill="#FADADD" stroke="#9E475B" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
         </p>
       </article>
 
@@ -159,8 +164,13 @@
           <button type="button" class="lang-btn" data-lang-set="en">EN</button>
         </div>
 
-        <button type="button" id="btn-open-letter" class="btn-letter-icon" title="Baca pesan dari Harum" aria-label="Buka surat">✉</button>
-        <a href="#contact" class="btn-nav-cta" data-i18n="navCta">Yuk Terhubung ♡</a>
+        <button type="button" id="btn-open-letter" class="btn-letter-icon" title="Baca pesan dari Harum" aria-label="Buka surat">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#5B4233" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 6 L12 13 L2 6"/></svg>
+        </button>
+        <a href="#contact" class="btn-nav-cta">
+          <span data-i18n="navCta">Yuk Terhubung</span>
+          <svg class="ui-ico" viewBox="0 0 24 24" width="13" height="13" fill="#D96B84" stroke="#9E475B" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7.5-4.8-9.5-9C.8 8.3 3.2 4.5 7 4.5c2 0 3.7 1.1 5 2.8 1.3-1.7 3-2.8 5-2.8 3.8 0 6.2 3.8 4.5 7.5-2 4.2-9.5 9-9.5 9z"/></svg>
+        </a>
         <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Buka menu">☰</button>
       </div>
     </nav>
@@ -178,10 +188,13 @@
   <main>
     <!-- ==================== 1. HOME / HERO ==================== -->
     <section id="home" class="hero-section">
-      <!-- Cute Decorative Scrapbook Stickers (Stars, Hearts, Tulip, Bow, Leaf, Cloud, Butterfly & Strawberry) -->
+      <!-- Cute Decorative Scrapbook Stickers (New Sticker Set — NO strawberries, NO emojis!) -->
       <div class="deco-layer" aria-hidden="true">
         <img src="assets/stiker/3.png" alt="" class="stiker-deco st-butterfly" />
-        <img src="assets/stiker/2.png" alt="" class="stiker-deco st-strawberry" />
+        <img src="assets/stiker/10.png" alt="" class="stiker-deco st-yellow-bf" />
+        <img src="assets/stiker/11.png" alt="" class="stiker-deco st-pink-sparkle" />
+        <img src="assets/stiker/12.png" alt="" class="stiker-deco st-blue-flowers" />
+        <img src="assets/stiker/13.png" alt="" class="stiker-deco st-gold-stars" />
         <span class="deco-svg d-cloud">
           <svg viewBox="0 0 64 38" width="58" height="34">
             <path d="M16 32 H48 C56 32 60 27 58 21 C57 16 52 13 47 14 C44 6 35 3 28 7 C22 10 19 15 19 19 C12 18 7 22 8 27 C9 30 12 32 16 32 Z" fill="#D6E6F2" stroke="#5B4233" stroke-width="2" stroke-linejoin="round"/>
@@ -200,9 +213,6 @@
             <path d="M7 25 L20 12" stroke="#7A9C7A" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </span>
-        <span class="deco-char d-star-1">✦</span>
-        <span class="deco-char d-heart-1">♡</span>
-        <span class="deco-char d-star-2">✧</span>
       </div>
 
       <div class="container hero-grid">
@@ -210,7 +220,7 @@
           <!-- Personalized Greeting Pill! -->
           <div id="hero-greeting-pill" class="greeting-pill">
             <span class="status-pulse"></span>
-            <span id="personalized-greeting">Hai Bestie, salam kenal! ✨</span>
+            <span id="personalized-greeting">Hai Bestie, salam kenal!</span>
           </div>
 
           <p class="hero-script" data-i18n="heroScript">Halo dunia, aku...</p>
@@ -242,15 +252,17 @@
 
         <!-- Hero Portrait INSIDE Harum's Pink Ribbon & Cherry Frame (Stiker_Pertama/1.png)! -->
         <div class="hero-right reveal-pop">
-          <div class="cherry-frame-stage" id="parallax-stage">
+          <div class="cherry-frame-stage">
             <div class="hero-portrait-inside">
               <img src="assets/chibi/hallo.jpg" alt="Stiker chibi Harum menyapa ceria" />
             </div>
             <img src="assets/stiker/1.png" alt="" class="cherry-ribbon-frame" aria-hidden="true" />
           </div>
 
-          <!-- Single Cute Greeting Sticker Badge (Replaced pink code / Budi Luhur / milk tea!) -->
-          <span class="floating-badge fb-hi" data-i18n="heroBadgeHi">Hai, salam kenal! ♡</span>
+          <span class="floating-badge fb-hi">
+            <span data-i18n="heroBadgeHi">Hai, salam kenal!</span>
+            <svg class="ui-ico" viewBox="0 0 24 24" width="14" height="14" fill="#FADADD" stroke="#9E475B" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7.5-4.8-9.5-9C.8 8.3 3.2 4.5 7 4.5c2 0 3.7 1.1 5 2.8 1.3-1.7 3-2.8 5-2.8 3.8 0 6.2 3.8 4.5 7.5-2 4.2-9.5 9-9.5 9z"/></svg>
+          </span>
           <img src="assets/stiker/9.png" alt="" class="hero-mini-jam" aria-hidden="true" />
         </div>
       </div>
@@ -309,10 +321,22 @@
               <div id="win-panel-facts" class="win-panel" hidden>
                 <span class="mini-label" data-i18n="funFactsLabel">HAL-HAL YANG AKU SUKA</span>
                 <div class="fun-facts-pills">
-                  <span class="ff-pill ff-pink" data-i18n="ff1">🧶 Merajut (Crocheting)</span>
-                  <span class="ff-pill ff-blue" data-i18n="ff2">📖 Membaca</span>
-                  <span class="ff-pill ff-yellow" data-i18n="ff3">🎨 Desain Grafis</span>
-                  <span class="ff-pill ff-sage" data-i18n="ff4">🎮 Co-op Games</span>
+                  <span class="ff-pill ff-pink">
+                    <svg class="ui-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#9E475B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6 10c4-1 8 1 12 4"/><path d="M8 16c3-3 5-6 8-10"/></svg>
+                    <span data-i18n="ff1">Merajut (Crocheting)</span>
+                  </span>
+                  <span class="ff-pill ff-blue">
+                    <svg class="ui-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#4D7799" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    <span data-i18n="ff2">Membaca</span>
+                  </span>
+                  <span class="ff-pill ff-yellow">
+                    <svg class="ui-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#9E741E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2" fill="#9E741E"/><circle cx="13" cy="8" r="1.2" fill="#9E741E"/><circle cx="16" cy="11" r="1.2" fill="#9E741E"/><path d="M12 16a2 2 0 0 0 2-2"/></svg>
+                    <span data-i18n="ff3">Desain Grafis</span>
+                  </span>
+                  <span class="ff-pill ff-sage">
+                    <svg class="ui-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#537553" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 12h4M9 10v4"/><circle cx="16" cy="11" r="0.8" fill="#537553"/><circle cx="18" cy="13" r="0.8" fill="#537553"/></svg>
+                    <span data-i18n="ff4">Co-op Games</span>
+                  </span>
                 </div>
                 <p class="about-text-sm" data-i18n="funFactsNote">
                   Aku juga suka tampilan yang rapi, warna pastel kalem, dan minuman manis dingin sambil mengerjakan tugas atau proyek!
@@ -325,7 +349,7 @@
   "panggilan": "Harum",
   "kampus": "Universitas Budi Luhur",
   "fokus_sekarang": ["Full-Stack Web", "NLP Bahasa Indonesia", "Computer Vision"],
-  "status": "Terbuka untuk magang & kolaborasi ✨"
+  "status": "Terbuka untuk magang & kolaborasi"
 }</code></pre>
               </div>
             </div>
@@ -446,7 +470,7 @@
         <div class="contact-box reveal-up">
           <div class="contact-left">
             <span class="script-kicker" data-i18n="contactKicker">sapa aku yuk!</span>
-            <h2 class="section-title" data-i18n="contactTitle">Yuk Terhubung ♡</h2>
+            <h2 class="section-title" data-i18n="contactTitle">Yuk Terhubung</h2>
             <p class="contact-lead" data-i18n="contactLead">
               Mau ngobrol soal peluang <strong>magang</strong>, kolaborasi proyek web/AI, atau sekadar tukar rekomendasi <em>co-op games</em> dan benang rajut? Hubungi aku lewat kanal di bawah ini ya!
             </p>
@@ -476,7 +500,10 @@
               <input type="text" id="msg-name" data-i18n-placeholder="phName" placeholder="Contoh: Kak Rina / HRD / Teman" required />
               <label for="msg-body" data-i18n="lblMsg">Pesan</label>
               <textarea id="msg-body" rows="3" data-i18n-placeholder="phMsg" placeholder="Hai Harum! Aku habis lihat portofolio kamu..." required></textarea>
-              <button type="submit" class="btn-pill btn-dark btn-block" data-i18n="btnSend">Kirim Pesan lewat Email ✉</button>
+              <button type="submit" class="btn-pill btn-dark btn-block">
+                <span data-i18n="btnSend">Kirim Pesan lewat Email</span>
+                <svg class="ui-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#FFFDFB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 6 L12 13 L2 6"/></svg>
+              </button>
             </form>
           </div>
         </div>
@@ -492,7 +519,10 @@
       </div>
     </div>
     <div class="footer-bar">
-      <p data-i18n="footerMain">Dibuat dengan kode pink &amp; milk tea oleh <strong>Harum</strong> ♡</p>
+      <p>
+        <span data-i18n="footerMain">Dibuat dengan kode pink &amp; milk tea oleh <strong>Harum</strong></span>
+        <svg class="ui-ico" viewBox="0 0 24 24" width="14" height="14" fill="#FADADD" stroke="#FADADD" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7.5-4.8-9.5-9C.8 8.3 3.2 4.5 7 4.5c2 0 3.7 1.1 5 2.8 1.3-1.7 3-2.8 5-2.8 3.8 0 6.2 3.8 4.5 7.5-2 4.2-9.5 9-9.5 9z"/></svg>
+      </p>
       <small>Dia Harum Purbasari · Universitas Budi Luhur · Kota Tangerang, Banten</small>
     </div>
   </footer>
@@ -517,7 +547,7 @@
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden>Disalin! ✦</div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>Disalin!</div>
 
   <script src="script.js"></script>
 </body>

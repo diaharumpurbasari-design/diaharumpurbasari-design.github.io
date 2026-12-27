@@ -1,8 +1,8 @@
 const I18N = {
   id: {
     introKicker: 'Ada surat spesial buatmu!',
-    introHint: 'Ketuk amplop untuk membuka ✉',
-    welcomeTitle: 'Kenalan dulu, yuk! ✨',
+    introHint: 'Ketuk amplop untuk membuka',
+    welcomeTitle: 'Kenalan dulu, yuk!',
     welcomeSub: 'Biar lebih akrab, aku panggil kamu siapa?',
     welcomePlaceholder: 'Tulis namamu di sini...',
     welcomeBtn: 'Lanjut',
@@ -12,7 +12,7 @@ const I18N = {
     letterBody1: 'Hai! Terima kasih sudah mampir. Saat ini aku sedang terbuka untuk kesempatan magang (internship), proyek kolaborasi, maupun eksplorasi.',
     letterBody2: 'Kalau kamu tertarik berdiskusi atau bekerja sama, jangan ragu hubungi aku lewat media sosial atau email di bawah ini ya:',
     letterThanks: 'Terima kasih banyak!',
-    letterSign: '— Salam hangat, Harum 🌷',
+    letterSign: '— Salam hangat, Harum',
     letterHintOpen: 'Klik di mana saja untuk membuka',
     letterHintClose: 'Klik di luar surat untuk menutup',
     navHome: 'Beranda',
@@ -21,13 +21,13 @@ const I18N = {
     navProjects: 'Projek',
     navAchievements: 'Jejak',
     navContact: 'Kontak',
-    navCta: 'Yuk Terhubung ♡',
+    navCta: 'Yuk Terhubung',
     heroScript: 'Halo dunia, aku...',
     heroSubtitle: 'Mahasiswa Teknik Informatika • Belajar, Ngoding & Berkarya',
     heroLead: 'Di sini aku mendokumentasikan hal-hal seru yang aku temui di dunia teknologi—karena aku masih dalam tahap belajar, bertumbuh, dan terus mencoba hal baru di setiap projek.',
     heroBtnJourney: 'Lihat Perjalananku',
     heroBtnCv: 'Curriculum Vitae',
-    heroBadgeHi: 'Hai, salam kenal! ♡',
+    heroBadgeHi: 'Hai, salam kenal!',
     aboutKicker: 'yuk kenalan lebih dekat',
     aboutTitle: 'Tentang Aku',
     aboutText: 'Hai! Aku <strong>Dia Harum Purbasari</strong> (bisa dipanggil <strong>Harum</strong>), mahasiswa Teknik Informatika di <strong>Universitas Budi Luhur</strong>. Aku masih aktif belajar, ngoding, dan mencoba banyak hal di dunia teknologi. Aku belum sampai di tahap ahli—portofolio ini berisi rangkuman perjalanan kuliahku, tempat aku berbagi hal-hal menarik yang pernah aku buat dan pelajari sejauh ini.',
@@ -35,10 +35,10 @@ const I18N = {
     statCerts: 'Sertifikat',
     statYear: 'Mulai UBL',
     funFactsLabel: 'HAL-HAL YANG AKU SUKA',
-    ff1: '🧶 Merajut (Crocheting)',
-    ff2: '📖 Membaca',
-    ff3: '🎨 Desain Grafis',
-    ff4: '🎮 Co-op Games',
+    ff1: 'Merajut (Crocheting)',
+    ff2: 'Membaca',
+    ff3: 'Desain Grafis',
+    ff4: 'Co-op Games',
     funFactsNote: 'Aku juga suka tampilan yang rapi, warna pastel kalem, dan minuman manis dingin sambil mengerjakan tugas atau proyek!',
     capThinking: 'lagi mikirin ide project baru...',
     skillsKicker: 'tools & teknologi',
@@ -71,7 +71,7 @@ const I18N = {
     capCert: 'yeay, 18 sertifikat tersimpan!',
     btnOpenDrive: 'Buka Semua 18 Sertifikat di Drive ↗',
     contactKicker: 'sapa aku yuk!',
-    contactTitle: 'Yuk Terhubung ♡',
+    contactTitle: 'Yuk Terhubung',
     contactLead: 'Mau ngobrol soal peluang <strong>magang</strong>, kolaborasi proyek web/AI, atau sekadar tukar rekomendasi <em>co-op games</em> dan benang rajut? Hubungi aku lewat kanal di bawah ini ya!',
     btnCopy: 'Salin',
     btnCopied: 'Tersalin ✓',
@@ -80,17 +80,17 @@ const I18N = {
     phName: 'Contoh: Kak Rina / HRD / Teman',
     lblMsg: 'Pesan',
     phMsg: 'Hai Harum! Aku habis lihat portofolio kamu...',
-    btnSend: 'Kirim Pesan lewat Email ✉',
-    footerMain: 'Dibuat dengan kode pink &amp; milk tea oleh <strong>Harum</strong> ♡',
+    btnSend: 'Kirim Pesan lewat Email',
+    footerMain: 'Dibuat dengan kode pink &amp; milk tea oleh <strong>Harum</strong>',
     modalHighlights: 'Highlight Utama',
     btnViewDetail: 'Lihat Detail',
-    cvToast: 'File PDF Curriculum Vitae akan segera dipasang di sini! 🌷',
+    cvToast: 'File PDF Curriculum Vitae akan segera dipasang di sini!',
     nowJson: `{
   "nama": "Dia Harum Purbasari",
   "panggilan": "Harum",
   "kampus": "Universitas Budi Luhur",
   "fokus_sekarang": ["Full-Stack Web", "NLP Bahasa Indonesia", "Computer Vision"],
-  "status": "Terbuka untuk magang & kolaborasi ✨"
+  "status": "Terbuka untuk magang & kolaborasi"
 }`,
     ticker: [
       'MAHASISWA TEKNIK INFORMATIKA · UNIVERSITAS BUDI LUHUR',
@@ -102,8 +102,8 @@ const I18N = {
   },
   en: {
     introKicker: 'A special letter for you!',
-    introHint: 'Tap the envelope to open ✉',
-    welcomeTitle: "Let's say hi first! ✨",
+    introHint: 'Tap the envelope to open',
+    welcomeTitle: "Let's say hi first!",
     welcomeSub: 'What should I call you?',
     welcomePlaceholder: 'Write your name here...',
     welcomeBtn: "Let's go!",
@@ -113,7 +113,7 @@ const I18N = {
     letterBody1: "Hi! Thank you so much for stopping by. I'm currently open for internship opportunities, collaborative projects, and creative tech explorations.",
     letterBody2: "If you'd love to discuss or work together, feel free to reach out via social media or email below:",
     letterThanks: 'Thank you so much!',
-    letterSign: '— Warm regards, Harum 🌷',
+    letterSign: '— Warm regards, Harum',
     letterHintOpen: 'Tap anywhere to open',
     letterHintClose: 'Tap outside the letter to close',
     navHome: 'Home',
@@ -122,13 +122,13 @@ const I18N = {
     navProjects: 'Projects',
     navAchievements: 'Achievements',
     navContact: 'Contact',
-    navCta: "Let's Connect ♡",
+    navCta: "Let's Connect",
     heroScript: "Hello world, I'm...",
     heroSubtitle: 'Informatics Student • Learning, Coding & Creating',
     heroLead: "Here I document the fun things I discover in technology—because I'm still learning, growing, and trying something new in every single project.",
     heroBtnJourney: 'See My Journey',
     heroBtnCv: 'Curriculum Vitae',
-    heroBadgeHi: 'Hi, nice to meet you! ♡',
+    heroBadgeHi: 'Hi, nice to meet you!',
     aboutKicker: 'get to know me',
     aboutTitle: 'About Me',
     aboutText: "Hi! I'm <strong>Dia Harum Purbasari</strong> (you can call me <strong>Harum</strong>), an Informatics Engineering student at <strong>Universitas Budi Luhur</strong>. I'm actively learning, coding, and exploring many areas of technology. I'm not an expert yet—this portfolio captures my college journey and the exciting things I've built so far.",
@@ -136,10 +136,10 @@ const I18N = {
     statCerts: 'Certificates',
     statYear: 'Started UBL',
     funFactsLabel: 'FUN FACTS & LITTLE JOYS',
-    ff1: '🧶 Crocheting',
-    ff2: '📖 Reading',
-    ff3: '🎨 Graphic Design',
-    ff4: '🎮 Co-op Games',
+    ff1: 'Crocheting',
+    ff2: 'Reading',
+    ff3: 'Graphic Design',
+    ff4: 'Co-op Games',
     funFactsNote: 'I also love neat layouts, soft pastel colors, and iced sweet drinks while working on projects!',
     capThinking: 'thinking of a new project idea...',
     skillsKicker: 'tools & stack',
@@ -172,7 +172,7 @@ const I18N = {
     capCert: 'yay, 18 certificates saved!',
     btnOpenDrive: 'Open All 18 Certificates on Drive ↗',
     contactKicker: 'say hello!',
-    contactTitle: "Let's Connect ♡",
+    contactTitle: "Let's Connect",
     contactLead: "Want to chat about <strong>internship</strong> opportunities, web/AI collaborations, or just swap <em>co-op game</em> and crochet tips? Reach out anytime!",
     btnCopy: 'Copy',
     btnCopied: 'Copied ✓',
@@ -181,17 +181,17 @@ const I18N = {
     phName: 'e.g. Rina / Recruiter / Friend',
     lblMsg: 'Message',
     phMsg: 'Hi Harum! I saw your portfolio and...',
-    btnSend: 'Send Message via Email ✉',
-    footerMain: 'Made with pink code &amp; milk tea by <strong>Harum</strong> ♡',
+    btnSend: 'Send Message via Email',
+    footerMain: 'Made with pink code &amp; milk tea by <strong>Harum</strong>',
     modalHighlights: 'Highlights',
     btnViewDetail: 'View Details',
-    cvToast: 'Curriculum Vitae PDF will be attached here soon! 🌷',
+    cvToast: 'Curriculum Vitae PDF will be attached here soon!',
     nowJson: `{
   "name": "Dia Harum Purbasari",
   "nickname": "Harum",
   "university": "Universitas Budi Luhur",
   "currently_exploring": ["Full-Stack Web", "Indonesian NLP", "Computer Vision"],
-  "status": "Open for internships & collaborations ✨"
+  "status": "Open for internships & collaborations"
 }`,
     ticker: [
       'INFORMATICS STUDENT · UNIVERSITAS BUDI LUHUR',
@@ -205,7 +205,7 @@ const I18N = {
 
 const PROJECTS = [
   {
-    key: 'gcs', cat: 'web', thumb: 'thumb-pink', win: 'GCS Platform', winSub: 'Laravel 12 · React 19 · MySQL', badge: 'Featured ★',
+    key: 'gcs', cat: 'web', thumb: 'thumb-pink', win: 'GCS Platform', winSub: 'Laravel 12 · React 19 · MySQL', badge: 'Featured',
     tags: [{ t: 'Web App', c: 'tp-pink' }, { t: 'Laravel', c: 'tp-blue' }],
     link: 'https://github.com/diaharumpurbasari-design/golden-combat-sport', label: 'GitHub ↗',
     id: { title: 'Sistem Informasi Golden Combat Sports', desc: 'Website pendaftaran member, penjadwalan free-trial, serta dashboard admin verifikasi pembayaran & struk digital.', points: ['Portal publik pendaftaran & jadwal latihan (Laravel Blade & Bootstrap 5).', 'Dashboard admin SPA (React 19 + TypeScript) dengan verifikasi bukti bayar & cetak struk.', 'REST API Laravel 12 lengkap dengan role middleware & database MySQL.'] },
@@ -285,9 +285,9 @@ function updateGreetingText() {
   const envTag = document.getElementById('envelope-name-tag');
   if (pill) {
     if (visitorName) {
-      pill.textContent = currentLang === 'id' ? `Hai ${visitorName}, salam kenal! ✨` : `Hi ${visitorName}, nice to meet you! ✨`;
+      pill.textContent = currentLang === 'id' ? `Hai ${visitorName}, salam kenal!` : `Hi ${visitorName}, nice to meet you!`;
     } else {
-      pill.textContent = currentLang === 'id' ? 'Hai Bestie, salam kenal! ✨' : 'Hi Bestie, nice to meet you! ✨';
+      pill.textContent = currentLang === 'id' ? 'Hai Bestie, salam kenal!' : 'Hi Bestie, nice to meet you!';
     }
   }
   if (envTag) {
@@ -543,7 +543,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, { passive: true });
 
-  // 3. Scroll progress bar & subtle parallax on Hero Cherry Frame
+  // 3. Scroll progress bar (stickers float gently on their own — no mouse chasing!)
   const progressFill = document.getElementById('scroll-progress-fill');
   window.addEventListener('scroll', () => {
     const docH = document.documentElement.scrollHeight - window.innerHeight;
@@ -551,23 +551,6 @@ document.addEventListener('DOMContentLoaded', () => {
       progressFill.style.width = `${Math.min(100, (window.scrollY / docH) * 100)}%`;
     }
   }, { passive: true });
-
-  const sparkle = document.getElementById('cursor-sparkle');
-  const parallaxStage = document.getElementById('parallax-stage');
-  if (window.matchMedia('(hover: hover)').matches) {
-    window.addEventListener('mousemove', (e) => {
-      if (sparkle) {
-        sparkle.style.opacity = '1';
-        sparkle.style.left = `${e.clientX + 14}px`;
-        sparkle.style.top = `${e.clientY + 14}px`;
-      }
-      if (parallaxStage && window.scrollY < 700) {
-        const dx = (e.clientX / window.innerWidth - 0.5) * 14;
-        const dy = (e.clientY / window.innerHeight - 0.5) * 14;
-        parallaxStage.style.transform = `translate(${dx}px, ${dy}px)`;
-      }
-    }, { passive: true });
-  }
 
   // 4. Placeholder Curriculum Vitae button
   const cvBtn = document.getElementById('btn-download-cv');
@@ -619,7 +602,7 @@ document.addEventListener('DOMContentLoaded', () => {
     copyBtn.addEventListener('click', async () => {
       const email = copyBtn.dataset.email || 'diaharum.purbasari@gmail.com';
       try { await navigator.clipboard.writeText(email); } catch {}
-      showToast(currentLang === 'id' ? 'Email berhasil disalin! ✦' : 'Email copied! ✦');
+      showToast(currentLang === 'id' ? 'Email berhasil disalin!' : 'Email copied!');
     });
   }
   const cForm = document.getElementById('contact-form');
