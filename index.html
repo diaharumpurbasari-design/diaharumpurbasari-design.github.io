@@ -3,107 +3,196 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dia Harum Purbasari (Arum) — Coquette Pastel IT Portfolio</title>
-  <meta name="description" content="Portofolio Dia Harum Purbasari (Arum / Harum) — Mahasiswa Teknik Informatika Universitas Budi Luhur yang aktif belajar, ngoding, dan mengeksplorasi dunia teknologi." />
-  <link rel="icon" type="image/jpeg" href="assets/chibi/arum-rawr.jpg" />
+  <title>Harum — Portofolio Dia Harum Purbasari</title>
+  <meta name="description" content="Portofolio Dia Harum Purbasari (Harum) — Mahasiswa Teknik Informatika Universitas Budi Luhur yang aktif belajar, bertumbuh, dan terus mencoba hal baru di setiap projek." />
+  <link rel="icon" type="image/jpeg" href="assets/chibi/hallo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manjari:wght@400;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle Cute Sparkle Cursor Dot (Desktop only) -->
+  <!-- Subtle Floating Sparkle Cursor (Desktop) -->
   <div id="cursor-sparkle" class="cursor-sparkle" aria-hidden="true">✦</div>
 
-  <!-- Soft Glassmorphism Sticky Pill Navbar -->
+  <!-- Soft Pastel Scroll Progress Ribbon -->
+  <div class="scroll-progress-bar" aria-hidden="true">
+    <div id="scroll-progress-fill" class="scroll-progress-fill"></div>
+  </div>
+
+  <!-- ==================== POPUP 1: KENALAN DULU YUK! ==================== -->
+  <div id="welcome-modal" class="popup-backdrop" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-card">
+      <div class="welcome-top-bow" aria-hidden="true">
+        <svg viewBox="0 0 68 42" width="60" height="36">
+          <path d="M34 20 C18 2 3 9 6 24 C8 34 22 30 34 22 C46 30 60 34 62 24 C65 9 50 2 34 20 Z" fill="#FADADD" stroke="#5B4233" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M30 23 L21 39 L29 40 L34 26 L39 40 L47 39 L38 23 Z" fill="#F2B8C2" stroke="#5B4233" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="34" cy="20" r="5.2" fill="#FFFDFB" stroke="#5B4233" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <!-- Mini Language Switcher inside Welcome Popup -->
+      <div class="welcome-lang-switch" role="group" aria-label="Pilih Bahasa">
+        <button type="button" class="lang-btn active" data-lang-set="id">ID</button>
+        <button type="button" class="lang-btn" data-lang-set="en">EN</button>
+      </div>
+
+      <h2 id="welcome-title" data-i18n="welcomeTitle">Kenalan dulu, yuk! ✨</h2>
+      <p class="welcome-sub" data-i18n="welcomeSub">Biar lebih akrab, aku panggil kamu siapa?</p>
+
+      <form id="welcome-form" class="welcome-form">
+        <input type="text" id="visitor-name-input" data-i18n-placeholder="welcomePlaceholder" placeholder="Tulis namamu di sini..." maxlength="30" autocomplete="off" />
+        <button type="submit" class="btn-pill btn-pink btn-block" data-i18n="welcomeBtn">Lanjut</button>
+      </form>
+
+      <button type="button" id="welcome-skip-btn" class="welcome-skip" data-i18n="welcomeSkip">Lewati dulu</button>
+    </div>
+  </div>
+
+  <!-- ==================== POPUP 2: AMPLOP SURAT PINK RENDA & PITA ==================== -->
+  <div id="letter-backdrop" class="popup-backdrop letter-backdrop" hidden aria-hidden="true">
+    <div class="letter-stage">
+      <div class="letter-pill-top" data-i18n="letterPill">Sebentar! Ada pesan buatmu</div>
+
+      <!-- Closed Cute Pink Lace & Ribbon Envelope -->
+      <button type="button" id="envelope-trigger" class="envelope-wrap" aria-label="Buka surat">
+        <div class="envelope-lace" aria-hidden="true"></div>
+        <div class="envelope-body">
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal" aria-hidden="true">
+            <svg viewBox="0 0 36 32" width="30" height="27">
+              <path d="M18 29 C18 29 3 19.5 3 10.5 C3 5.5 7 2.5 11.2 2.5 C14.2 2.5 16.5 4.2 18 6.2 C19.5 4.2 21.8 2.5 24.8 2.5 C29 2.5 33 5.5 33 10.5 C33 19.5 18 29 18 29 Z" fill="#FFFDFB" stroke="#9E475B" stroke-width="2.2"/>
+            </svg>
+          </div>
+          <span class="envelope-ribbon-left" aria-hidden="true">🎀</span>
+        </div>
+        <span id="envelope-name-tag" class="envelope-name-tag">untukmu</span>
+      </button>
+
+      <!-- Opened Letter Paper (Revealed on Click!) -->
+      <article id="letter-paper" class="opened-letter-card" hidden>
+        <div class="letter-lace-border" aria-hidden="true"></div>
+        <span class="letter-kicker" data-i18n="letterHeader">UNTUKMU YANG SEDANG BERKUNJUNG</span>
+        <p id="letter-body-p1" data-i18n="letterBody1">
+          Hai! Terima kasih sudah mampir. Saat ini aku sedang terbuka untuk kesempatan magang (internship), proyek kolaborasi, maupun eksplorasi.
+        </p>
+        <p data-i18n="letterBody2">
+          Kalau kamu tertarik berdiskusi atau bekerja sama, jangan ragu hubungi aku lewat media sosial atau email di bawah ini ya:
+        </p>
+        <a href="mailto:diaharum.purbasari@gmail.com" class="letter-email-link">diaharum.purbasari@gmail.com</a>
+        <p class="letter-closing">
+          <span data-i18n="letterThanks">Terima kasih banyak!</span><br />
+          <strong data-i18n="letterSign">— Salam hangat, Harum 🌷</strong>
+        </p>
+      </article>
+
+      <p id="letter-hint" class="letter-hint" data-i18n="letterHintOpen">Klik di mana saja untuk membuka</p>
+    </div>
+  </div>
+
+  <!-- ==================== STICKY GLASSMORPHISM PILL NAVBAR ==================== -->
   <header class="navbar-outer">
     <nav class="navbar-pill" aria-label="Navigasi Utama">
       <a href="#home" class="nav-brand">
-        <span class="nav-brand-dot" aria-hidden="true">
+        <span class="nav-brand-bow" aria-hidden="true">
           <svg viewBox="0 0 28 20" width="22" height="16">
-            <path d="M14 9 C8 1 1 5 3 13 C4 17 10 15 14 10 C18 15 24 17 25 13 C27 5 20 1 14 9 Z" fill="#FFB7C5" stroke="#5B4233" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M14 9 C8 1 1 5 3 13 C4 17 10 15 14 10 C18 15 24 17 25 13 C27 5 20 1 14 9 Z" fill="#FADADD" stroke="#5B4233" stroke-width="1.8" stroke-linejoin="round"/>
             <circle cx="14" cy="10" r="2.8" fill="#FFFDFB" stroke="#5B4233" stroke-width="1.6"/>
           </svg>
         </span>
-        <span>Arum<span class="brand-pink">.space</span></span>
+        <span>Harum</span>
       </a>
 
       <div class="nav-links" role="navigation">
-        <a href="#home" class="nav-link active">Home</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="#skills" class="nav-link">What I've Tried</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#achievements" class="nav-link">Achievements</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#home" class="nav-link active" data-i18n="navHome">Beranda</a>
+        <a href="#about" class="nav-link" data-i18n="navAbout">Tentang</a>
+        <a href="#skills" class="nav-link" data-i18n="navSkills">Yang Kucoba</a>
+        <a href="#projects" class="nav-link" data-i18n="navProjects">Proyek</a>
+        <a href="#achievements" class="nav-link" data-i18n="navAchievements">Prestasi</a>
+        <a href="#contact" class="nav-link" data-i18n="navContact">Kontak</a>
       </div>
 
-      <a href="#contact" class="btn-nav-cta">Let's Connect ♡</a>
-      <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Buka menu">☰</button>
+      <div class="nav-controls">
+        <!-- Full Bilingual Switcher ID / EN -->
+        <div class="lang-switch" role="group" aria-label="Ganti bahasa">
+          <button type="button" class="lang-btn active" data-lang-set="id">ID</button>
+          <button type="button" class="lang-btn" data-lang-set="en">EN</button>
+        </div>
+
+        <button type="button" id="btn-open-letter" class="btn-letter-icon" title="Baca pesan dari Harum" aria-label="Buka surat">✉</button>
+        <a href="#contact" class="btn-nav-cta" data-i18n="navCta">Yuk Terhubung ♡</a>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Buka menu">☰</button>
+      </div>
     </nav>
 
-    <!-- Mobile Dropdown -->
     <div id="mobile-menu" class="mobile-menu" hidden>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#skills">What I've Tried</a>
-      <a href="#projects">Projects</a>
-      <a href="#achievements">Achievements</a>
-      <a href="#contact">Contact</a>
+      <a href="#home" data-i18n="navHome">Beranda</a>
+      <a href="#about" data-i18n="navAbout">Tentang</a>
+      <a href="#skills" data-i18n="navSkills">Yang Kucoba</a>
+      <a href="#projects" data-i18n="navProjects">Proyek</a>
+      <a href="#achievements" data-i18n="navAchievements">Prestasi</a>
+      <a href="#contact" data-i18n="navContact">Kontak</a>
     </div>
   </header>
 
   <main>
-    <!-- ==================== 1. HOME / HERO (2-COLUMN ASYMMETRIC) ==================== -->
+    <!-- ==================== 1. HOME / HERO ==================== -->
     <section id="home" class="hero-section">
-      <!-- Floating Decorative Scrapbook Icons -->
-      <div class="floating-deco-layer" aria-hidden="true">
-        <span class="floater f-tulip-1">
-          <svg viewBox="0 0 36 44" width="34" height="42">
-            <path d="M18 22 V42" stroke="#7FA07A" stroke-width="3" stroke-linecap="round"/>
-            <path d="M18 34 C10 30 6 24 8 20 C12 22 15 26 18 32 Z" fill="#B7C9B4" stroke="#5B4233" stroke-width="1.6"/>
-            <path d="M9 14 C9 6 14 2 18 10 C22 2 27 6 27 14 C27 21 22 24 18 24 C14 24 9 21 9 14 Z" fill="#FFB7C5" stroke="#5B4233" stroke-width="1.8" stroke-linejoin="round"/>
+      <!-- Cute Decorative Scrapbook Stickers (Stars, Hearts, Tulip, Bow, Leaf, Cloud, Butterfly & Strawberry) -->
+      <div class="deco-layer" aria-hidden="true">
+        <img src="assets/stiker/3.png" alt="" class="stiker-deco st-butterfly" />
+        <img src="assets/stiker/2.png" alt="" class="stiker-deco st-strawberry" />
+        <span class="deco-svg d-cloud">
+          <svg viewBox="0 0 64 38" width="58" height="34">
+            <path d="M16 32 H48 C56 32 60 27 58 21 C57 16 52 13 47 14 C44 6 35 3 28 7 C22 10 19 15 19 19 C12 18 7 22 8 27 C9 30 12 32 16 32 Z" fill="#D6E6F2" stroke="#5B4233" stroke-width="2" stroke-linejoin="round"/>
           </svg>
         </span>
-        <span class="floater f-spark-1">✦</span>
-        <span class="floater f-heart-1">♡</span>
-        <span class="floater f-spark-2">✧</span>
-        <span class="floater f-bow-1">
-          <svg viewBox="0 0 48 34" width="42" height="30">
-            <path d="M24 15 C13 2 2 8 4 18 C6 25 16 22 24 17 C32 22 42 25 44 18 C46 8 35 2 24 15 Z" fill="#FFD2DC" stroke="#5B4233" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M21 17 L14 31 L20 32 L24 20 L28 32 L34 31 L27 17 Z" fill="#FFB7C5" stroke="#5B4233" stroke-width="1.8" stroke-linejoin="round"/>
-            <circle cx="24" cy="15.5" r="4" fill="#FFFDFB" stroke="#5B4233" stroke-width="1.8"/>
+        <span class="deco-svg d-tulip">
+          <svg viewBox="0 0 36 44" width="32" height="40">
+            <path d="M18 22 V42" stroke="#7A9C7A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M18 35 C10 31 6 25 8 21 C12 23 15 27 18 33 Z" fill="#D4E2D4" stroke="#5B4233" stroke-width="1.6"/>
+            <path d="M9 14 C9 6 14 2 18 10 C22 2 27 6 27 14 C27 21 22 24 18 24 C14 24 9 21 9 14 Z" fill="#FADADD" stroke="#5B4233" stroke-width="1.8" stroke-linejoin="round"/>
           </svg>
         </span>
+        <span class="deco-svg d-leaf">
+          <svg viewBox="0 0 32 32" width="26" height="26">
+            <path d="M6 26 C6 12 16 4 26 6 C28 16 20 26 6 26 Z" fill="#D4E2D4" stroke="#5B4233" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M7 25 L20 12" stroke="#7A9C7A" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="deco-char d-star-1">✦</span>
+        <span class="deco-char d-heart-1">♡</span>
+        <span class="deco-char d-star-2">✧</span>
       </div>
 
       <div class="container hero-grid">
-        <!-- Left Copy -->
         <div class="hero-left reveal-up">
-          <div class="nickname-pill">
+          <!-- Personalized Greeting Pill! -->
+          <div id="hero-greeting-pill" class="greeting-pill">
             <span class="status-pulse"></span>
-            <span>call me Arum / Harum</span>
+            <span id="personalized-greeting">Hai Bestie, salam kenal! ✨</span>
           </div>
 
-          <p class="hero-script">Hello world, I'm...</p>
-          <h1 class="hero-title">Dia Harum<br /><span class="title-highlight">Purbasari</span></h1>
-          <p class="hero-subtitle">Informatics Student • Learning, Coding &amp; Creating</p>
+          <p class="hero-script" data-i18n="heroScript">Halo dunia, aku...</p>
+          <h1 class="hero-title">Dia Harum<br />Purbasari</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">Mahasiswa Teknik Informatika • Belajar, Ngoding &amp; Berkarya</p>
 
-          <p class="hero-lead">
-            Mahasiswi <strong>Teknik Informatika Universitas Budi Luhur</strong> yang suka merapikan kode, membangun web yang bersih, dan mengeksplorasi dunia Data &amp; AI.
+          <p class="hero-lead" data-i18n="heroLead">
+            Di sini aku mendokumentasikan hal-hal seru yang aku temui di dunia teknologi—karena aku masih dalam tahap belajar, bertumbuh, dan terus mencoba hal baru di setiap projek.
           </p>
 
           <div class="hero-ctas">
             <a href="#about" class="btn-pill btn-pink">
-              <span>See My Journey</span>
+              <span data-i18n="heroBtnJourney">Lihat Perjalananku</span>
               <span aria-hidden="true">↓</span>
             </a>
-            <a href="https://drive.google.com/drive/folders/1hd_KgIpwecm5v3it19NtbK0Y5qQhO8rQ?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-pill btn-cream">
-              <span>Certificates / CV</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+            <!-- Placeholder Curriculum Vitae button (ready for PDF / Drive link later!) -->
+            <button type="button" id="btn-download-cv" class="btn-pill btn-cream">
+              <span data-i18n="heroBtnCv">Curriculum Vitae</span>
+              <span aria-hidden="true">↓</span>
+            </button>
           </div>
 
-          <!-- Mini Quick Social Row -->
           <div class="hero-mini-socials">
             <a href="https://github.com/diaharumpurbasari-design" target="_blank" rel="noopener noreferrer" class="mini-soc-chip">GitHub ↗</a>
             <a href="https://www.linkedin.com/in/dia-harum-b8278a311/" target="_blank" rel="noopener noreferrer" class="mini-soc-chip">LinkedIn ↗</a>
@@ -111,49 +200,36 @@
           </div>
         </div>
 
-        <!-- Right Die-Cut Chibi Blob Frame -->
+        <!-- Hero Portrait INSIDE Harum's Pink Ribbon & Cherry Frame (Stiker_Pertama/1.png)! -->
         <div class="hero-right reveal-pop">
-          <div class="hero-blob-bg blob-back" aria-hidden="true"></div>
-          <div class="hero-blob-bg blob-front" aria-hidden="true"></div>
-
-          <div class="diecut-sticker hero-chibi-sticker">
-            <img src="assets/chibi/arum-rawr.jpg" alt="Stiker chibi Dia Harum Purbasari (Arum) melambai ceria" />
+          <div class="cherry-frame-stage" id="parallax-stage">
+            <div class="hero-portrait-inside">
+              <img src="assets/chibi/hallo.jpg" alt="Stiker chibi Harum menyapa ceria" />
+            </div>
+            <img src="assets/stiker/1.png" alt="" class="cherry-ribbon-frame" aria-hidden="true" />
           </div>
 
-          <!-- Cute Floating Sticker Badges Around Chibi -->
-          <span class="floating-badge fb-code">&lt;/&gt; pink code</span>
-          <span class="floating-badge fb-coffee">☕ milk tea</span>
-          <span class="floating-badge fb-uni">✦ Budi Luhur</span>
+          <!-- Single Cute Greeting Sticker Badge (Replaced pink code / Budi Luhur / milk tea!) -->
+          <span class="floating-badge fb-hi" data-i18n="heroBadgeHi">Hai, salam kenal! ♡</span>
+          <img src="assets/stiker/9.png" alt="" class="hero-mini-jam" aria-hidden="true" />
         </div>
       </div>
 
-      <!-- Subtle Wavy Paper Ribbon -->
+      <!-- Informative Pastel Running Ticker (Clear & Friendly!) -->
       <div class="pastel-ticker" aria-hidden="true">
-        <div class="ticker-track">
-          <span>✦ WEB &amp; BACK-END</span><span>♡</span>
-          <span>DATA &amp; AI EXPLORER</span><span>✧</span>
-          <span>COQUETTE SCRAPBOOK UI</span><span>♡</span>
-          <span>INFORMATICS @ UBL</span><span>✦</span>
-          <span>LARAVEL · PYTHON · STREAMLIT</span><span>✧</span>
-          <span>✦ WEB &amp; BACK-END</span><span>♡</span>
-          <span>DATA &amp; AI EXPLORER</span><span>✧</span>
-          <span>COQUETTE SCRAPBOOK UI</span><span>♡</span>
-          <span>INFORMATICS @ UBL</span><span>✦</span>
-          <span>LARAVEL · PYTHON · STREAMLIT</span><span>✧</span>
-        </div>
+        <div id="ticker-track" class="ticker-track"></div>
       </div>
     </section>
 
-    <!-- ==================== 2. ABOUT ME (BROWSER WINDOW CARD) ==================== -->
+    <!-- ==================== 2. ABOUT ME (BROWSER WINDOW WITH TABS!) ==================== -->
     <section id="about" class="section-wrap">
       <div class="container">
         <div class="section-head reveal-up">
-          <span class="script-kicker">get to know me</span>
-          <h2 class="section-title">About Me</h2>
+          <span class="script-kicker" data-i18n="aboutKicker">yuk kenalan lebih dekat</span>
+          <h2 class="section-title" data-i18n="aboutTitle">Tentang Aku</h2>
         </div>
 
         <div class="about-layout">
-          <!-- Cute Pastel Browser Window Card -->
           <div class="browser-window reveal-up">
             <div class="browser-topbar">
               <div class="win-dots" aria-hidden="true">
@@ -161,490 +237,177 @@
                 <span class="dot-yellow"></span>
                 <span class="dot-sage"></span>
               </div>
-              <div class="browser-url">arum-scrapbook.local / about-me</div>
-              <span class="browser-star" aria-hidden="true">✦</span>
+              <div class="browser-tabs" role="tablist">
+                <button type="button" class="win-tab active" data-win-tab="bio" role="tab">tentang_harum.txt</button>
+                <button type="button" class="win-tab" data-win-tab="facts" role="tab">fun_facts.md</button>
+                <button type="button" class="win-tab" data-win-tab="now" role="tab">lagi_belajar.json</button>
+              </div>
             </div>
 
             <div class="browser-body">
-              <p class="about-text">
-                Hai! Aku <strong>Dia Harum Purbasari</strong> (bisa dipanggil <strong>Arum</strong> atau <strong>Harum</strong>), mahasiswa Teknik Informatika di <strong>Universitas Budi Luhur</strong>. Aku masih aktif belajar, ngoding, dan mencoba banyak hal di dunia teknologi. Aku belum sampai di tahap ahli—portofolio ini berisi rangkuman perjalanan kuliahku, tempat aku berbagi hal-hal menarik yang pernah aku buat dan pelajari sejauh ini.
-              </p>
+              <div id="win-panel-bio" class="win-panel">
+                <p class="about-text" data-i18n="aboutText">
+                  Hai! Aku <strong>Dia Harum Purbasari</strong> (bisa dipanggil <strong>Harum</strong>), mahasiswa Teknik Informatika di <strong>Universitas Budi Luhur</strong>. Aku masih aktif belajar, ngoding, dan mencoba banyak hal di dunia teknologi. Aku belum sampai di tahap ahli—portofolio ini berisi rangkuman perjalanan kuliahku, tempat aku berbagi hal-hal menarik yang pernah aku buat dan pelajari sejauh ini.
+                </p>
 
-              <div class="fun-facts-block">
-                <span class="mini-label">FUN FACTS &amp; LITTLE JOYS</span>
-                <div class="fun-facts-pills">
-                  <span class="ff-pill ff-pink">🧶 Crocheting</span>
-                  <span class="ff-pill ff-blue">📖 Reading</span>
-                  <span class="ff-pill ff-yellow">🎨 Graphic Design</span>
-                  <span class="ff-pill ff-sage">🎮 Co-op Games</span>
+                <div class="about-quick-stats">
+                  <div class="aq-card aq-pink">
+                    <strong class="counter-num" data-target="9">0</strong>
+                    <span data-i18n="statRepos">Repo GitHub</span>
+                  </div>
+                  <div class="aq-card aq-blue">
+                    <strong class="counter-num" data-target="18">0</strong>
+                    <span data-i18n="statCerts">Sertifikat</span>
+                  </div>
+                  <div class="aq-card aq-yellow">
+                    <strong class="counter-num" data-target="2024">2024</strong>
+                    <span data-i18n="statYear">Mulai UBL</span>
+                  </div>
                 </div>
               </div>
 
-              <div class="about-quick-stats">
-                <div class="aq-card aq-pink">
-                  <strong class="counter-num" data-target="9">0</strong>
-                  <span>GitHub Repos</span>
+              <div id="win-panel-facts" class="win-panel" hidden>
+                <span class="mini-label" data-i18n="funFactsLabel">HAL-HAL YANG AKU SUKA</span>
+                <div class="fun-facts-pills">
+                  <span class="ff-pill ff-pink" data-i18n="ff1">🧶 Merajut (Crocheting)</span>
+                  <span class="ff-pill ff-blue" data-i18n="ff2">📖 Membaca</span>
+                  <span class="ff-pill ff-yellow" data-i18n="ff3">🎨 Desain Grafis</span>
+                  <span class="ff-pill ff-sage" data-i18n="ff4">🎮 Co-op Games</span>
                 </div>
-                <div class="aq-card aq-blue">
-                  <strong class="counter-num" data-target="18">0</strong>
-                  <span>Certificates</span>
-                </div>
-                <div class="aq-card aq-yellow">
-                  <strong class="counter-num" data-target="2024">2024</strong>
-                  <span>Started UBL</span>
-                </div>
+                <p class="about-text-sm" data-i18n="funFactsNote">
+                  Aku juga suka tampilan yang rapi, warna pastel kalem, dan minuman manis dingin sambil mengerjakan tugas atau proyek!
+                </p>
+              </div>
+
+              <div id="win-panel-now" class="win-panel" hidden>
+                <pre class="code-snippet"><code id="about-now-json">{
+  "nama": "Dia Harum Purbasari",
+  "panggilan": "Harum",
+  "kampus": "Universitas Budi Luhur",
+  "fokus_sekarang": ["Full-Stack Web", "NLP Bahasa Indonesia", "Computer Vision"],
+  "status": "Terbuka untuk magang & kolaborasi ✨"
+}</code></pre>
               </div>
             </div>
           </div>
 
-          <!-- Side Thinking Chibi + Popsicle Mini Sticker -->
           <div class="about-stickers-col reveal-pop">
             <div class="diecut-sticker about-chibi-main tilt-right">
               <span class="washi-tape tape-blue" aria-hidden="true"></span>
-              <img src="assets/chibi/arum-thinking.jpg" alt="Stiker chibi Arum sedang berpikir" />
-              <span class="sticker-caption">lagi mikirin ide project baru...</span>
+              <img src="assets/chibi/bingung.jpg" alt="Stiker chibi Harum sedang berpikir" />
+              <span class="sticker-caption" data-i18n="capThinking">lagi mikirin ide project baru...</span>
             </div>
 
-            <div class="diecut-sticker about-chibi-mini tilt-left">
-              <img src="assets/chibi/arum-popsicle.jpg" alt="Stiker chibi Arum makan es krim pink" />
+            <div class="about-extra-stickers">
+              <div class="diecut-sticker mini-sticker tilt-left">
+                <img src="assets/chibi/eskrim.jpg" alt="Stiker chibi Harum makan es krim" />
+              </div>
+              <img src="assets/stiker/5.png" alt="" class="stiker-duck" aria-hidden="true" />
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 3. TOOLS & THINGS I'VE EXPLORED ==================== -->
+    <!-- ==================== 3. WHAT I'VE TRIED ==================== -->
     <section id="skills" class="section-wrap section-tinted">
       <div class="container">
         <div class="skills-head-wrap reveal-up">
           <div>
-            <span class="script-kicker">tools &amp; stack</span>
-            <h2 class="section-title">What I've Tried</h2>
-            <p class="section-desc">Kumpulan bahasa, framework, dan tools yang pernah kupakai untuk tugas kuliah, lomba, dan eksplorasi mandiri.</p>
+            <span class="script-kicker" data-i18n="skillsKicker">tools &amp; teknologi</span>
+            <h2 class="section-title" data-i18n="skillsTitle">Yang Pernah Kucoba</h2>
+            <p class="section-desc" data-i18n="skillsDesc">Kumpulan bahasa, framework, dan tools yang pernah kupakai untuk tugas kuliah, lomba, dan eksplorasi mandiri.</p>
           </div>
           <div class="diecut-sticker skills-corner-sticker tilt-left">
-            <img src="assets/chibi/arum-notebook.jpg" alt="Stiker chibi Arum pegang buku catatan pink" />
+            <img src="assets/chibi/buku.jpg" alt="Stiker chibi Harum membawa buku catatan" />
           </div>
         </div>
 
-        <!-- Filter Tabs -->
-        <div class="tabs-row reveal-up" role="tablist" aria-label="Filter kategori tools">
-          <button type="button" class="tab-pill active" data-skill-tab="all" role="tab" aria-selected="true">All</button>
-          <button type="button" class="tab-pill" data-skill-tab="web" role="tab" aria-selected="false">Web &amp; Back-End</button>
-          <button type="button" class="tab-pill" data-skill-tab="ai" role="tab" aria-selected="false">Data &amp; AI</button>
-          <button type="button" class="tab-pill" data-skill-tab="design" role="tab" aria-selected="false">Design &amp; Tools</button>
+        <div class="tabs-row reveal-up" role="tablist">
+          <button type="button" class="tab-pill active" data-skill-tab="all" data-i18n="tabAll">Semua</button>
+          <button type="button" class="tab-pill" data-skill-tab="web" data-i18n="tabWeb">Web &amp; Back-End</button>
+          <button type="button" class="tab-pill" data-skill-tab="ai" data-i18n="tabAi">Data &amp; AI</button>
+          <button type="button" class="tab-pill" data-skill-tab="design" data-i18n="tabDesign">Desain &amp; Tools</button>
         </div>
 
-        <!-- Alternating Pastel Cards -->
         <div class="skills-grid">
-          <article class="skill-card sc-pink reveal-up" data-skill-cat="web">
-            <div class="skill-icon">LV</div>
-            <div>
-              <h3>Laravel PHP</h3>
-              <p>REST API, Blade portal, auth &amp; RBAC</p>
-            </div>
-          </article>
-
-          <article class="skill-card sc-blue reveal-up" data-skill-cat="web">
-            <div class="skill-icon">MY</div>
-            <div>
-              <h3>MySQL</h3>
-              <p>Relational schema &amp; query design</p>
-            </div>
-          </article>
-
-          <article class="skill-card sc-yellow reveal-up" data-skill-cat="ai">
-            <div class="skill-icon">PY</div>
-            <div>
-              <h3>Python</h3>
-              <p>NLP pipelines, crawling &amp; ML</p>
-            </div>
-          </article>
-
-          <article class="skill-card sc-sage reveal-up" data-skill-cat="ai">
-            <div class="skill-icon">YV</div>
-            <div>
-              <h3>YOLOv8 &amp; Lite-Mono</h3>
-              <p>Object detection &amp; depth fusion</p>
-            </div>
-          </article>
-
-          <article class="skill-card sc-blue reveal-up" data-skill-cat="ai">
-            <div class="skill-icon">ST</div>
-            <div>
-              <h3>Streamlit</h3>
-              <p>Interactive data dashboards &amp; maps</p>
-            </div>
-          </article>
-
-          <article class="skill-card sc-pink reveal-up" data-skill-cat="web">
-            <div class="skill-icon">TW</div>
-            <div>
-              <h3>Tailwind CSS</h3>
-              <p>Clean, responsive pastel UI styling</p>
-            </div>
-          </article>
-
-          <article class="skill-card sc-yellow reveal-up" data-skill-cat="design">
-            <div class="skill-icon">FG</div>
-            <div>
-              <h3>Figma &amp; Canva</h3>
-              <p>Wireframing, assets &amp; scrapbook UI</p>
-            </div>
-          </article>
-
-          <article class="skill-card sc-sage reveal-up" data-skill-cat="design">
-            <div class="skill-icon">GH</div>
-            <div>
-              <h3>Git &amp; GitHub</h3>
-              <p>Version control &amp; Pages deployment</p>
-            </div>
-          </article>
-
-          <article class="skill-card sc-pink reveal-up" data-skill-cat="web">
-            <div class="skill-icon">RC</div>
-            <div>
-              <h3>React &amp; TypeScript</h3>
-              <p>Modern SPA dashboards &amp; hooks</p>
-            </div>
-          </article>
-
-          <article class="skill-card sc-blue reveal-up" data-skill-cat="ai">
-            <div class="skill-icon">IB</div>
-            <div>
-              <h3>IndoBERT &amp; Sastrawi</h3>
-              <p>Indonesian NER, stemming &amp; text prep</p>
-            </div>
-          </article>
-
-          <article class="skill-card sc-yellow reveal-up" data-skill-cat="design">
-            <div class="skill-icon">AS</div>
-            <div>
-              <h3>Android Studio &amp; Java</h3>
-              <p>Native mobile apps &amp; Swing desktop</p>
-            </div>
-          </article>
-
-          <article class="skill-card sc-sage reveal-up" data-skill-cat="design">
-            <div class="skill-icon">VS</div>
-            <div>
-              <h3>VS Code &amp; Colab</h3>
-              <p>Daily coding &amp; notebook experiments</p>
-            </div>
-          </article>
+          <article class="skill-card sc-pink reveal-up" data-skill-cat="web"><div class="skill-icon">LV</div><div><h3>Laravel PHP</h3><p data-i18n="skLaravel">REST API, portal Blade, auth &amp; RBAC</p></div></article>
+          <article class="skill-card sc-blue reveal-up" data-skill-cat="web"><div class="skill-icon">MY</div><div><h3>MySQL</h3><p data-i18n="skMysql">Perancangan tabel &amp; query relasional</p></div></article>
+          <article class="skill-card sc-yellow reveal-up" data-skill-cat="ai"><div class="skill-icon">PY</div><div><h3>Python</h3><p data-i18n="skPython">Pipeline NLP, crawling &amp; ML</p></div></article>
+          <article class="skill-card sc-sage reveal-up" data-skill-cat="ai"><div class="skill-icon">YV</div><div><h3>YOLOv8 &amp; Lite-Mono</h3><p data-i18n="skYolo">Deteksi objek &amp; estimasi jarak</p></div></article>
+          <article class="skill-card sc-blue reveal-up" data-skill-cat="ai"><div class="skill-icon">ST</div><div><h3>Streamlit</h3><p data-i18n="skStreamlit">Dashboard data &amp; peta interaktif</p></div></article>
+          <article class="skill-card sc-pink reveal-up" data-skill-cat="web"><div class="skill-icon">TW</div><div><h3>Tailwind CSS</h3><p data-i18n="skTailwind">Styling UI pastel bersih &amp; responsif</p></div></article>
+          <article class="skill-card sc-yellow reveal-up" data-skill-cat="design"><div class="skill-icon">FG</div><div><h3>Figma &amp; Canva</h3><p data-i18n="skFigma">Wireframe, aset &amp; desain grafis</p></div></article>
+          <article class="skill-card sc-sage reveal-up" data-skill-cat="design"><div class="skill-icon">GH</div><div><h3>Git &amp; GitHub</h3><p data-i18n="skGit">Simpan kode &amp; GitHub Pages</p></div></article>
+          <article class="skill-card sc-pink reveal-up" data-skill-cat="web"><div class="skill-icon">RC</div><div><h3>React &amp; TypeScript</h3><p data-i18n="skReact">Dashboard SPA modern &amp; interaktif</p></div></article>
+          <article class="skill-card sc-blue reveal-up" data-skill-cat="ai"><div class="skill-icon">IB</div><div><h3>IndoBERT &amp; Sastrawi</h3><p data-i18n="skIndobert">NER &amp; pengolahan teks Indonesia</p></div></article>
+          <article class="skill-card sc-yellow reveal-up" data-skill-cat="design"><div class="skill-icon">AS</div><div><h3>Android Studio &amp; Java</h3><p data-i18n="skAndroid">Aplikasi HP native &amp; desktop Swing</p></div></article>
+          <article class="skill-card sc-sage reveal-up" data-skill-cat="design"><div class="skill-icon">VS</div><div><h3>VS Code &amp; Colab</h3><p data-i18n="skVscode">Lingkungan ngoding &amp; eksperimen</p></div></article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 4. PROJECTS (3-COLUMN BENTO GRID) ==================== -->
+    <!-- ==================== 4. PROJECTS ==================== -->
     <section id="projects" class="section-wrap">
       <div class="container">
-        <div class="section-head reveal-up">
-          <span class="script-kicker">selected works</span>
-          <h2 class="section-title">Projects I've Worked On</h2>
-          <p class="section-desc">Karya web, AI/data, lomba, dan mobile yang sudah kurapikan—terhubung langsung ke GitHub <strong>@diaharumpurbasari-design</strong>.</p>
+        <div class="projects-head-wrap reveal-up">
+          <div class="section-head" style="margin-bottom:0;">
+            <span class="script-kicker" data-i18n="projKicker">karya pilihan</span>
+            <h2 class="section-title" data-i18n="projTitle">Proyek yang Pernah Kubuat</h2>
+            <p class="section-desc" data-i18n="projDesc">Kumpulan karya web, AI/data, lomba, dan mobile yang sudah kurapikan dan terhubung langsung ke GitHub.</p>
+          </div>
+          <div class="diecut-sticker proj-corner-sticker tilt-right">
+            <img src="assets/chibi/ide.jpg" alt="Stiker chibi Harum dapat ide" />
+          </div>
         </div>
 
-        <div class="tabs-row reveal-up" role="tablist" aria-label="Filter proyek">
-          <button type="button" class="proj-tab active" data-proj-tab="all">All Projects (9)</button>
-          <button type="button" class="proj-tab" data-proj-tab="web">Web &amp; Back-End</button>
-          <button type="button" class="proj-tab" data-proj-tab="ai">Data &amp; AI</button>
-          <button type="button" class="proj-tab" data-proj-tab="mobile">Mobile</button>
+        <div class="tabs-row reveal-up" role="tablist">
+          <button type="button" class="proj-tab active" data-proj-tab="all" data-i18n="projTabAll">Semua Proyek (9)</button>
+          <button type="button" class="proj-tab" data-proj-tab="web" data-i18n="tabWeb">Web &amp; Back-End</button>
+          <button type="button" class="proj-tab" data-proj-tab="ai" data-i18n="tabAi">Data &amp; AI</button>
+          <button type="button" class="proj-tab" data-proj-tab="mobile" data-i18n="tabMobile">Mobile</button>
         </div>
 
-        <div class="projects-grid">
-          <!-- Featured 1: Golden Combat Sports -->
-          <article class="proj-card reveal-up" data-proj-cat="web">
-            <div class="proj-thumb thumb-pink">
-              <div class="thumb-win">
-                <span class="tw-dots"><i></i><i></i><i></i></span>
-                <strong>GCS Platform</strong>
-                <small>Laravel 12 · React 19 · MySQL</small>
-              </div>
-              <span class="thumb-badge">Featured ★</span>
-            </div>
-            <div class="proj-body">
-              <div class="proj-tags">
-                <span class="tag-pill tp-pink">Web App</span>
-                <span class="tag-pill tp-blue">Laravel</span>
-              </div>
-              <h3>Golden Combat Sports Information System</h3>
-              <p>Web registration, free-trial scheduling, and payment admin system with digital receipt printing (Laravel &amp; MySQL).</p>
-              <div class="proj-actions">
-                <button type="button" class="btn-detail" data-project="gcs">View Details</button>
-                <a href="https://github.com/diaharumpurbasari-design/golden-combat-sport" target="_blank" rel="noopener noreferrer" class="btn-gh">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Featured 2: GEMASTIK XIX KTI -->
-          <article class="proj-card reveal-up" data-proj-cat="ai">
-            <div class="proj-thumb thumb-sage">
-              <div class="thumb-win">
-                <span class="tw-dots"><i></i><i></i><i></i></span>
-                <strong>Vision &amp; Audio Nav</strong>
-                <small>YOLOv8 · Lite-Mono Depth Fusion</small>
-              </div>
-              <span class="thumb-badge">GEMASTIK XIX</span>
-            </div>
-            <div class="proj-body">
-              <div class="proj-tags">
-                <span class="tag-pill tp-sage">Computer Vision</span>
-                <span class="tag-pill tp-yellow">KTI</span>
-              </div>
-              <h3>Vision &amp; Audio Navigation for the Visually Impaired</h3>
-              <p>GEMASTIK XIX KTI project combining YOLOv8 object detection and Lite-Mono monocular depth estimation for audio guidance.</p>
-              <div class="proj-actions">
-                <button type="button" class="btn-detail" data-project="gemastik">View Details</button>
-                <a href="https://drive.google.com/drive/folders/1hd_KgIpwecm5v3it19NtbK0Y5qQhO8rQ?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-gh">Docs ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Featured 3: Wae Rebo vs Komodo Streamlit -->
-          <article class="proj-card reveal-up" data-proj-cat="ai">
-            <div class="proj-thumb thumb-blue">
-              <div class="thumb-win">
-                <span class="tw-dots"><i></i><i></i><i></i></span>
-                <strong>Tourism Analytics</strong>
-                <small>Streamlit · Plotly · Folium</small>
-              </div>
-              <span class="thumb-badge">PalComTech Conf</span>
-            </div>
-            <div class="proj-body">
-              <div class="proj-tags">
-                <span class="tag-pill tp-blue">Streamlit</span>
-                <span class="tag-pill tp-pink">NLP</span>
-              </div>
-              <h3>Sentiment Analysis &amp; Co-occurrence Dashboard</h3>
-              <p>Interactive Streamlit dashboard comparing Desa Wae Rebo &amp; Komodo National Park (2nd PalComTech Student Conference).</p>
-              <div class="proj-actions">
-                <button type="button" class="btn-detail" data-project="wisata">View Details</button>
-                <a href="https://github.com/diaharumpurbasari-design/dashboard-perbandingan-wisata" target="_blank" rel="noopener noreferrer" class="btn-gh">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 4: Smart Inventory & POS -->
-          <article class="proj-card reveal-up" data-proj-cat="web">
-            <div class="proj-thumb thumb-yellow">
-              <div class="thumb-win">
-                <span class="tw-dots"><i></i><i></i><i></i></span>
-                <strong>Smart Inventory</strong>
-                <small>Laravel JWT · React 19</small>
-              </div>
-            </div>
-            <div class="proj-body">
-              <div class="proj-tags">
-                <span class="tag-pill tp-yellow">Full-Stack</span>
-                <span class="tag-pill tp-blue">JWT Auth</span>
-              </div>
-              <h3>Smart Inventory &amp; POS Web App</h3>
-              <p>Decoupled stock mutation &amp; cashier point-of-sale system with Spatie roles, reporting, and clean activity logs.</p>
-              <div class="proj-actions">
-                <button type="button" class="btn-detail" data-project="pos">View Details</button>
-                <a href="https://github.com/diaharumpurbasari-design/smart-inventory-pos" target="_blank" rel="noopener noreferrer" class="btn-gh">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 5: BN-Grams & IndoBERT -->
-          <article class="proj-card reveal-up" data-proj-cat="ai">
-            <div class="proj-thumb thumb-pink">
-              <div class="thumb-win">
-                <span class="tw-dots"><i></i><i></i><i></i></span>
-                <strong>BN-Grams + NER</strong>
-                <small>Python · IndoBERT · PHP</small>
-              </div>
-            </div>
-            <div class="proj-body">
-              <div class="proj-tags">
-                <span class="tag-pill tp-pink">IndoBERT</span>
-                <span class="tag-pill tp-sage">NLP</span>
-              </div>
-              <h3>Trending Topic Detector (BN-Grams)</h3>
-              <p>Hybrid PHP + Python web app detecting Indonesian trending topics with DF-IDFt ranking &amp; IndoBERT entity boosting.</p>
-              <div class="proj-actions">
-                <button type="button" class="btn-detail" data-project="bngrams">View Details</button>
-                <a href="https://github.com/diaharumpurbasari-design/bngrams-trend-detector" target="_blank" rel="noopener noreferrer" class="btn-gh">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 6: Indonesian Sentence Compressor -->
-          <article class="proj-card reveal-up" data-proj-cat="ai">
-            <div class="proj-thumb thumb-sage">
-              <div class="thumb-win">
-                <span class="tw-dots"><i></i><i></i><i></i></span>
-                <strong>Sentence Compressor</strong>
-                <small>Java Swing · Maven · MySQL</small>
-              </div>
-            </div>
-            <div class="proj-body">
-              <div class="proj-tags">
-                <span class="tag-pill tp-sage">Java Swing</span>
-                <span class="tag-pill tp-yellow">Text Prep</span>
-              </div>
-              <h3>Indonesian Sentence Compressor</h3>
-              <p>Desktop Java app paired with a Python crawling notebook to preprocess &amp; compress Indonesian news sentences.</p>
-              <div class="proj-actions">
-                <button type="button" class="btn-detail" data-project="compressor">View Details</button>
-                <a href="https://github.com/diaharumpurbasari-design/indonesian-sentence-compressor" target="_blank" rel="noopener noreferrer" class="btn-gh">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 7: Disaster Info Extractor -->
-          <article class="proj-card reveal-up" data-proj-cat="ai">
-            <div class="proj-thumb thumb-yellow">
-              <div class="thumb-win">
-                <span class="tw-dots"><i></i><i></i><i></i></span>
-                <strong>Disaster NLP</strong>
-                <small>Python · Regex · JSON</small>
-              </div>
-            </div>
-            <div class="proj-body">
-              <div class="proj-tags">
-                <span class="tag-pill tp-yellow">Python</span>
-                <span class="tag-pill tp-pink">NLP</span>
-              </div>
-              <h3>Disaster Report Information Extractor</h3>
-              <p>Scanner–Parser–Translator pipeline turning unstructured Indonesian disaster reports into clean JSON &amp; CSV tables.</p>
-              <div class="proj-actions">
-                <button type="button" class="btn-detail" data-project="disaster">View Details</button>
-                <a href="https://github.com/diaharumpurbasari-design/disaster-info-extractor" target="_blank" rel="noopener noreferrer" class="btn-gh">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 8: SehatIn Pharmacy -->
-          <article class="proj-card reveal-up" data-proj-cat="mobile">
-            <div class="proj-thumb thumb-blue">
-              <div class="thumb-win">
-                <span class="tw-dots"><i></i><i></i><i></i></span>
-                <strong>SehatIn App</strong>
-                <small>React · Capacitor · Gemini AI</small>
-              </div>
-            </div>
-            <div class="proj-body">
-              <div class="proj-tags">
-                <span class="tag-pill tp-blue">Hybrid App</span>
-                <span class="tag-pill tp-pink">Gemini SDK</span>
-              </div>
-              <h3>SehatIn Digital Pharmacy App</h3>
-              <p>Cross-platform web &amp; Android pharmacy catalog featuring smooth Motion UI and Gemini AI SDK readiness.</p>
-              <div class="proj-actions">
-                <button type="button" class="btn-detail" data-project="sehatin">View Details</button>
-                <a href="https://github.com/diaharumpurbasari-design/sehatin-pharmacy-app" target="_blank" rel="noopener noreferrer" class="btn-gh">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- 9: SeduhTeh Native Android -->
-          <article class="proj-card reveal-up" data-proj-cat="mobile">
-            <div class="proj-thumb thumb-pink">
-              <div class="thumb-win">
-                <span class="tw-dots"><i></i><i></i><i></i></span>
-                <strong>SeduhTeh Mobile</strong>
-                <small>Java · Android SDK · XML</small>
-              </div>
-            </div>
-            <div class="proj-body">
-              <div class="proj-tags">
-                <span class="tag-pill tp-pink">Android</span>
-                <span class="tag-pill tp-sage">Java</span>
-              </div>
-              <h3>SeduhTeh Tea Catalog App</h3>
-              <p>Native Android tea shopping app with login/register, category filters, favorites, cart manager &amp; notifications.</p>
-              <div class="proj-actions">
-                <button type="button" class="btn-detail" data-project="seduhteh">View Details</button>
-                <a href="https://github.com/diaharumpurbasari-design/seduhteh-android" target="_blank" rel="noopener noreferrer" class="btn-gh">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-        </div>
+        <div id="projects-grid" class="projects-grid"></div>
       </div>
     </section>
 
-    <!-- ==================== 5. ACHIEVEMENTS & ACTIVITIES (MINIMAL VERTICAL TIMELINE) ==================== -->
+    <!-- ==================== 5. ACHIEVEMENTS ==================== -->
     <section id="achievements" class="section-wrap section-tinted">
       <div class="container">
         <div class="section-head reveal-up">
-          <span class="script-kicker">milestones &amp; certificates</span>
-          <h2 class="section-title">Achievements &amp; Activities</h2>
-          <p class="section-desc">Sertifikasi, beasiswa, dan kegiatan akademik yang mewarnai perjalanan kuliahku sejauh ini.</p>
+          <span class="script-kicker" data-i18n="achKicker">pencapaian &amp; sertifikat</span>
+          <h2 class="section-title" data-i18n="achTitle">Prestasi &amp; Kegiatan</h2>
+          <p class="section-desc" data-i18n="achDesc">Sertifikasi, beasiswa, dan kegiatan akademik yang mewarnai perjalanan kuliahku sejauh ini.</p>
         </div>
 
         <div class="ach-layout">
-          <div class="timeline-list reveal-up">
-            <div class="timeline-item">
-              <span class="tl-dot dot-pink"></span>
-              <div class="tl-card">
-                <span class="tl-year">2026</span>
-                <h3>Google for Education Gemini Certified</h3>
-                <p>Sertifikasi resmi penerapan AI Gemini di lingkungan akademik (berlaku 2026–2029).</p>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <span class="tl-dot dot-yellow"></span>
-              <div class="tl-card">
-                <span class="tl-year">2024 – Sekarang</span>
-                <h3>Universitas Budi Luhur Academic Scholarship Recipient (Paket B)</h3>
-                <p>Penerima beasiswa akademik Program Studi S1 Teknik Informatika.</p>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <span class="tl-dot dot-blue"></span>
-              <div class="tl-card">
-                <span class="tl-year">2026</span>
-                <h3>Presenter at 2nd PalComTech Student Conference &amp; GEMASTIK XIX Participant</h3>
-                <p>Presentasi riset Dashboard Sentimen Wisata NTT dan penyusunan KTI YOLOv8 + Lite-Mono untuk tunanetra.</p>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <span class="tl-dot dot-sage"></span>
-              <div class="tl-card">
-                <span class="tl-year">2026</span>
-                <h3>Dicoding Indonesia &amp; Generation Girl AI Training</h3>
-                <p>Lulus <em>Gen AI dengan Microsoft Azure</em>, <em>Data Science dengan Microsoft Fabric</em>, &amp; program AI Training (Google.org × ADB × KOMDIGI).</p>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <span class="tl-dot dot-pink"></span>
-              <div class="tl-card">
-                <span class="tl-year">2024 – 2025</span>
-                <h3>Tableau Vizz Idol, Cyber Security &amp; Web Dev Workshops</h3>
-                <p>Zenith Academy × Tableau, Cyber Threat Intelligence UBL, SENAFTI Agentic AI, TypeScript, &amp; UI/UX.</p>
-              </div>
-            </div>
-          </div>
+          <div id="timeline-list" class="timeline-list reveal-up"></div>
 
           <aside class="ach-side-col reveal-pop">
-            <div class="diecut-sticker ach-wow-sticker tilt-right">
-              <img src="assets/chibi/arum-wow.jpg" alt="Stiker chibi Arum excited" />
-              <span class="sticker-caption">yeay, 18 sertifikat tersimpan!</span>
+            <div class="diecut-sticker ach-cert-sticker tilt-right">
+              <span class="washi-tape tape-blue" aria-hidden="true"></span>
+              <img src="assets/chibi/sertifikat.jpg" alt="Stiker chibi Harum memeluk sertifikat" />
+              <span class="sticker-caption" data-i18n="capCert">yeay, 18 sertifikat tersimpan!</span>
             </div>
 
-            <a href="https://drive.google.com/drive/folders/1hd_KgIpwecm5v3it19NtbK0Y5qQhO8rQ?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pink btn-block">
+            <a href="https://drive.google.com/drive/folders/1hd_KgIpwecm5v3it19NtbK0Y5qQhO8rQ?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pink btn-block" data-i18n="btnOpenDrive">
               Buka Semua 18 Sertifikat di Drive ↗
             </a>
+            <img src="assets/stiker/7.png" alt="" class="stiker-duck-small" aria-hidden="true" />
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 6. CONTACT SECTION ==================== -->
+    <!-- ==================== 6. CONTACT ==================== -->
     <section id="contact" class="section-wrap">
       <div class="container">
         <div class="contact-box reveal-up">
           <div class="contact-left">
-            <span class="script-kicker">say hello!</span>
-            <h2 class="section-title">Let's Connect ♡</h2>
-            <p class="contact-lead">
+            <span class="script-kicker" data-i18n="contactKicker">sapa aku yuk!</span>
+            <h2 class="section-title" data-i18n="contactTitle">Yuk Terhubung ♡</h2>
+            <p class="contact-lead" data-i18n="contactLead">
               Mau ngobrol soal peluang <strong>magang</strong>, kolaborasi proyek web/AI, atau sekadar tukar rekomendasi <em>co-op games</em> dan benang rajut? Hubungi aku lewat kanal di bawah ini ya!
             </p>
 
@@ -653,40 +416,43 @@
                 <span class="mini-label">EMAIL</span>
                 <a href="mailto:diaharum.purbasari@gmail.com" class="email-text">diaharum.purbasari@gmail.com</a>
               </div>
-              <button type="button" id="btn-copy-email" class="btn-copy-pill" data-email="diaharum.purbasari@gmail.com">Copy</button>
+              <button type="button" id="btn-copy-email" class="btn-copy-pill" data-email="diaharum.purbasari@gmail.com" data-i18n="btnCopy">Salin</button>
             </div>
 
             <div class="social-pills">
               <a href="https://github.com/diaharumpurbasari-design" target="_blank" rel="noopener noreferrer" class="soc-pill sp-white">GitHub ↗</a>
               <a href="https://www.linkedin.com/in/dia-harum-b8278a311/" target="_blank" rel="noopener noreferrer" class="soc-pill sp-blue">LinkedIn ↗</a>
               <a href="https://www.instagram.com/i.amarum?igsh=MXY5OXA1Y3l2dzZ6aw==" target="_blank" rel="noopener noreferrer" class="soc-pill sp-yellow">@i.amarum ↗</a>
-              <a href="https://drive.google.com/drive/folders/1hd_KgIpwecm5v3it19NtbK0Y5qQhO8rQ?usp=drive_link" target="_blank" rel="noopener noreferrer" class="soc-pill sp-sage">Drive Certs ↗</a>
+              <a href="https://drive.google.com/drive/folders/1hd_KgIpwecm5v3it19NtbK0Y5qQhO8rQ?usp=drive_link" target="_blank" rel="noopener noreferrer" class="soc-pill sp-sage" data-i18n="pillDrive">Drive Sertifikat ↗</a>
             </div>
           </div>
 
-          <form id="contact-form" class="contact-form">
-            <label for="msg-name">Your Name</label>
-            <input type="text" id="msg-name" placeholder="e.g. Kak Rina / HRD / Friend" required />
-
-            <label for="msg-body">Message</label>
-            <textarea id="msg-body" rows="4" placeholder="Hi Arum! I saw your portfolio and..." required></textarea>
-
-            <button type="submit" class="btn-pill btn-dark btn-block">Send Message via Email ✉</button>
-          </form>
+          <div class="contact-right-stack">
+            <div class="diecut-sticker contact-chibi-mini tilt-left">
+              <img src="assets/chibi/hubungi.jpg" alt="Stiker chibi Harum mengajak menghubungi" />
+            </div>
+            <form id="contact-form" class="contact-form">
+              <label for="msg-name" data-i18n="lblName">Nama Kamu</label>
+              <input type="text" id="msg-name" data-i18n-placeholder="phName" placeholder="Contoh: Kak Rina / HRD / Teman" required />
+              <label for="msg-body" data-i18n="lblMsg">Pesan</label>
+              <textarea id="msg-body" rows="3" data-i18n-placeholder="phMsg" placeholder="Hai Harum! Aku habis lihat portofolio kamu..." required></textarea>
+              <button type="submit" class="btn-pill btn-dark btn-block" data-i18n="btnSend">Kirim Pesan lewat Email ✉</button>
+            </form>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== FOOTER WITH PEEKING CHIBI STICKER ==================== -->
+  <!-- ==================== FOOTER WITH PEEKING CHIBI ==================== -->
   <footer class="site-footer">
     <div class="peeking-chibi-anchor">
       <div class="peeking-sticker">
-        <img src="assets/chibi/arum-peeking.jpg" alt="Stiker chibi Arum mengintip di atas footer" />
+        <img src="assets/chibi/mengintip.jpg" alt="Stiker chibi Harum mengintip di atas footer" />
       </div>
     </div>
     <div class="footer-bar">
-      <p>Made with pink code &amp; milk tea by <strong>Arum</strong> ♡</p>
+      <p data-i18n="footerMain">Dibuat dengan kode pink &amp; milk tea oleh <strong>Harum</strong> ♡</p>
       <small>Dia Harum Purbasari · Universitas Budi Luhur · Kota Tangerang, Banten</small>
     </div>
   </footer>
@@ -695,23 +461,23 @@
   <div id="proj-modal" class="modal-backdrop" hidden aria-hidden="true">
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="pm-title">
       <div class="modal-head">
-        <span id="pm-badge" class="tag-pill tp-pink">Project</span>
+        <span id="pm-badge" class="tag-pill tp-pink">Proyek</span>
         <button type="button" id="pm-close" class="modal-close" aria-label="Tutup">✕</button>
       </div>
-      <h3 id="pm-title">Title</h3>
+      <h3 id="pm-title">Judul</h3>
       <p id="pm-desc"></p>
       <div class="modal-list-box">
-        <h4>Highlights</h4>
+        <h4 data-i18n="modalHighlights">Highlight</h4>
         <ul id="pm-points"></ul>
       </div>
       <div id="pm-tags" class="proj-tags"></div>
       <div class="modal-foot">
-        <a id="pm-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pink">Open Link ↗</a>
+        <a id="pm-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-pill btn-pink">GitHub ↗</a>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden>Email copied! ✦</div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>Disalin! ✦</div>
 
   <script src="script.js"></script>
 </body>

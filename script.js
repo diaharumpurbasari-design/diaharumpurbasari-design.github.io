@@ -1,306 +1,646 @@
-const PROJECT_DATA = {
-  gcs: {
-    badge: 'Web & Back-End · Featured',
-    title: 'Golden Combat Sports Information System',
-    desc: 'Sistem informasi pendaftaran member, penjadwalan free-trial, serta dashboard admin verifikasi pembayaran & struk digital.',
-    points: [
-      'Portal publik pendaftaran & jadwal latihan (Laravel Blade & Bootstrap 5).',
-      'Dashboard admin SPA (React 19 + TypeScript) dengan verifikasi bukti bayar & cetak struk.',
-      'REST API Laravel 12 lengkap dengan role middleware & database MySQL.'
-    ],
-    tags: ['Laravel PHP', 'React 19', 'TypeScript', 'MySQL'],
-    link: 'https://github.com/diaharumpurbasari-design/golden-combat-sport',
-    linkLabel: 'View on GitHub ↗'
+const I18N = {
+  id: {
+    welcomeTitle: 'Kenalan dulu, yuk! ✨',
+    welcomeSub: 'Biar lebih akrab, aku panggil kamu siapa?',
+    welcomePlaceholder: 'Tulis namamu di sini...',
+    welcomeBtn: 'Lanjut',
+    welcomeSkip: 'Lewati dulu',
+    letterPill: 'Sebentar! Ada pesan buatmu',
+    letterHeader: 'UNTUKMU YANG SEDANG BERKUNJUNG',
+    letterBody1: 'Hai! Terima kasih sudah mampir. Saat ini aku sedang terbuka untuk kesempatan magang (internship), proyek kolaborasi, maupun eksplorasi.',
+    letterBody2: 'Kalau kamu tertarik berdiskusi atau bekerja sama, jangan ragu hubungi aku lewat media sosial atau email di bawah ini ya:',
+    letterThanks: 'Terima kasih banyak!',
+    letterSign: '— Salam hangat, Harum 🌷',
+    letterHintOpen: 'Klik di mana saja untuk membuka',
+    letterHintClose: 'Klik di luar surat untuk menutup',
+    navHome: 'Beranda',
+    navAbout: 'Tentang',
+    navSkills: 'Yang Kucoba',
+    navProjects: 'Proyek',
+    navAchievements: 'Prestasi',
+    navContact: 'Kontak',
+    navCta: 'Yuk Terhubung ♡',
+    heroScript: 'Halo dunia, aku...',
+    heroSubtitle: 'Mahasiswa Teknik Informatika • Belajar, Ngoding & Berkarya',
+    heroLead: 'Di sini aku mendokumentasikan hal-hal seru yang aku temui di dunia teknologi—karena aku masih dalam tahap belajar, bertumbuh, dan terus mencoba hal baru di setiap projek.',
+    heroBtnJourney: 'Lihat Perjalananku',
+    heroBtnCv: 'Curriculum Vitae',
+    heroBadgeHi: 'Hai, salam kenal! ♡',
+    aboutKicker: 'yuk kenalan lebih dekat',
+    aboutTitle: 'Tentang Aku',
+    aboutText: 'Hai! Aku <strong>Dia Harum Purbasari</strong> (bisa dipanggil <strong>Harum</strong>), mahasiswa Teknik Informatika di <strong>Universitas Budi Luhur</strong>. Aku masih aktif belajar, ngoding, dan mencoba banyak hal di dunia teknologi. Aku belum sampai di tahap ahli—portofolio ini berisi rangkuman perjalanan kuliahku, tempat aku berbagi hal-hal menarik yang pernah aku buat dan pelajari sejauh ini.',
+    statRepos: 'Repo GitHub',
+    statCerts: 'Sertifikat',
+    statYear: 'Mulai UBL',
+    funFactsLabel: 'HAL-HAL YANG AKU SUKA',
+    ff1: '🧶 Merajut (Crocheting)',
+    ff2: '📖 Membaca',
+    ff3: '🎨 Desain Grafis',
+    ff4: '🎮 Co-op Games',
+    funFactsNote: 'Aku juga suka tampilan yang rapi, warna pastel kalem, dan minuman manis dingin sambil mengerjakan tugas atau proyek!',
+    capThinking: 'lagi mikirin ide project baru...',
+    skillsKicker: 'tools & teknologi',
+    skillsTitle: 'Yang Pernah Kucoba',
+    skillsDesc: 'Kumpulan bahasa, framework, dan tools yang pernah kupakai untuk tugas kuliah, lomba, dan eksplorasi mandiri.',
+    tabAll: 'Semua',
+    tabWeb: 'Web & Back-End',
+    tabAi: 'Data & AI',
+    tabDesign: 'Desain & Tools',
+    tabMobile: 'Mobile',
+    skLaravel: 'REST API, portal Blade, auth & RBAC',
+    skMysql: 'Perancangan tabel & query relasional',
+    skPython: 'Pipeline NLP, crawling & ML',
+    skYolo: 'Deteksi objek & estimasi jarak',
+    skStreamlit: 'Dashboard data & peta interaktif',
+    skTailwind: 'Styling UI pastel bersih & responsif',
+    skFigma: 'Wireframe, aset & desain grafis',
+    skGit: 'Simpan kode & GitHub Pages',
+    skReact: 'Dashboard SPA modern & interaktif',
+    skIndobert: 'NER & pengolahan teks Indonesia',
+    skAndroid: 'Aplikasi HP native & desktop Swing',
+    skVscode: 'Lingkungan ngoding & eksperimen',
+    projKicker: 'karya pilihan',
+    projTitle: 'Proyek yang Pernah Kubuat',
+    projDesc: 'Kumpulan karya web, AI/data, lomba, dan mobile yang sudah kurapikan dan terhubung langsung ke GitHub.',
+    projTabAll: 'Semua Proyek (9)',
+    achKicker: 'pencapaian & sertifikat',
+    achTitle: 'Prestasi & Kegiatan',
+    achDesc: 'Sertifikasi, beasiswa, dan kegiatan akademik yang mewarnai perjalanan kuliahku sejauh ini.',
+    capCert: 'yeay, 18 sertifikat tersimpan!',
+    btnOpenDrive: 'Buka Semua 18 Sertifikat di Drive ↗',
+    contactKicker: 'sapa aku yuk!',
+    contactTitle: 'Yuk Terhubung ♡',
+    contactLead: 'Mau ngobrol soal peluang <strong>magang</strong>, kolaborasi proyek web/AI, atau sekadar tukar rekomendasi <em>co-op games</em> dan benang rajut? Hubungi aku lewat kanal di bawah ini ya!',
+    btnCopy: 'Salin',
+    btnCopied: 'Tersalin ✓',
+    pillDrive: 'Drive Sertifikat ↗',
+    lblName: 'Nama Kamu',
+    phName: 'Contoh: Kak Rina / HRD / Teman',
+    lblMsg: 'Pesan',
+    phMsg: 'Hai Harum! Aku habis lihat portofolio kamu...',
+    btnSend: 'Kirim Pesan lewat Email ✉',
+    footerMain: 'Dibuat dengan kode pink &amp; milk tea oleh <strong>Harum</strong> ♡',
+    modalHighlights: 'Highlight Utama',
+    btnViewDetail: 'Lihat Detail',
+    cvToast: 'File PDF Curriculum Vitae akan segera dipasang di sini! 🌷',
+    nowJson: `{
+  "nama": "Dia Harum Purbasari",
+  "panggilan": "Harum",
+  "kampus": "Universitas Budi Luhur",
+  "fokus_sekarang": ["Full-Stack Web", "NLP Bahasa Indonesia", "Computer Vision"],
+  "status": "Terbuka untuk magang & kolaborasi ✨"
+}`,
+    ticker: [
+      'MAHASISWA TEKNIK INFORMATIKA · UNIVERSITAS BUDI LUHUR',
+      'BELAJAR WEB, DATA & AI',
+      'TERBUKA UNTUK MAGANG & KOLABORASI',
+      '9 REPO LIVE DI GITHUB',
+      '18 SERTIFIKAT RESMI'
+    ]
   },
-  gemastik: {
-    badge: 'Computer Vision · GEMASTIK XIX KTI',
-    title: 'Vision & Audio Navigation for the Visually Impaired',
-    desc: 'Karya Tulis Ilmiah GEMASTIK XIX yang menggabungkan deteksi objek YOLOv8 dan estimasi kedalaman Lite-Mono untuk panduan navigasi berbasis audio.',
-    points: [
-      'Mengidentifikasi rintangan di sekitar pengguna secara real-time menggunakan YOLOv8.',
-      'Menggabungkan informasi jarak dengan model monocular depth Lite-Mono.',
-      'Menyampaikan peringatan jarak & arah dalam bentuk umpan balik suara yang ramah pengguna.'
-    ],
-    tags: ['Python', 'YOLOv8', 'Lite-Mono', 'Computer Vision'],
-    link: 'https://drive.google.com/drive/folders/1hd_KgIpwecm5v3it19NtbK0Y5qQhO8rQ?usp=drive_link',
-    linkLabel: 'View Certificates / Docs ↗'
-  },
-  wisata: {
-    badge: 'Data & AI · 2nd PalComTech Student Conference',
-    title: 'Sentiment Analysis & Co-occurrence Dashboard',
-    desc: 'Dashboard Streamlit interaktif yang membandingkan sentimen ulasan wisatawan dan jaringan kata pada Desa Wae Rebo vs Taman Nasional Komodo.',
-    points: [
-      'Visualisasi peta lokasi interaktif dengan Folium & grafik komparasi Plotly.',
-      'Analisis topik populer menggunakan WordCloud dan grafik co-occurrence NetworkX.',
-      'Dipresentasikan pada 2nd PalComTech Student Conference.'
-    ],
-    tags: ['Python', 'Streamlit', 'Plotly', 'Folium', 'NetworkX'],
-    link: 'https://github.com/diaharumpurbasari-design/dashboard-perbandingan-wisata',
-    linkLabel: 'View on GitHub ↗'
-  },
-  pos: {
-    badge: 'Web & Back-End',
-    title: 'Smart Inventory & POS Web App',
-    desc: 'Aplikasi inventori gudang & kasir (Point of Sale) berarsitektur terpisah antara Laravel 12 JWT REST API dan React 19 SPA.',
-    points: [
-      'Autentikasi JWT & pengaturan hak akses berbasis Spatie Permission.',
-      'Manajemen barang, kategori, mutasi stok otomatis, dan transaksi kasir.',
-      'Tampilan bersih minimalis lengkap dengan activity log.'
-    ],
-    tags: ['Laravel 12', 'JWT', 'React 19', 'Tailwind CSS', 'MySQL'],
-    link: 'https://github.com/diaharumpurbasari-design/smart-inventory-pos',
-    linkLabel: 'View on GitHub ↗'
-  },
-  bngrams: {
-    badge: 'Data & AI · Applied NLP',
-    title: 'Trending Topic Detector (BN-Grams & IndoBERT)',
-    desc: 'Aplikasi web hybrid PHP + Python untuk mendeteksi topik hangat Bahasa Indonesia per rentang waktu dengan metode BN-Grams dan IndoBERT NER.',
-    points: [
-      'Pipeline preprocessing teks Bahasa Indonesia (slang, stopword, stemming Sastrawi).',
-      'Perangkingan topik dengan DF-IDFt & klasterisasi Group Average Linkage.',
-      'Entity boosting menggunakan model cahya/bert-base-indonesian-NER.'
-    ],
-    tags: ['Python', 'IndoBERT NER', 'PHP', 'MySQL', 'Sastrawi'],
-    link: 'https://github.com/diaharumpurbasari-design/bngrams-trend-detector',
-    linkLabel: 'View on GitHub ↗'
-  },
-  compressor: {
-    badge: 'Desktop & NLP',
-    title: 'Indonesian Sentence Compressor',
-    desc: 'Aplikasi desktop Java Swing + Maven + MySQL yang dilengkapi notebook Python untuk crawling berita & meringkas kalimat Bahasa Indonesia.',
-    points: [
-      'Prapemrosesan teks berita (`TextPreprocessor.java`) dan kompresi kalimat (`SentenceCompressor.java`).',
-      'Antarmuka desktop Swing untuk melihat perbandingan hasil ringkasan & simpan ke MySQL.'
-    ],
-    tags: ['Java Swing', 'Maven', 'MySQL', 'Python'],
-    link: 'https://github.com/diaharumpurbasari-design/indonesian-sentence-compressor',
-    linkLabel: 'View on GitHub ↗'
-  },
-  disaster: {
-    badge: 'Data & AI · NLP Pipeline',
-    title: 'Disaster Report Information Extractor',
-    desc: 'Pipeline ekstraksi informasi berbasis aturan (Scanner → Regex Parser → JSON Translator) untuk merapikan laporan berita bencana alam.',
-    points: [
-      'Mengubah teks bebas menjadi format JSON & tabel CSV terstruktur.',
-      'Menampilkan evaluasi ekstraksi dan grafik ringkasan di Jupyter Notebook.'
-    ],
-    tags: ['Python', 'Regex Parser', 'JSON', 'Jupyter'],
-    link: 'https://github.com/diaharumpurbasari-design/disaster-info-extractor',
-    linkLabel: 'View on GitHub ↗'
-  },
-  sehatin: {
-    badge: 'Mobile & Hybrid App',
-    title: 'SehatIn Digital Pharmacy App',
-    desc: 'Katalog apotek digital lintas platform (Web & Android Capacitor) dengan animasi halus Motion & integrasi Gemini AI SDK.',
-    points: [
-      'Antarmuka katalog obat dan vitamin responsif dengan React 19 & Tailwind CSS.',
-      'Siap dikemas ke Android via Capacitor & konfigurasi Gemini API.'
-    ],
-    tags: ['React 19', 'TypeScript', 'Capacitor', 'Gemini AI'],
-    link: 'https://github.com/diaharumpurbasari-design/sehatin-pharmacy-app',
-    linkLabel: 'View on GitHub ↗'
-  },
-  seduhteh: {
-    badge: 'Native Android App',
-    title: 'SeduhTeh Tea Catalog App',
-    desc: 'Aplikasi katalog belanja minuman teh berbasis Android Native (Java & XML) dengan alur lengkap dari login sampai keranjang belanja.',
-    points: [
-      'Fitur Login, Register, filter kategori teh, favorit, keranjang (`CartManager`), & notifikasi.',
-      'Menggunakan RecyclerView Adapter dan layout XML responsif.'
-    ],
-    tags: ['Java', 'Android SDK', 'RecyclerView', 'XML'],
-    link: 'https://github.com/diaharumpurbasari-design/seduhteh-android',
-    linkLabel: 'View on GitHub ↗'
+  en: {
+    welcomeTitle: "Let's say hi first! ✨",
+    welcomeSub: 'What should I call you?',
+    welcomePlaceholder: 'Write your name here...',
+    welcomeBtn: "Let's go!",
+    welcomeSkip: 'Skip for now',
+    letterPill: "Hey wait! There's a message for you",
+    letterHeader: 'FOR YOU, WHO IS VISITING TODAY',
+    letterBody1: "Hi! Thank you so much for stopping by. I'm currently open for internship opportunities, collaborative projects, and creative tech explorations.",
+    letterBody2: "If you'd love to discuss or work together, feel free to reach out via social media or email below:",
+    letterThanks: 'Thank you so much!',
+    letterSign: '— Warm regards, Harum 🌷',
+    letterHintOpen: 'Tap anywhere to open',
+    letterHintClose: 'Tap outside the letter to close',
+    navHome: 'Home',
+    navAbout: 'About',
+    navSkills: "What I've Tried",
+    navProjects: 'Projects',
+    navAchievements: 'Achievements',
+    navContact: 'Contact',
+    navCta: "Let's Connect ♡",
+    heroScript: "Hello world, I'm...",
+    heroSubtitle: 'Informatics Student • Learning, Coding & Creating',
+    heroLead: "Here I document the fun things I discover in technology—because I'm still learning, growing, and trying something new in every single project.",
+    heroBtnJourney: 'See My Journey',
+    heroBtnCv: 'Curriculum Vitae',
+    heroBadgeHi: 'Hi, nice to meet you! ♡',
+    aboutKicker: 'get to know me',
+    aboutTitle: 'About Me',
+    aboutText: "Hi! I'm <strong>Dia Harum Purbasari</strong> (you can call me <strong>Harum</strong>), an Informatics Engineering student at <strong>Universitas Budi Luhur</strong>. I'm actively learning, coding, and exploring many areas of technology. I'm not an expert yet—this portfolio captures my college journey and the exciting things I've built so far.",
+    statRepos: 'GitHub Repos',
+    statCerts: 'Certificates',
+    statYear: 'Started UBL',
+    funFactsLabel: 'FUN FACTS & LITTLE JOYS',
+    ff1: '🧶 Crocheting',
+    ff2: '📖 Reading',
+    ff3: '🎨 Graphic Design',
+    ff4: '🎮 Co-op Games',
+    funFactsNote: 'I also love neat layouts, soft pastel colors, and iced sweet drinks while working on projects!',
+    capThinking: 'thinking of a new project idea...',
+    skillsKicker: 'tools & stack',
+    skillsTitle: "What I've Tried",
+    skillsDesc: "A collection of languages, frameworks, and tools I've used across coursework, competitions, and personal explorations.",
+    tabAll: 'All',
+    tabWeb: 'Web & Back-End',
+    tabAi: 'Data & AI',
+    tabDesign: 'Design & Tools',
+    tabMobile: 'Mobile',
+    skLaravel: 'REST API, Blade portal, auth & RBAC',
+    skMysql: 'Relational schema & query design',
+    skPython: 'NLP pipelines, crawling & ML',
+    skYolo: 'Object detection & depth fusion',
+    skStreamlit: 'Interactive data dashboards & maps',
+    skTailwind: 'Clean, responsive pastel UI styling',
+    skFigma: 'Wireframing, assets & graphic design',
+    skGit: 'Version control & GitHub Pages',
+    skReact: 'Modern SPA dashboards & hooks',
+    skIndobert: 'Indonesian NER & text preprocessing',
+    skAndroid: 'Native mobile apps & Swing desktop',
+    skVscode: 'Daily coding & notebook experiments',
+    projKicker: 'selected works',
+    projTitle: "Projects I've Worked On",
+    projDesc: 'Web, AI/data, competition, and mobile works organized cleanly and linked directly to GitHub.',
+    projTabAll: 'All Projects (9)',
+    achKicker: 'milestones & certificates',
+    achTitle: 'Achievements & Activities',
+    achDesc: 'Certifications, scholarship, and academic milestones from my journey so far.',
+    capCert: 'yay, 18 certificates saved!',
+    btnOpenDrive: 'Open All 18 Certificates on Drive ↗',
+    contactKicker: 'say hello!',
+    contactTitle: "Let's Connect ♡",
+    contactLead: "Want to chat about <strong>internship</strong> opportunities, web/AI collaborations, or just swap <em>co-op game</em> and crochet tips? Reach out anytime!",
+    btnCopy: 'Copy',
+    btnCopied: 'Copied ✓',
+    pillDrive: 'Drive Certs ↗',
+    lblName: 'Your Name',
+    phName: 'e.g. Rina / Recruiter / Friend',
+    lblMsg: 'Message',
+    phMsg: 'Hi Harum! I saw your portfolio and...',
+    btnSend: 'Send Message via Email ✉',
+    footerMain: 'Made with pink code &amp; milk tea by <strong>Harum</strong> ♡',
+    modalHighlights: 'Highlights',
+    btnViewDetail: 'View Details',
+    cvToast: 'Curriculum Vitae PDF will be attached here soon! 🌷',
+    nowJson: `{
+  "name": "Dia Harum Purbasari",
+  "nickname": "Harum",
+  "university": "Universitas Budi Luhur",
+  "currently_exploring": ["Full-Stack Web", "Indonesian NLP", "Computer Vision"],
+  "status": "Open for internships & collaborations ✨"
+}`,
+    ticker: [
+      'INFORMATICS STUDENT · UNIVERSITAS BUDI LUHUR',
+      'LEARNING WEB, DATA & AI',
+      'OPEN FOR INTERNSHIP & COLLABORATION',
+      '9 LIVE REPOS ON GITHUB',
+      '18 OFFICIAL CERTIFICATES'
+    ]
   }
 };
 
+const PROJECTS = [
+  {
+    key: 'gcs', cat: 'web', thumb: 'thumb-pink', win: 'GCS Platform', winSub: 'Laravel 12 · React 19 · MySQL', badge: 'Featured ★',
+    tags: [{ t: 'Web App', c: 'tp-pink' }, { t: 'Laravel', c: 'tp-blue' }],
+    link: 'https://github.com/diaharumpurbasari-design/golden-combat-sport', label: 'GitHub ↗',
+    id: { title: 'Sistem Informasi Golden Combat Sports', desc: 'Website pendaftaran member, penjadwalan free-trial, serta dashboard admin verifikasi pembayaran & struk digital.', points: ['Portal publik pendaftaran & jadwal latihan (Laravel Blade & Bootstrap 5).', 'Dashboard admin SPA (React 19 + TypeScript) dengan verifikasi bukti bayar & cetak struk.', 'REST API Laravel 12 lengkap dengan role middleware & database MySQL.'] },
+    en: { title: 'Golden Combat Sports Information System', desc: 'Web registration, free-trial scheduling, and payment admin system with digital receipt printing (Laravel & MySQL).', points: ['Public registration & schedule portal (Laravel Blade & Bootstrap 5).', 'Admin dashboard SPA (React 19 + TypeScript) with payment verification & receipts.', 'Laravel 12 REST API with role middleware & MySQL database.'] }
+  },
+  {
+    key: 'gemastik', cat: 'ai', thumb: 'thumb-sage', win: 'Vision & Audio Nav', winSub: 'YOLOv8 · Lite-Mono Depth Fusion', badge: 'GEMASTIK XIX',
+    tags: [{ t: 'Computer Vision', c: 'tp-sage' }, { t: 'KTI', c: 'tp-yellow' }],
+    link: 'https://drive.google.com/drive/folders/1hd_KgIpwecm5v3it19NtbK0Y5qQhO8rQ?usp=drive_link', label: 'Docs ↗',
+    id: { title: 'Navigasi Visi & Audio untuk Tunanetra', desc: 'Proyek KTI GEMASTIK XIX yang menggabungkan deteksi objek YOLOv8 dan estimasi jarak Lite-Mono untuk panduan suara.', points: ['Deteksi rintangan real-time menggunakan YOLOv8.', 'Penggabungan estimasi kedalaman monokular dengan Lite-Mono.', 'Umpan balik suara ramah pengguna untuk arah dan jarak aman.'] },
+    en: { title: 'Vision & Audio Navigation for the Visually Impaired', desc: 'GEMASTIK XIX KTI project using YOLOv8 object detection and Lite-Mono depth fusion for audio guidance.', points: ['Real-time obstacle detection using YOLOv8.', 'Monocular depth estimation fusion via Lite-Mono.', 'Accessible audio alerts guiding direction and obstacle distance.'] }
+  },
+  {
+    key: 'wisata', cat: 'ai', thumb: 'thumb-blue', win: 'Tourism Analytics', winSub: 'Streamlit · Plotly · Folium', badge: 'PalComTech Conf',
+    tags: [{ t: 'Streamlit', c: 'tp-blue' }, { t: 'NLP', c: 'tp-pink' }],
+    link: 'https://github.com/diaharumpurbasari-design/dashboard-perbandingan-wisata', label: 'GitHub ↗',
+    id: { title: 'Dashboard Sentimen & Co-occurrence Wisata', desc: 'Dashboard Streamlit interaktif untuk Desa Wae Rebo & Taman Nasional Komodo (2nd PalComTech Student Conference).', points: ['Peta interaktif dengan Folium & grafik komparasi Plotly.', 'WordCloud dan jaringan kata (NetworkX) dari ulasan wisatawan.', 'Dipresentasikan pada 2nd PalComTech Student Conference.'] },
+    en: { title: 'Sentiment Analysis & Co-occurrence Dashboard', desc: 'Interactive Streamlit dashboard for Desa Wae Rebo & Komodo National Park (2nd PalComTech Student Conference).', points: ['Interactive Folium maps & Plotly comparative charts.', 'WordCloud and co-occurrence network graph (NetworkX).', 'Presented at the 2nd PalComTech Student Conference.'] }
+  },
+  {
+    key: 'pos', cat: 'web', thumb: 'thumb-yellow', win: 'Smart Inventory', winSub: 'Laravel JWT · React 19',
+    tags: [{ t: 'Full-Stack', c: 'tp-yellow' }, { t: 'JWT Auth', c: 'tp-blue' }],
+    link: 'https://github.com/diaharumpurbasari-design/smart-inventory-pos', label: 'GitHub ↗',
+    id: { title: 'Smart Inventory & POS Web App', desc: 'Aplikasi stok gudang & kasir berarsitektur terpisah antara Laravel 12 JWT API dan React 19 SPA.', points: ['Autentikasi JWT & hak akses berbasis Spatie Permission.', 'Mutasi stok otomatis, transaksi kasir & activity log.'] },
+    en: { title: 'Smart Inventory & POS Web App', desc: 'Decoupled stock mutation & cashier POS web app with Laravel 12 JWT API and React 19 SPA.', points: ['JWT authentication & Spatie role-based permissions.', 'Automated stock mutations, cashier workflow & activity logs.'] }
+  },
+  {
+    key: 'bngrams', cat: 'ai', thumb: 'thumb-pink', win: 'BN-Grams + NER', winSub: 'Python · IndoBERT · PHP',
+    tags: [{ t: 'IndoBERT', c: 'tp-pink' }, { t: 'NLP', c: 'tp-sage' }],
+    link: 'https://github.com/diaharumpurbasari-design/bngrams-trend-detector', label: 'GitHub ↗',
+    id: { title: 'Pendeteksi Topik Ramai (BN-Grams)', desc: 'Web hybrid PHP + Python untuk menemukan topik populer Bahasa Indonesia dengan DF-IDFt & IndoBERT NER.', points: ['Normalisasi kamus slang, stopword & stemming Sastrawi.', 'Entity boosting menggunakan model cahya/bert-base-indonesian-NER.'] },
+    en: { title: 'Trending Topic Detector (BN-Grams)', desc: 'Hybrid PHP + Python web app detecting Indonesian trending topics with DF-IDFt & IndoBERT entity boosting.', points: ['Indonesian slang normalization, stopwords & Sastrawi stemming.', 'Entity boosting powered by cahya/bert-base-indonesian-NER.'] }
+  },
+  {
+    key: 'compressor', cat: 'ai', thumb: 'thumb-sage', win: 'Sentence Compressor', winSub: 'Java Swing · Maven · MySQL',
+    tags: [{ t: 'Java Swing', c: 'tp-sage' }, { t: 'Text Prep', c: 'tp-yellow' }],
+    link: 'https://github.com/diaharumpurbasari-design/indonesian-sentence-compressor', label: 'GitHub ↗',
+    id: { title: 'Mesin Peringkasan Kalimat Berita', desc: 'Aplikasi desktop Java Swing + MySQL dilengkapi notebook crawling Python untuk meringkas kalimat berita Indonesia.', points: ['Modul TextPreprocessor & SentenceCompressor terpisah rapi.', 'Hasil ringkasan tersimpan langsung di database MySQL.'] },
+    en: { title: 'Indonesian Sentence Compressor', desc: 'Desktop Java Swing + MySQL app paired with a Python crawling notebook to compress Indonesian news sentences.', points: ['Cleanly separated TextPreprocessor & SentenceCompressor modules.', 'Stores summarized results directly inside MySQL.'] }
+  },
+  {
+    key: 'disaster', cat: 'ai', thumb: 'thumb-yellow', win: 'Disaster NLP', winSub: 'Python · Regex · JSON',
+    tags: [{ t: 'Python', c: 'tp-yellow' }, { t: 'NLP', c: 'tp-pink' }],
+    link: 'https://github.com/diaharumpurbasari-design/disaster-info-extractor', label: 'GitHub ↗',
+    id: { title: 'Ekstraktor Informasi Berita Bencana', desc: 'Pipeline Scanner → Regex Parser → JSON untuk mengubah laporan bencana bebas menjadi tabel terstruktur.', points: ['Ekstraksi otomatis jenis bencana, lokasi, waktu & dampak.', 'Output bersih JSON & CSV disertai visualisasi notebook.'] },
+    en: { title: 'Disaster Report Information Extractor', desc: 'Scanner–Parser–Translator pipeline turning unstructured Indonesian disaster reports into clean JSON & CSV.', points: ['Extracts disaster type, location, date & impact metrics.', 'Clean JSON & CSV outputs with notebook charts.'] }
+  },
+  {
+    key: 'sehatin', cat: 'mobile', thumb: 'thumb-blue', win: 'SehatIn App', winSub: 'React · Capacitor · Gemini AI',
+    tags: [{ t: 'Hybrid App', c: 'tp-blue' }, { t: 'Gemini SDK', c: 'tp-pink' }],
+    link: 'https://github.com/diaharumpurbasari-design/sehatin-pharmacy-app', label: 'GitHub ↗',
+    id: { title: 'Aplikasi Apotek Digital SehatIn', desc: 'Katalog apotek lintas platform (Web & Android Capacitor) dengan transisi halus & SDK Gemini AI.', points: ['Antarmuka responsif React 19 & Tailwind CSS.', 'Siap dikemas ke Android via Capacitor.'] },
+    en: { title: 'SehatIn Digital Pharmacy App', desc: 'Cross-platform web & Android pharmacy catalog featuring smooth Motion UI and Gemini AI SDK.', points: ['Responsive React 19 & Tailwind CSS storefront.', 'Ready for Android packaging via Capacitor.'] }
+  },
+  {
+    key: 'seduhteh', cat: 'mobile', thumb: 'thumb-pink', win: 'SeduhTeh Mobile', winSub: 'Java · Android SDK · XML',
+    tags: [{ t: 'Android', c: 'tp-pink' }, { t: 'Java', c: 'tp-sage' }],
+    link: 'https://github.com/diaharumpurbasari-design/seduhteh-android', label: 'GitHub ↗',
+    id: { title: 'Aplikasi Belanja Teh (SeduhTeh)', desc: 'Aplikasi Android native (Java & XML) dengan login, filter kategori, favorit, keranjang & notifikasi.', points: ['Alur UI belanja lengkap dengan RecyclerView Adapter.', 'Pengelolaan keranjang lokal lewat CartManager.'] },
+    en: { title: 'SeduhTeh Tea Catalog App', desc: 'Native Android tea shopping app with login/register, category filters, favorites, cart manager & notifications.', points: ['Complete shopping flow built with RecyclerView.', 'Local cart state managed via CartManager.'] }
+  }
+];
+
+const ACHIEVEMENTS = [
+  { dot: 'dot-pink', year: '2026', id: { t: 'Google for Education Gemini Certified', d: 'Sertifikasi resmi penerapan AI Gemini di lingkungan akademik (berlaku 2026–2029).' }, en: { t: 'Google for Education Gemini Certified', d: 'Official certification in Gemini AI for academic environments (valid 2026–2029).' } },
+  { dot: 'dot-yellow', year: '2024 – Sekarang / Present', id: { t: 'Penerima Beasiswa Akademik Universitas Budi Luhur (Paket B)', d: 'Beasiswa akademik Program Studi S1 Teknik Informatika.' }, en: { t: 'Universitas Budi Luhur Academic Scholarship Recipient (Paket B)', d: 'Academic scholarship awardee in Informatics Engineering.' } },
+  { dot: 'dot-blue', year: '2026', id: { t: 'Presenter 2nd PalComTech Student Conference & Peserta GEMASTIK XIX', d: 'Presentasi Dashboard Sentimen Wisata NTT dan penyusunan KTI YOLOv8 + Lite-Mono untuk tunanetra.' }, en: { t: 'Presenter at 2nd PalComTech Student Conference & GEMASTIK XIX Participant', d: 'Presented tourism sentiment dashboard research and built YOLOv8 + Lite-Mono KTI paper.' } },
+  { dot: 'dot-sage', year: '2026', id: { t: 'Dicoding Indonesia & Generation Girl AI Training', d: 'Lulus Gen AI dengan Microsoft Azure, Data Science dengan Microsoft Fabric, & pelatihan AI (Google.org × ADB × KOMDIGI).' }, en: { t: 'Dicoding Indonesia & Generation Girl AI Training', d: 'Completed Gen AI on Azure, Data Science on Microsoft Fabric, & AI Training (Google.org × ADB × KOMDIGI).' } },
+  { dot: 'dot-pink', year: '2024 – 2025', id: { t: 'Tableau Vizz Idol, Cyber Security & Web Workshops', d: 'Zenith Academy × Tableau, Cyber Threat Intelligence UBL, SENAFTI Agentic AI, TypeScript, & UI/UX.' }, en: { t: 'Tableau Vizz Idol, Cyber Security & Web Workshops', d: 'Zenith Academy × Tableau, Cyber Threat Intelligence UBL, SENAFTI Agentic AI, TypeScript, & UI/UX.' } }
+];
+
+let currentLang = localStorage.getItem('harum_lang') || 'id';
+let visitorName = sessionStorage.getItem('harum_visitor_name') || '';
+
+function updateGreetingText() {
+  const pill = document.getElementById('personalized-greeting');
+  const envTag = document.getElementById('envelope-name-tag');
+  if (pill) {
+    if (visitorName) {
+      pill.textContent = currentLang === 'id' ? `Hai ${visitorName}, salam kenal! ✨` : `Hi ${visitorName}, nice to meet you! ✨`;
+    } else {
+      pill.textContent = currentLang === 'id' ? 'Hai Bestie, salam kenal! ✨' : 'Hi Bestie, nice to meet you! ✨';
+    }
+  }
+  if (envTag) {
+    envTag.textContent = currentLang === 'id'
+      ? (visitorName ? `untukmu ${visitorName}` : 'untukmu')
+      : (visitorName ? `for ${visitorName}` : 'for you');
+  }
+}
+
+function renderProjects(filterCat = 'all') {
+  const grid = document.getElementById('projects-grid');
+  if (!grid) return;
+  const dict = I18N[currentLang];
+  grid.innerHTML = '';
+  PROJECTS.forEach((p) => {
+    if (filterCat !== 'all' && p.cat !== filterCat) return;
+    const loc = p[currentLang];
+    const badgeHtml = p.badge ? `<span class="thumb-badge">${p.badge}</span>` : '';
+    const tagsHtml = p.tags.map((tg) => `<span class="tag-pill ${tg.c}">${tg.t}</span>`).join('');
+    const card = document.createElement('article');
+    card.className = 'proj-card reveal-up is-visible';
+    card.innerHTML = `
+      <div class="proj-thumb ${p.thumb}">
+        <div class="thumb-win">
+          <span class="tw-dots"><i></i><i></i><i></i></span>
+          <strong>${p.win}</strong>
+          <small>${p.winSub}</small>
+        </div>
+        ${badgeHtml}
+      </div>
+      <div class="proj-body">
+        <div class="proj-tags">${tagsHtml}</div>
+        <h3>${loc.title}</h3>
+        <p>${loc.desc}</p>
+        <div class="proj-actions">
+          <button type="button" class="btn-detail" data-project="${p.key}">${dict.btnViewDetail}</button>
+          <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn-gh">${p.label}</a>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  grid.querySelectorAll('[data-project]').forEach((btn) => {
+    btn.addEventListener('click', () => openProjectModal(btn.dataset.project));
+  });
+}
+
+function renderTimeline() {
+  const list = document.getElementById('timeline-list');
+  if (!list) return;
+  list.innerHTML = '';
+  ACHIEVEMENTS.forEach((a) => {
+    const loc = a[currentLang];
+    const yr = a.year.replace('Sekarang / Present', currentLang === 'id' ? 'Sekarang' : 'Present');
+    const div = document.createElement('div');
+    div.className = 'timeline-item';
+    div.innerHTML = `
+      <span class="tl-dot ${a.dot}"></span>
+      <div class="tl-card">
+        <span class="tl-year">${yr}</span>
+        <h3>${loc.t}</h3>
+        <p>${loc.d}</p>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function renderTicker() {
+  const track = document.getElementById('ticker-track');
+  if (!track) return;
+  const items = I18N[currentLang].ticker;
+  const full = [...items, ...items, ...items];
+  track.innerHTML = full.map((txt, i) => `<span>${txt}</span><span>${i % 2 === 0 ? '✦' : '♡'}</span>`).join('');
+}
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  localStorage.setItem('harum_lang', lang);
+  document.documentElement.lang = lang;
+
+  const dict = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n;
+    if (dict[key]) el.innerHTML = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    const key = el.dataset.i18nPlaceholder;
+    if (dict[key]) el.placeholder = dict[key];
+  });
+  document.querySelectorAll('[data-lang-set]').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.langSet === lang);
+  });
+
+  updateGreetingText();
+  const nowJsonEl = document.getElementById('about-now-json');
+  if (nowJsonEl && dict.nowJson) nowJsonEl.textContent = dict.nowJson;
+  renderTicker();
+  const activeProjTab = document.querySelector('.proj-tab.active');
+  renderProjects(activeProjTab ? activeProjTab.dataset.projTab : 'all');
+  renderTimeline();
+}
+
+function openProjectModal(key) {
+  const p = PROJECTS.find((item) => item.key === key);
+  const modal = document.getElementById('proj-modal');
+  if (!p || !modal) return;
+  const loc = p[currentLang];
+  document.getElementById('pm-badge').textContent = p.tags.map((x) => x.t).join(' · ');
+  document.getElementById('pm-title').textContent = loc.title;
+  document.getElementById('pm-desc').textContent = loc.desc;
+  const pts = document.getElementById('pm-points');
+  pts.innerHTML = loc.points.map((x) => `<li>${x}</li>`).join('');
+  document.getElementById('pm-tags').innerHTML = p.tags.map((tg) => `<span class="tag-pill ${tg.c}">${tg.t}</span>`).join('');
+  const link = document.getElementById('pm-link');
+  link.href = p.link;
+  link.textContent = p.label;
+  modal.hidden = false;
+  modal.setAttribute('aria-hidden', 'false');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(window.__harumToast);
+  window.__harumToast = setTimeout(() => { t.hidden = true; }, 2600);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Sparkle cursor follower
+  applyLanguage(currentLang);
+
+  // Language switcher buttons
+  document.querySelectorAll('[data-lang-set]').forEach((btn) => {
+    btn.addEventListener('click', () => applyLanguage(btn.dataset.langSet));
+  });
+
+  // 1. Welcome Popup (Kenalan dulu yuk!)
+  const welcomeModal = document.getElementById('welcome-modal');
+  const welcomeForm = document.getElementById('welcome-form');
+  const skipBtn = document.getElementById('welcome-skip-btn');
+  const nameInput = document.getElementById('visitor-name-input');
+
+  function finishWelcome(nameVal) {
+    visitorName = (nameVal || '').trim();
+    sessionStorage.setItem('harum_visitor_name', visitorName);
+    sessionStorage.setItem('harum_welcomed', '1');
+    updateGreetingText();
+    if (welcomeModal) {
+      welcomeModal.hidden = true;
+      welcomeModal.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  if (sessionStorage.getItem('harum_welcomed') === '1' && welcomeModal) {
+    welcomeModal.hidden = true;
+  }
+  if (welcomeForm) {
+    welcomeForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      finishWelcome(nameInput ? nameInput.value : '');
+    });
+  }
+  if (skipBtn) skipBtn.addEventListener('click', () => finishWelcome(''));
+
+  // 2. Cute Pink Lace Envelope Letter Popup (Auto-prompts ONCE on gentle scroll, AND re-openable anytime from navbar!)
+  const letterBackdrop = document.getElementById('letter-backdrop');
+  const envTrigger = document.getElementById('envelope-trigger');
+  const letterPaper = document.getElementById('letter-paper');
+  const letterHint = document.getElementById('letter-hint');
+  const openLetterNav = document.getElementById('btn-open-letter');
+  let letterOpened = false;
+
+  function showEnvelope() {
+    if (!letterBackdrop) return;
+    letterOpened = false;
+    updateGreetingText();
+    envTrigger.hidden = false;
+    letterPaper.hidden = true;
+    letterHint.textContent = I18N[currentLang].letterHintOpen;
+    letterBackdrop.hidden = false;
+    letterBackdrop.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeEnvelope() {
+    if (!letterBackdrop) return;
+    letterBackdrop.hidden = true;
+    letterBackdrop.setAttribute('aria-hidden', 'true');
+  }
+
+  if (openLetterNav) openLetterNav.addEventListener('click', showEnvelope);
+  if (envTrigger) {
+    envTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      letterOpened = true;
+      envTrigger.hidden = true;
+      letterPaper.hidden = false;
+      letterHint.textContent = I18N[currentLang].letterHintClose;
+    });
+  }
+  if (letterBackdrop) {
+    letterBackdrop.addEventListener('click', (e) => {
+      if (!letterOpened && e.target !== letterPaper && !letterPaper.contains(e.target)) {
+        letterOpened = true;
+        envTrigger.hidden = true;
+        letterPaper.hidden = false;
+        letterHint.textContent = I18N[currentLang].letterHintClose;
+      } else if (letterOpened && e.target === letterBackdrop) {
+        closeEnvelope();
+      }
+    });
+  }
+
+  // Trigger envelope softly once after scrolling past About section (~900px)
+  window.addEventListener('scroll', () => {
+    if (
+      sessionStorage.getItem('harum_welcomed') === '1' &&
+      sessionStorage.getItem('harum_letter_shown') !== '1' &&
+      window.scrollY > 920
+    ) {
+      sessionStorage.setItem('harum_letter_shown', '1');
+      showEnvelope();
+    }
+  }, { passive: true });
+
+  // 3. Scroll progress bar & subtle parallax on Hero Cherry Frame
+  const progressFill = document.getElementById('scroll-progress-fill');
+  window.addEventListener('scroll', () => {
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressFill && docH > 0) {
+      progressFill.style.width = `${Math.min(100, (window.scrollY / docH) * 100)}%`;
+    }
+  }, { passive: true });
+
   const sparkle = document.getElementById('cursor-sparkle');
-  if (sparkle && window.matchMedia('(hover: hover)').matches) {
+  const parallaxStage = document.getElementById('parallax-stage');
+  if (window.matchMedia('(hover: hover)').matches) {
     window.addEventListener('mousemove', (e) => {
-      sparkle.style.opacity = '1';
-      sparkle.style.left = `${e.clientX + 14}px`;
-      sparkle.style.top = `${e.clientY + 14}px`;
+      if (sparkle) {
+        sparkle.style.opacity = '1';
+        sparkle.style.left = `${e.clientX + 14}px`;
+        sparkle.style.top = `${e.clientY + 14}px`;
+      }
+      if (parallaxStage && window.scrollY < 700) {
+        const dx = (e.clientX / window.innerWidth - 0.5) * 14;
+        const dy = (e.clientY / window.innerHeight - 0.5) * 14;
+        parallaxStage.style.transform = `translate(${dx}px, ${dy}px)`;
+      }
     }, { passive: true });
   }
 
-  // 2. Mobile menu toggle
-  const menuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener('click', () => {
-      mobileMenu.hidden = !mobileMenu.hidden;
+  // 4. Placeholder Curriculum Vitae button
+  const cvBtn = document.getElementById('btn-download-cv');
+  if (cvBtn) cvBtn.addEventListener('click', () => showToast(I18N[currentLang].cvToast));
+
+  // 5. About Browser Window Tabs
+  document.querySelectorAll('.win-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.win-tab').forEach((t) => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('.win-panel').forEach((p) => { p.hidden = true; });
+      const target = document.getElementById(`win-panel-${tab.dataset.winTab}`);
+      if (target) target.hidden = false;
     });
-    mobileMenu.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => { mobileMenu.hidden = true; });
+  });
+
+  // 6. Skill & Project Filter Tabs
+  document.querySelectorAll('.tab-pill').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const cat = tab.dataset.skillTab;
+      document.querySelectorAll('.tab-pill').forEach((t) => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('.skill-card').forEach((c) => {
+        c.hidden = !(cat === 'all' || c.dataset.skillCat === cat);
+      });
+    });
+  });
+
+  document.querySelectorAll('.proj-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.proj-tab').forEach((t) => t.classList.toggle('active', t === tab));
+      renderProjects(tab.dataset.projTab);
+    });
+  });
+
+  // 7. Project Modal Close
+  const projModal = document.getElementById('proj-modal');
+  const pmClose = document.getElementById('pm-close');
+  if (pmClose) pmClose.addEventListener('click', () => { projModal.hidden = true; });
+  if (projModal) projModal.addEventListener('click', (e) => { if (e.target === projModal) projModal.hidden = true; });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (projModal) projModal.hidden = true;
+      closeEnvelope();
+    }
+  });
+
+  // 8. Copy Email & Contact Form
+  const copyBtn = document.getElementById('btn-copy-email');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email || 'diaharum.purbasari@gmail.com';
+      try { await navigator.clipboard.writeText(email); } catch {}
+      showToast(currentLang === 'id' ? 'Email berhasil disalin! ✦' : 'Email copied! ✦');
+    });
+  }
+  const cForm = document.getElementById('contact-form');
+  if (cForm) {
+    cForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('msg-name').value.trim();
+      const body = document.getElementById('msg-body').value.trim();
+      const subject = encodeURIComponent(`[Harum Portfolio] Hello from ${name}`);
+      const mailBody = encodeURIComponent(`Hi Harum,\n\n${body}\n\n— ${name}`);
+      window.location.href = `mailto:diaharum.purbasari@gmail.com?subject=${subject}&body=${mailBody}`;
     });
   }
 
-  // 3. Scroll reveal
-  const reveals = document.querySelectorAll('.reveal-up, .reveal-pop');
+  // 9. Mobile Menu, Scroll Reveal, Counters, Active Nav
+  const mBtn = document.getElementById('mobile-menu-btn');
+  const mMenu = document.getElementById('mobile-menu');
+  if (mBtn && mMenu) {
+    mBtn.addEventListener('click', () => { mMenu.hidden = !mMenu.hidden; });
+    mMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { mMenu.hidden = true; }));
+  }
+
   const revObs = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revObs.unobserve(entry.target);
-      }
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revObs.unobserve(entry.target); }
     });
-  }, { threshold: 0.12 });
-  reveals.forEach((el) => revObs.observe(el));
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal-up, .reveal-pop').forEach((el) => revObs.observe(el));
 
-  // 4. Stat counter animation
-  const counters = document.querySelectorAll('.counter-num');
   const cntObs = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       const el = entry.target;
       const target = parseInt(el.dataset.target || '0', 10);
-      if (target > 100) {
-        el.textContent = String(target);
-      } else {
+      if (target > 100) { el.textContent = String(target); }
+      else {
         let cur = 0;
-        const step = Math.max(1, Math.ceil(target / 18));
         const t = setInterval(() => {
-          cur += step;
+          cur += Math.max(1, Math.ceil(target / 16));
           if (cur >= target) { cur = target; clearInterval(t); }
           el.textContent = String(cur);
-        }, 38);
+        }, 42);
       }
       cntObs.unobserve(el);
     });
   }, { threshold: 0.5 });
-  counters.forEach((c) => cntObs.observe(c));
+  document.querySelectorAll('.counter-num').forEach((c) => cntObs.observe(c));
 
-  // 5. Skill filter tabs
-  const skillTabs = document.querySelectorAll('.tab-pill');
-  const skillCards = document.querySelectorAll('.skill-card');
-  skillTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const cat = tab.dataset.skillTab;
-      skillTabs.forEach((t) => {
-        t.classList.toggle('active', t === tab);
-        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
-      });
-      skillCards.forEach((card) => {
-        card.hidden = !(cat === 'all' || card.dataset.skillCat === cat);
-      });
-    });
-  });
-
-  // 6. Project filter tabs
-  const projTabs = document.querySelectorAll('.proj-tab');
-  const projCards = document.querySelectorAll('.proj-card');
-  projTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const cat = tab.dataset.projTab;
-      projTabs.forEach((t) => t.classList.toggle('active', t === tab));
-      projCards.forEach((card) => {
-        card.hidden = !(cat === 'all' || card.dataset.projCat === cat);
-      });
-    });
-  });
-
-  // 7. Project detail modal
-  const modal = document.getElementById('proj-modal');
-  const pmBadge = document.getElementById('pm-badge');
-  const pmTitle = document.getElementById('pm-title');
-  const pmDesc = document.getElementById('pm-desc');
-  const pmPoints = document.getElementById('pm-points');
-  const pmTags = document.getElementById('pm-tags');
-  const pmLink = document.getElementById('pm-link');
-  const pmClose = document.getElementById('pm-close');
-
-  function openProject(key) {
-    const p = PROJECT_DATA[key];
-    if (!p || !modal) return;
-    pmBadge.textContent = p.badge;
-    pmTitle.textContent = p.title;
-    pmDesc.textContent = p.desc;
-    pmPoints.innerHTML = '';
-    p.points.forEach((pt) => {
-      const li = document.createElement('li');
-      li.textContent = pt;
-      pmPoints.appendChild(li);
-    });
-    pmTags.innerHTML = '';
-    p.tags.forEach((tg) => {
-      const sp = document.createElement('span');
-      sp.className = 'tag-pill tp-blue';
-      sp.textContent = tg;
-      pmTags.appendChild(sp);
-    });
-    pmLink.href = p.link;
-    pmLink.textContent = p.linkLabel;
-    modal.hidden = false;
-    modal.setAttribute('aria-hidden', 'false');
-  }
-
-  function closeProject() {
-    if (!modal) return;
-    modal.hidden = true;
-    modal.setAttribute('aria-hidden', 'true');
-  }
-
-  document.querySelectorAll('[data-project]').forEach((btn) => {
-    btn.addEventListener('click', () => openProject(btn.dataset.project));
-  });
-  if (pmClose) pmClose.addEventListener('click', closeProject);
-  if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeProject(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeProject(); });
-
-  // 8. Copy Email button
-  const copyBtn = document.getElementById('btn-copy-email');
-  const toast = document.getElementById('toast');
-  let toastTimer = null;
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      const email = copyBtn.dataset.email || 'diaharum.purbasari@gmail.com';
-      try {
-        await navigator.clipboard.writeText(email);
-      } catch {
-        const tmp = document.createElement('textarea');
-        tmp.value = email;
-        document.body.appendChild(tmp);
-        tmp.select();
-        document.execCommand('copy');
-        tmp.remove();
-      }
-      copyBtn.textContent = 'Copied ✓';
-      if (toast) {
-        toast.hidden = false;
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toast.hidden = true;
-          copyBtn.textContent = 'Copy';
-        }, 2000);
-      }
-    });
-  }
-
-  // 9. Contact form -> opens formatted email
-  const form = document.getElementById('contact-form');
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('msg-name').value.trim();
-      const body = document.getElementById('msg-body').value.trim();
-      const subject = encodeURIComponent(`[Arum Portfolio] Hello from ${name}`);
-      const mailBody = encodeURIComponent(`Hi Arum,\n\nI'm ${name}.\n\n${body}\n\nBest,\n${name}`);
-      window.location.href = `mailto:diaharum.purbasari@gmail.com?subject=${subject}&body=${mailBody}`;
-    });
-  }
-
-  // 10. Active nav highlight on scroll
   const sections = document.querySelectorAll('main section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
   window.addEventListener('scroll', () => {
     let cur = 'home';
-    sections.forEach((sec) => {
-      if (window.scrollY >= sec.offsetTop - 160) cur = sec.id;
-    });
-    navLinks.forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${cur}`);
-    });
+    sections.forEach((s) => { if (window.scrollY >= s.offsetTop - 160) cur = s.id; });
+    navLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${cur}`));
   }, { passive: true });
 });
