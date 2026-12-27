@@ -484,7 +484,6 @@ document.addEventListener('DOMContentLoaded', () => {
       welcomeModal.hidden = true;
       welcomeModal.setAttribute('aria-hidden', 'true');
     }
-    launchConfettiPopper(window.innerWidth / 2, window.innerHeight * 0.42);
   }
 
   if (sessionStorage.getItem('harum_welcomed') === '1') {

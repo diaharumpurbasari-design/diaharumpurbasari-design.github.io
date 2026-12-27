@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manjari:wght@400;700&family=Quicksand:wght@500;600;700&family=Sacramento&display=swap" rel="stylesheet" />
   <link href="https://fonts.cdnfonts.com/css/halimun" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- Soft Pastel Scroll Progress Ribbon -->
@@ -91,9 +91,8 @@
     <div class="letter-stage">
       <div id="letter-pill-top" class="letter-pill-top" data-i18n="letterPill">Sebentar! Ada pesan buatmu</div>
 
-      <!-- Closed Cute Pink Lace & Ribbon Envelope -->
+      <!-- Closed Cute Pink Envelope (NO lace border, name printed directly on envelope!) -->
       <button type="button" id="envelope-trigger" class="envelope-wrap" aria-label="Buka surat">
-        <div class="envelope-lace" aria-hidden="true"></div>
         <div class="envelope-body">
           <div class="envelope-flap"></div>
           <div class="envelope-seal" aria-hidden="true">
@@ -104,8 +103,8 @@
           <span class="envelope-ribbon-left" aria-hidden="true">
             <svg viewBox="0 0 36 26" width="32" height="23"><path d="M18 12 C10 1 2 6 4 16 C5 22 13 19 18 13 C23 19 31 22 32 16 C34 6 26 1 18 12 Z" fill="#FADADD" stroke="#8C2638" stroke-width="2" stroke-linejoin="round"/><circle cx="18" cy="12" r="3.4" fill="#FFFDFB" stroke="#8C2638" stroke-width="1.8"/></svg>
           </span>
+          <span id="envelope-name-tag" class="envelope-name-tag">untukmu</span>
         </div>
-        <span id="envelope-name-tag" class="envelope-name-tag">untukmu</span>
       </button>
 
       <!-- Opened Letter Paper (Symmetrical & Highlighted!) -->
@@ -555,6 +554,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden>Disalin!</div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
