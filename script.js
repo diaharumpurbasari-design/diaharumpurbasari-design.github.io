@@ -419,6 +419,46 @@ function showToast(msg) {
   window.__harumToast = setTimeout(() => { t.hidden = true; }, 2600);
 }
 
+// Celebratory pastel Confetti Popper using crisp SVG Hearts & Pink Tulips (zero emojis!)
+function launchConfettiPopper(originX = window.innerWidth / 2, originY = window.innerHeight * 0.48) {
+  const layer = document.createElement('div');
+  layer.className = 'confetti-layer';
+  document.body.appendChild(layer);
+
+  const heartColors = ['#FADADD', '#D6E6F2', '#FFF3B0', '#D4E2D4', '#F4BBC4'];
+  const heartStrokes = ['#9E475B', '#5B86A8', '#C4962C', '#6D916D', '#8C2638'];
+
+  for (let i = 0; i < 24; i++) {
+    const piece = document.createElement('span');
+    piece.className = 'confetti-piece';
+    const isTulip = i % 3 === 0;
+    const angle = (-Math.PI / 2) + (Math.random() - 0.5) * 1.9;
+    const power = 130 + Math.random() * 210;
+    const dx = Math.cos(angle) * power;
+    const dyPeak = Math.sin(angle) * power * 0.72;
+    const dyEnd = dyPeak + 240 + Math.random() * 140;
+    const rot = (Math.random() - 0.5) * 520;
+    const dur = 1.5 + Math.random() * 0.9;
+
+    piece.style.left = `${originX}px`;
+    piece.style.top = `${originY}px`;
+    piece.style.setProperty('--dx', `${dx.toFixed(1)}px`);
+    piece.style.setProperty('--dy-peak', `${dyPeak.toFixed(1)}px`);
+    piece.style.setProperty('--dy-end', `${dyEnd.toFixed(1)}px`);
+    piece.style.setProperty('--rot', `${rot.toFixed(0)}deg`);
+    piece.style.setProperty('--dur', `${dur.toFixed(2)}s`);
+
+    if (isTulip) {
+      piece.innerHTML = `<svg viewBox="0 0 36 44" width="22" height="26"><path d="M18 22 V42" stroke="#7A9C7A" stroke-width="3" stroke-linecap="round"/><path d="M18 35 C10 31 6 25 8 21 C12 23 15 27 18 33 Z" fill="#D4E2D4" stroke="#5B4233" stroke-width="1.6"/><path d="M9 14 C9 6 14 2 18 10 C22 2 27 6 27 14 C27 21 22 24 18 24 C14 24 9 21 9 14 Z" fill="#FADADD" stroke="#5B4233" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+    } else {
+      const ci = i % heartColors.length;
+      piece.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 20.5s-7-4.5-9-8.5C1.4 8.5 3.6 5 7 5c1.9 0 3.5 1 5 2.7C13.5 6 15.1 5 17 5c3.4 0 5.6 3.5 4 7-2 4-9 8.5-9 8.5z" fill="${heartColors[ci]}" stroke="${heartStrokes[ci]}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+    }
+    layer.appendChild(piece);
+  }
+  setTimeout(() => layer.remove(), 2600);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   applyLanguage(currentLang);
 
@@ -444,6 +484,7 @@ document.addEventListener('DOMContentLoaded', () => {
       welcomeModal.hidden = true;
       welcomeModal.setAttribute('aria-hidden', 'true');
     }
+    launchConfettiPopper(window.innerWidth / 2, window.innerHeight * 0.42);
   }
 
   if (sessionStorage.getItem('harum_welcomed') === '1') {
@@ -485,6 +526,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 2. Cute Pink Lace Envelope Letter Popup (Auto-prompts ONCE on gentle scroll, AND re-openable anytime from navbar!)
   const letterBackdrop = document.getElementById('letter-backdrop');
+  const letterPillTop = document.getElementById('letter-pill-top');
   const envTrigger = document.getElementById('envelope-trigger');
   const letterPaper = document.getElementById('letter-paper');
   const letterHint = document.getElementById('letter-hint');
@@ -495,11 +537,21 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!letterBackdrop) return;
     letterOpened = false;
     updateGreetingText();
+    if (letterPillTop) letterPillTop.hidden = false;
     envTrigger.hidden = false;
     letterPaper.hidden = true;
     letterHint.textContent = I18N[currentLang].letterHintOpen;
     letterBackdrop.hidden = false;
     letterBackdrop.setAttribute('aria-hidden', 'false');
+  }
+
+  function openLetterCard() {
+    letterOpened = true;
+    if (letterPillTop) letterPillTop.hidden = true;
+    envTrigger.hidden = true;
+    letterPaper.hidden = false;
+    letterHint.textContent = I18N[currentLang].letterHintClose;
+    launchConfettiPopper(window.innerWidth / 2, window.innerHeight * 0.45);
   }
 
   function closeEnvelope() {
@@ -512,19 +564,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (envTrigger) {
     envTrigger.addEventListener('click', (e) => {
       e.stopPropagation();
-      letterOpened = true;
-      envTrigger.hidden = true;
-      letterPaper.hidden = false;
-      letterHint.textContent = I18N[currentLang].letterHintClose;
+      openLetterCard();
     });
   }
   if (letterBackdrop) {
     letterBackdrop.addEventListener('click', (e) => {
       if (!letterOpened && e.target !== letterPaper && !letterPaper.contains(e.target)) {
-        letterOpened = true;
-        envTrigger.hidden = true;
-        letterPaper.hidden = false;
-        letterHint.textContent = I18N[currentLang].letterHintClose;
+        openLetterCard();
       } else if (letterOpened && e.target === letterBackdrop) {
         closeEnvelope();
       }
