@@ -96,6 +96,178 @@ button { cursor: pointer; }
   padding: 20px;
 }
 
+/* ==================== INTRO: BIG RED ENVELOPE WITH 3D FLAP ==================== */
+.intro-env-backdrop {
+  z-index: 170;
+  background: rgba(58, 46, 43, 0.42);
+}
+
+.intro-env-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  text-align: center;
+  animation: popIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.intro-env-lang {
+  display: inline-flex;
+  gap: 2px;
+  background: rgba(255, 253, 251, 0.94);
+  padding: 3px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--milk-tea);
+  box-shadow: var(--shadow-soft);
+}
+
+.intro-env-kicker {
+  font-family: var(--font-script);
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-shadow: 0 3px 10px rgba(58, 46, 43, 0.42);
+  line-height: 1.1;
+}
+
+.big-red-env {
+  position: relative;
+  width: min(380px, 86vw);
+  height: min(248px, 56vw);
+  background: transparent;
+  border: none;
+  perspective: 1100px;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.big-red-env:hover { transform: translateY(-6px) scale(1.03); }
+.big-red-env.is-opening:hover { transform: none; }
+
+.big-env-back {
+  position: absolute;
+  inset: 0;
+  background: #A92D43;
+  border: 3px solid #FFFDFB;
+  border-radius: 20px;
+  box-shadow: 0 22px 46px rgba(58, 46, 43, 0.34), 0 0 0 3px #8C2638;
+}
+
+.big-env-letter-peek {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 18px;
+  height: 70%;
+  background: #FFFDFB;
+  border: 2px dashed #E4B2BC;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 22px;
+  z-index: 2;
+  opacity: 0;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.25s ease 0.12s;
+  box-shadow: 0 8px 20px rgba(58, 46, 43, 0.16);
+}
+.big-env-letter-peek span {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #9E2E43;
+}
+.big-env-letter-peek small {
+  font-family: var(--font-script);
+  font-size: 1.25rem;
+  color: var(--ink-muted);
+}
+
+.big-env-folds {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  z-index: 3;
+  background:
+    linear-gradient(to top right, #C93D55 50%, transparent 50.4%) bottom left / 50.5% 100% no-repeat,
+    linear-gradient(to top left, #C93D55 50%, transparent 50.4%) bottom right / 50.5% 100% no-repeat,
+    linear-gradient(to top, #D94B63 0%, #C93D55 55%) bottom / 100% 56% no-repeat;
+  border: 3px solid #FFFDFB;
+  clip-path: inset(0 round 20px);
+  pointer-events: none;
+}
+
+.big-env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  background: linear-gradient(180deg, #E25B72 0%, #C93D55 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 98%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.62s cubic-bezier(0.34, 1.25, 0.64, 1);
+  z-index: 5;
+  border-top: 3px solid #FFFDFB;
+  border-radius: 18px 18px 0 0;
+  filter: drop-shadow(0 6px 8px rgba(58, 46, 43, 0.2));
+}
+
+.big-env-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -44%);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--butter-yellow);
+  border: 3px solid #8C2638;
+  display: grid;
+  place-items: center;
+  z-index: 6;
+  box-shadow: 0 6px 14px rgba(58, 46, 43, 0.28);
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+.big-env-bow {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.1rem;
+  z-index: 7;
+  filter: drop-shadow(0 4px 8px rgba(58, 46, 43, 0.25));
+}
+
+.big-red-env.is-opening .big-env-flap {
+  transform: rotateX(176deg);
+  z-index: 1;
+}
+.big-red-env.is-opening .big-env-seal {
+  opacity: 0;
+  transform: translate(-50%, -44%) scale(0.6);
+}
+.big-red-env.is-opening .big-env-letter-peek {
+  opacity: 1;
+  transform: translateY(-68px) scale(1.03);
+}
+
+.intro-env-hint {
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #3A2E2B;
+  background: var(--butter-yellow);
+  border: 2px solid var(--ink-muted);
+  border-radius: 9999px;
+  padding: 8px 20px;
+  box-shadow: 0 4px 0 rgba(91, 66, 51, 0.2);
+  animation: floatBob 2.8s ease-in-out infinite;
+}
+
 /* POPUP 1: KENALAN DULU YUK */
 .welcome-card {
   position: relative;
@@ -550,7 +722,7 @@ button { cursor: pointer; }
 .st-strawberry { width: 58px; bottom: 72px; left: 41%; animation: floatBob 5.4s ease-in-out infinite 0.7s; }
 
 .deco-svg { position: absolute; }
-.d-cloud { top: 44px; left: 6%; animation: floatBob 6s ease-in-out infinite; }
+.d-cloud { top: 52px; left: 53%; animation: floatBob 6s ease-in-out infinite; }
 .d-tulip { top: 158px; left: 44%; animation: floatBob 4.6s ease-in-out infinite 0.4s; }
 .d-leaf { bottom: 145px; right: 6%; animation: floatSpin 7s ease-in-out infinite; }
 .deco-char { position: absolute; }
