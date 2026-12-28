@@ -849,19 +849,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const sections = document.querySelectorAll('main section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
-  function updateActiveNav() {
-    let cur = 'home';
-    sections.forEach((s) => {
-      if (window.scrollY >= s.offsetTop - 160) cur = s.id;
-    });
-    navLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${cur}`));
+  let navClickLock = null;
+  function setActiveNav(id) {
+    navLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
   }
-  navLinks.forEach((l) => {
-    l.addEventListener('click', () => {
-      const targetHref = l.getAttribute('href');
-      navLinks.forEach((x) => x.classList.toggle('active', x.getAttribute('href') === targetHref));
+  function updateActiveNav() {
+    if (navClickLock) return;
+    let cur = 'home';
+    const checkY = window.scrollY + 180;
+    sections.forEach((s) => {
+      if (checkY >= s.offsetTop) cur = s.id;
+    });
+    setActiveNav(cur);
+  }
+  document.querySelectorAll('.nav-link, .btn-nav-cta, .mobile-menu a, .hero-ctas a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (!href || !href.startsWith('#')) return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      const targetId = href.slice(1);
+      setActiveNav(targetId);
+      clearTimeout(navClickLock);
+      navClickLock = setTimeout(() => { navClickLock = null; }, 750);
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 76);
+      window.scrollTo({ top, behavior: 'smooth' });
+      history.replaceState(null, '', href);
     });
   });
-  updateActiveNav();
+  if (window.location.hash) {
+    const hashId = window.location.hash.slice(1);
+    const hashEl = document.getElementById(hashId);
+    if (hashEl) {
+      setActiveNav(hashId);
+      setTimeout(() => {
+        const top = Math.max(0, hashEl.getBoundingClientRect().top + window.scrollY - 76);
+        window.scrollTo({ top, behavior: 'auto' });
+      }, 60);
+    }
+  } else {
+    updateActiveNav();
+  }
   window.addEventListener('scroll', updateActiveNav, { passive: true });
 });

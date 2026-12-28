@@ -25,7 +25,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 
 body {
   font-family: var(--font-body);
@@ -712,7 +712,14 @@ button { cursor: pointer; }
 }
 
 /* ==================== SECTION HEADS ==================== */
-.section-wrap { padding: 72px 0; scroll-margin-top: 96px; }
+.section-wrap {
+  padding: 64px 0;
+  scroll-margin-top: 76px;
+  min-height: calc(100vh - 76px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 .section-tinted {
   background: rgba(250, 218, 221, 0.26);
   border-top: 1.5px dashed var(--milk-tea);
@@ -911,7 +918,7 @@ button { cursor: pointer; }
 .ticker-band {
   position: relative;
   width: 100%;
-  padding: 20px 0 0;
+  padding: 24px 0 0;
   margin-bottom: 0;
   display: flex;
   align-items: center;
