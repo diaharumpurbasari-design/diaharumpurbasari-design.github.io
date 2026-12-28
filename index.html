@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manjari:wght@400;700&family=Quicksand:wght@500;600;700&family=Sacramento&display=swap" rel="stylesheet" />
   <link href="https://fonts.cdnfonts.com/css/halimun" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
 <body>
   <!-- Soft Pastel Scroll Progress Ribbon -->
@@ -608,17 +608,41 @@
       <!-- Smooth Conical Golden Light Beam (no stars, no collision!) -->
       <div class="book-light-beam" aria-hidden="true"></div>
 
-      <!-- Clean Open Sage Book -->
+      <!-- Open Sage Book in 3/4 Perspective (matching Harum's Canva reference!) -->
       <div class="open-book-illustration" aria-hidden="true">
-        <svg viewBox="0 0 360 110" width="290" height="88">
-          <path d="M36 74 Q108 58 180 80 Q252 58 324 74 L332 84 Q256 68 180 90 Q104 68 28 84 Z" fill="#7D936B" stroke="#4A3B32" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M44 70 Q112 46 180 74 L180 52 Q114 22 54 42 Z" fill="#F2EAD4" stroke="#4A3B32" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M54 42 Q116 20 180 50 Q120 28 62 54 Z" fill="#FFFDF8" stroke="#4A3B32" stroke-width="1.4"/>
-          <path d="M48 60 Q114 36 180 64" fill="none" stroke="#C8BCA0" stroke-width="1.3"/>
-          <path d="M316 70 Q248 46 180 74 L180 52 Q246 22 306 42 Z" fill="#F2EAD4" stroke="#4A3B32" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M306 42 Q244 20 180 50 Q240 28 298 54 Z" fill="#FFFDF8" stroke="#4A3B32" stroke-width="1.4"/>
-          <path d="M312 60 Q246 36 180 64" fill="none" stroke="#C8BCA0" stroke-width="1.3"/>
-          <ellipse cx="180" cy="79" rx="11" ry="6" fill="#B6C9A5" stroke="#4A3B32" stroke-width="2"/>
+        <svg viewBox="0 0 360 156" width="276" height="120">
+          <!-- Thick Outer Sage Hardcover -->
+          <path d="M52 38 L22 114 Q20 124 32 126 L158 138 Q180 150 202 138 L328 126 Q340 124 338 114 L308 38 Z" fill="#7D936B" stroke="#4A3B32" stroke-width="2.4" stroke-linejoin="round"/>
+          <!-- Inner Sage Cover Rim -->
+          <path d="M58 44 L34 114 L162 128 Q180 138 198 128 L326 114 L302 44 Z" fill="#9EB38C"/>
+          <!-- Center Spine Arch -->
+          <path d="M158 138 Q180 120 202 138 Q180 152 158 138 Z" fill="#5F744F" stroke="#4A3B32" stroke-width="2.2"/>
+          <!-- Left Thick Stacked Page Edge -->
+          <path d="M40 112 Q108 100 176 124 L176 130 Q108 110 38 120 Z" fill="#E6DBC2" stroke="#4A3B32" stroke-width="1.6" stroke-linejoin="round"/>
+          <!-- Right Thick Stacked Page Edge -->
+          <path d="M320 112 Q252 100 184 124 L184 130 Q252 110 322 120 Z" fill="#E6DBC2" stroke="#4A3B32" stroke-width="1.6" stroke-linejoin="round"/>
+          <!-- Left Cream Page Surface (3/4 perspective) -->
+          <path d="M68 24 Q122 14 176 34 L176 124 Q112 96 40 112 Z" fill="#FCF8EC" stroke="#4A3B32" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Right Cream Page Surface (3/4 perspective) -->
+          <path d="M292 24 Q238 14 184 34 L184 124 Q248 96 320 112 Z" fill="#FAF4E4" stroke="#4A3B32" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Center Crease Gutter -->
+          <path d="M176 34 L184 34 L184 124 Q180 128 176 124 Z" fill="#6F805D" stroke="#4A3B32" stroke-width="1.5"/>
+          <!-- Soft Ruled Lines on Left Page -->
+          <g stroke="#DDD2B8" stroke-width="2.2" stroke-linecap="round">
+            <path d="M78 44 Q118 38 158 50"/>
+            <path d="M73 57 Q115 51 158 63"/>
+            <path d="M68 70 Q112 64 158 76"/>
+            <path d="M63 83 Q109 77 158 89"/>
+            <path d="M58 96 Q106 90 158 102"/>
+          </g>
+          <!-- Soft Ruled Lines on Right Page -->
+          <g stroke="#DDD2B8" stroke-width="2.2" stroke-linecap="round">
+            <path d="M282 44 Q242 38 202 50"/>
+            <path d="M287 57 Q245 51 202 63"/>
+            <path d="M292 70 Q248 64 202 76"/>
+            <path d="M297 83 Q251 77 202 89"/>
+            <path d="M302 96 Q254 90 202 102"/>
+          </g>
         </svg>
       </div>
 
