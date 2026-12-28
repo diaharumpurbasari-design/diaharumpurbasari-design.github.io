@@ -613,48 +613,48 @@ document.addEventListener('DOMContentLoaded', () => {
       id: {
         badge: 'MISI #01',
         title: 'Tentangku (Who Am I?)',
-        html: '<p>Hai! Aku <strong>Dia Harum Purbasari</strong> (bisa dipanggil <strong>Harum</strong>), mahasiswa Teknik Informatika di <strong>Universitas Budi Luhur</strong>. Aku masih aktif belajar dan mencoba banyak hal di dunia teknologi. Aku belum sampai di tahap ahli—portofolio ini berisi rangkuman perjalanan kuliahku, tempat aku berbagi hal-hal menarik yang pernah aku buat dan pelajari sejauh ini.</p>'
+        html: '<p>Hai! Aku <span class="hl-rose">Dia Harum Purbasari</span> (bisa dipanggil <span class="hl-rose">Harum</span>), mahasiswa Teknik Informatika di <span class="hl-blue">Universitas Budi Luhur</span>. Aku masih aktif belajar dan mencoba banyak hal di dunia teknologi. Aku belum sampai di tahap ahli—portofolio ini berisi <span class="hl-sage">rangkuman perjalanan kuliahku</span>, tempat aku berbagi hal-hal menarik yang pernah aku buat dan pelajari sejauh ini.</p>'
       },
       en: {
         badge: 'MISSION #01',
         title: 'About Me (Who Am I?)',
-        html: '<p>Hi! I\'m <strong>Dia Harum Purbasari</strong> (you can call me <strong>Harum</strong>), an Informatics Engineering student at <strong>Universitas Budi Luhur</strong>. I\'m still actively learning and exploring many things in tech. I\'m not an expert yet—this portfolio captures my college journey and the exciting things I\'ve built and learned so far.</p>'
+        html: '<p>Hi! I\'m <span class="hl-rose">Dia Harum Purbasari</span> (you can call me <span class="hl-rose">Harum</span>), an Informatics Engineering student at <span class="hl-blue">Universitas Budi Luhur</span>. I\'m still actively learning and exploring many things in tech. I\'m not an expert yet—this portfolio captures <span class="hl-sage">my college journey</span> and the exciting things I\'ve built and learned so far.</p>'
       }
     },
     {
       id: {
         badge: 'MISI #02',
         title: 'Fun Fact',
-        html: '<ul><li><strong>Anti cokelat!</strong> (Tim yang nggak doyan cokelat sama sekali).</li><li><strong>Mood Booster:</strong> Suka banget sama segala sesuatu yang wangi, bersih, dan tertata rapi.</li><li><strong>Sifat Asli:</strong> Mode "bocil kematian" kalau sudah ketemu hal seru atau lagi semangat eksplorasi hal baru.</li></ul>'
+        html: '<ul><li><span class="hl-rose">Anti cokelat!</span> (Tim yang nggak doyan cokelat sama sekali).</li><li><span class="hl-sage">Mood Booster:</span> Suka banget sama segala sesuatu yang wangi, bersih, dan tertata rapi.</li><li><span class="hl-caramel">Sifat Asli:</span> Mode <span class="hl-blue">"bocil kematian"</span> kalau sudah ketemu hal seru atau lagi semangat eksplorasi hal baru.</li></ul>'
       },
       en: {
         badge: 'MISSION #02',
         title: 'Fun Facts',
-        html: '<ul><li><strong>No chocolate!</strong> (Team doesn\'t like chocolate at all).</li><li><strong>Mood Booster:</strong> Loves anything fragrant, clean, and neatly organized.</li><li><strong>True Nature:</strong> Full playful energy mode whenever exploring something exciting and new.</li></ul>'
+        html: '<ul><li><span class="hl-rose">No chocolate!</span> (Team doesn\'t like chocolate at all).</li><li><span class="hl-sage">Mood Booster:</span> Loves anything fragrant, clean, and neatly organized.</li><li><span class="hl-caramel">True Nature:</span> Full <span class="hl-blue">playful energy mode</span> whenever exploring something exciting and new.</li></ul>'
       }
     },
     {
       id: {
         badge: 'MISI #03',
         title: 'Lagi Fokus Apa?',
-        html: '<p>Saat ini aku lagi fokus menjalani perkuliahan di bidang <strong>Teknik Informatika</strong> sambil terus memperdalam kemampuan di dunia IT. Di sela-sela belajar berbagai project kecil, aku juga sedang aktif mencari peluang <strong>magang</strong> untuk merasakan pengalaman kerja nyata di industri teknologi dan menerapkan ilmu yang sudah kupelajari di bangku kuliah.</p>'
+        html: '<p>Saat ini aku lagi fokus menjalani perkuliahan di bidang <span class="hl-blue">Teknik Informatika</span> sambil terus memperdalam kemampuan di dunia IT. Di sela-sela belajar berbagai project kecil, aku juga sedang aktif mencari <span class="hl-rose">peluang magang</span> untuk merasakan pengalaman kerja nyata di <span class="hl-sage">industri teknologi</span> dan menerapkan ilmu yang sudah kupelajari di bangku kuliah.</p>'
       },
       en: {
         badge: 'MISSION #03',
         title: 'Current Focus',
-        html: '<p>I\'m currently focused on my <strong>Informatics Engineering</strong> studies while sharpening my skills in tech. Alongside building small projects, I\'m actively looking for <strong>internship opportunities</strong> to gain real-world industry experience and apply what I\'ve learned in class.</p>'
+        html: '<p>I\'m currently focused on my <span class="hl-blue">Informatics Engineering</span> studies while sharpening my skills in tech. Alongside building small projects, I\'m actively looking for <span class="hl-rose">internship opportunities</span> to gain real-world experience in the <span class="hl-sage">tech industry</span> and apply what I\'ve learned in class.</p>'
       }
     },
     {
       id: {
         badge: 'MISI #04',
         title: 'Target Berikutnya',
-        html: '<ul><li>Menyelesaikan magang pertama dan ikut berkontribusi langsung dalam tim teknologi.</li><li>Membangun lebih banyak project bermanfaat.</li><li>Terus konsisten belajar tanpa takut mencoba hal baru, sekecil apa pun progresnya.</li></ul><p class="mission-thanks">Terima kasih sudah mampir dan membaca sampai halaman terakhir!</p>'
+        html: '<ul><li>Menyelesaikan <span class="hl-rose">magang pertama</span> dan ikut berkontribusi langsung dalam tim teknologi.</li><li>Membangun lebih banyak <span class="hl-blue">project bermanfaat</span>.</li><li>Terus <span class="hl-sage">konsisten belajar</span> tanpa takut mencoba hal baru, sekecil apa pun progresnya.</li></ul><p class="mission-thanks">Terima kasih sudah mampir dan membaca sampai halaman terakhir!</p>'
       },
       en: {
         badge: 'MISSION #04',
         title: 'Next Goals',
-        html: '<ul><li>Complete my first internship and contribute directly inside a tech team.</li><li>Build more useful, meaningful projects.</li><li>Keep learning consistently without fearing new challenges, no matter how small the step.</li></ul><p class="mission-thanks">Thank you for stopping by and reading to the last page!</p>'
+        html: '<ul><li>Complete my <span class="hl-rose">first internship</span> and contribute directly inside a tech team.</li><li>Build more <span class="hl-blue">useful, meaningful projects</span>.</li><li>Keep <span class="hl-sage">learning consistently</span> without fearing new challenges, no matter how small the step.</li></ul><p class="mission-thanks">Thank you for stopping by and reading to the last page!</p>'
       }
     }
   ];
