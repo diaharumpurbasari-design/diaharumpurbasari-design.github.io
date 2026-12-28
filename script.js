@@ -29,6 +29,11 @@ const I18N = {
     heroBtnCv: 'Curriculum Vitae',
     heroBadgeHi: 'Hai, salam kenal',
     aboutKicker: 'Sedikit cerita tentangku',
+    bookKicker: 'BUKU CATATAN HARUM',
+    bookTitle: 'Arsip Misi',
+    bookSub: '4 halaman cerita & target',
+    bookHint: 'Ketuk untuk membuka',
+    missionCloseHint: 'Klik di luar buku untuk menutup',
     aboutTitle: 'Tentang Aku',
     aboutText: 'Hai! Aku <strong>Dia Harum Purbasari</strong> (bisa dipanggil <strong>Harum</strong>), mahasiswa Teknik Informatika di <strong>Universitas Budi Luhur</strong>. Aku masih aktif belajar, ngoding, dan mencoba banyak hal di dunia teknologi. Aku belum sampai di tahap ahli—portofolio ini berisi rangkuman perjalanan kuliahku, tempat aku berbagi hal-hal menarik yang pernah aku buat dan pelajari sejauh ini.',
     statRepos: 'Repo GitHub',
@@ -128,6 +133,11 @@ const I18N = {
     heroBtnCv: 'Curriculum Vitae',
     heroBadgeHi: 'Hi, nice to meet you',
     aboutKicker: 'A little story about me',
+    bookKicker: "HARUM'S DIARY",
+    bookTitle: 'Mission Archive',
+    bookSub: '4 pages of stories & goals',
+    bookHint: 'Tap to open',
+    missionCloseHint: 'Tap outside the card to close',
     aboutTitle: 'About Me',
     aboutText: "Hi! I'm <strong>Dia Harum Purbasari</strong> (you can call me <strong>Harum</strong>), an Informatics Engineering student at <strong>Universitas Budi Luhur</strong>. I'm actively learning, coding, and exploring many areas of technology. I'm not an expert yet—this portfolio captures my college journey and the exciting things I've built so far.",
     statRepos: 'GitHub Repos',
@@ -597,14 +607,151 @@ document.addEventListener('DOMContentLoaded', () => {
   const cvBtn = document.getElementById('btn-download-cv');
   if (cvBtn) cvBtn.addEventListener('click', () => showToast(I18N[currentLang].cvToast));
 
-  // 5. About Browser Window Tabs
-  document.querySelectorAll('.win-tab').forEach((tab) => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.win-tab').forEach((t) => t.classList.toggle('active', t === tab));
-      document.querySelectorAll('.win-panel').forEach((p) => { p.hidden = true; });
-      const target = document.getElementById(`win-panel-${tab.dataset.winTab}`);
-      if (target) target.hidden = false;
+  // 5. About Interactive Diary Book ("Arsip Misi") with auto-swipe + manual controls + close on scroll/click outside
+  const MISSION_PAGES = [
+    {
+      id: {
+        badge: 'MISI #01',
+        title: 'Tentangku (Who Am I?)',
+        html: '<p>Hai! Aku <strong>Dia Harum Purbasari</strong> (bisa dipanggil <strong>Harum</strong>), mahasiswa Teknik Informatika di <strong>Universitas Budi Luhur</strong>. Aku masih aktif belajar dan mencoba banyak hal di dunia teknologi. Aku belum sampai di tahap ahli—portofolio ini berisi rangkuman perjalanan kuliahku, tempat aku berbagi hal-hal menarik yang pernah aku buat dan pelajari sejauh ini.</p>'
+      },
+      en: {
+        badge: 'MISSION #01',
+        title: 'About Me (Who Am I?)',
+        html: '<p>Hi! I\'m <strong>Dia Harum Purbasari</strong> (you can call me <strong>Harum</strong>), an Informatics Engineering student at <strong>Universitas Budi Luhur</strong>. I\'m still actively learning and exploring many things in tech. I\'m not an expert yet—this portfolio captures my college journey and the exciting things I\'ve built and learned so far.</p>'
+      }
+    },
+    {
+      id: {
+        badge: 'MISI #02',
+        title: 'Fun Fact',
+        html: '<ul><li><strong>Anti cokelat!</strong> (Tim yang nggak doyan cokelat sama sekali).</li><li><strong>Mood Booster:</strong> Suka banget sama segala sesuatu yang wangi, bersih, dan tertata rapi.</li><li><strong>Sifat Asli:</strong> Mode "bocil kematian" kalau sudah ketemu hal seru atau lagi semangat eksplorasi hal baru.</li></ul>'
+      },
+      en: {
+        badge: 'MISSION #02',
+        title: 'Fun Facts',
+        html: '<ul><li><strong>No chocolate!</strong> (Team doesn\'t like chocolate at all).</li><li><strong>Mood Booster:</strong> Loves anything fragrant, clean, and neatly organized.</li><li><strong>True Nature:</strong> Full playful energy mode whenever exploring something exciting and new.</li></ul>'
+      }
+    },
+    {
+      id: {
+        badge: 'MISI #03',
+        title: 'Lagi Fokus Apa?',
+        html: '<p>Saat ini aku lagi fokus menjalani perkuliahan di bidang <strong>Teknik Informatika</strong> sambil terus memperdalam kemampuan di dunia IT. Di sela-sela belajar berbagai project kecil, aku juga sedang aktif mencari peluang <strong>magang</strong> untuk merasakan pengalaman kerja nyata di industri teknologi dan menerapkan ilmu yang sudah kupelajari di bangku kuliah.</p>'
+      },
+      en: {
+        badge: 'MISSION #03',
+        title: 'Current Focus',
+        html: '<p>I\'m currently focused on my <strong>Informatics Engineering</strong> studies while sharpening my skills in tech. Alongside building small projects, I\'m actively looking for <strong>internship opportunities</strong> to gain real-world industry experience and apply what I\'ve learned in class.</p>'
+      }
+    },
+    {
+      id: {
+        badge: 'MISI #04',
+        title: 'Target Berikutnya',
+        html: '<ul><li>Menyelesaikan magang pertama dan ikut berkontribusi langsung dalam tim teknologi.</li><li>Membangun lebih banyak project bermanfaat.</li><li>Terus konsisten belajar tanpa takut mencoba hal baru, sekecil apa pun progresnya.</li></ul><p class="mission-thanks">Terima kasih sudah mampir dan membaca sampai halaman terakhir!</p>'
+      },
+      en: {
+        badge: 'MISSION #04',
+        title: 'Next Goals',
+        html: '<ul><li>Complete my first internship and contribute directly inside a tech team.</li><li>Build more useful, meaningful projects.</li><li>Keep learning consistently without fearing new challenges, no matter how small the step.</li></ul><p class="mission-thanks">Thank you for stopping by and reading to the last page!</p>'
+      }
+    }
+  ];
+
+  const bookBtn = document.getElementById('mission-book-btn');
+  const missionOverlay = document.getElementById('mission-overlay');
+  const missionCard = document.getElementById('mission-card');
+  const missionBadge = document.getElementById('mission-page-badge');
+  const missionTitle = document.getElementById('mission-page-title');
+  const missionContent = document.getElementById('mission-page-content');
+  const missionCount = document.getElementById('mission-page-count');
+  const missionBody = document.getElementById('mission-page-body');
+  const missionDots = document.getElementById('mission-dots');
+  const missionPrev = document.getElementById('mission-prev');
+  const missionNext = document.getElementById('mission-next');
+  let missionIdx = 0;
+  let missionTimer = null;
+  let missionOpen = false;
+  let missionPaused = false;
+  let openScrollY = 0;
+
+  function renderMissionPage(idx, animate = false) {
+    if (!missionBadge || !missionTitle || !missionContent) return;
+    missionIdx = (idx + MISSION_PAGES.length) % MISSION_PAGES.length;
+    const loc = MISSION_PAGES[missionIdx][currentLang];
+    const apply = () => {
+      missionBadge.textContent = loc.badge;
+      missionTitle.textContent = loc.title;
+      missionContent.innerHTML = loc.html;
+      if (missionCount) missionCount.textContent = `${missionIdx + 1} / ${MISSION_PAGES.length}`;
+      if (missionDots) {
+        missionDots.innerHTML = MISSION_PAGES.map((_, i) =>
+          `<button type="button" class="mission-dot ${i === missionIdx ? 'active' : ''}" data-mp="${i}" aria-label="Halaman ${i + 1}"></button>`
+        ).join('');
+        missionDots.querySelectorAll('.mission-dot').forEach((d) => {
+          d.addEventListener('click', () => {
+            renderMissionPage(parseInt(d.dataset.mp, 10), true);
+            restartMissionTimer();
+          });
+        });
+      }
+    };
+    if (animate && missionBody) {
+      missionBody.classList.add('is-swiping');
+      setTimeout(() => { apply(); missionBody.classList.remove('is-swiping'); }, 180);
+    } else {
+      apply();
+    }
+  }
+
+  function restartMissionTimer() {
+    clearInterval(missionTimer);
+    if (!missionOpen) return;
+    missionTimer = setInterval(() => {
+      if (!missionPaused && missionOpen) renderMissionPage(missionIdx + 1, true);
+    }, 6000);
+  }
+
+  function openMissionBook() {
+    if (!missionOverlay || !bookBtn) return;
+    missionOpen = true;
+    openScrollY = window.scrollY;
+    bookBtn.classList.add('is-open');
+    bookBtn.setAttribute('aria-expanded', 'true');
+    missionOverlay.hidden = false;
+    missionOverlay.setAttribute('aria-hidden', 'false');
+    renderMissionPage(0, false);
+    restartMissionTimer();
+  }
+
+  function closeMissionBook() {
+    if (!missionOverlay || !bookBtn || !missionOpen) return;
+    missionOpen = false;
+    clearInterval(missionTimer);
+    bookBtn.classList.remove('is-open');
+    bookBtn.setAttribute('aria-expanded', 'false');
+    missionOverlay.hidden = true;
+    missionOverlay.setAttribute('aria-hidden', 'true');
+  }
+
+  if (bookBtn) bookBtn.addEventListener('click', openMissionBook);
+  if (missionOverlay) {
+    missionOverlay.addEventListener('click', (e) => {
+      if (e.target === missionOverlay) closeMissionBook();
     });
+  }
+  if (missionCard) {
+    missionCard.addEventListener('mouseenter', () => { missionPaused = true; });
+    missionCard.addEventListener('mouseleave', () => { missionPaused = false; });
+  }
+  if (missionPrev) missionPrev.addEventListener('click', () => { renderMissionPage(missionIdx - 1, true); restartMissionTimer(); });
+  if (missionNext) missionNext.addEventListener('click', () => { renderMissionPage(missionIdx + 1, true); restartMissionTimer(); });
+  window.addEventListener('scroll', () => {
+    if (missionOpen && Math.abs(window.scrollY - openScrollY) > 120) closeMissionBook();
+  }, { passive: true });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && missionOpen) closeMissionBook();
   });
 
   // 6. Skill & Project Filter Tabs
