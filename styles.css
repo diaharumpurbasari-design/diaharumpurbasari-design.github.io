@@ -1008,13 +1008,16 @@ button { cursor: pointer; }
 
 .about-deco-layer { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 .about-deco { position: absolute; }
-.ad-clover-1 { top: 108px; left: 5%; animation: floatBob 5s ease-in-out infinite; transform: rotate(-6deg); }
-.ad-clover-2 { bottom: 68px; right: 7%; animation: floatBob 5.6s ease-in-out infinite 0.5s; transform: rotate(8deg); }
-.ad-sprout-1 { top: 122px; right: 7%; animation: floatBob 4.8s ease-in-out infinite 0.3s; }
-.ad-sprout-2 { bottom: 86px; left: 6%; animation: floatBob 5.4s ease-in-out infinite 0.8s; }
-.ad-spark-1 { top: 44%; left: 3%; animation: floatSpin 6.2s ease-in-out infinite; }
-.ad-spark-2 { top: 28%; right: 4%; animation: floatSpin 6.6s ease-in-out infinite 0.4s; }
-.ad-spark-3 { bottom: 42px; left: 46%; animation: floatSpin 5.8s ease-in-out infinite 0.7s; }
+.ad-1  { top: 112px; left: 5%;   transform: rotate(-12deg); animation: floatBob 5.2s ease-in-out infinite; }
+.ad-2  { top: 146px; left: 25%;  transform: rotate(9deg);   animation: floatBob 4.8s ease-in-out infinite 0.4s; }
+.ad-3  { top: 132px; right: 24%; transform: rotate(-10deg); animation: floatSpin 6.4s ease-in-out infinite 0.2s; }
+.ad-4  { top: 118px; right: 6%;  transform: rotate(13deg);  animation: floatBob 5.6s ease-in-out infinite 0.6s; }
+.ad-5  { top: 48%;   left: 2.8%; transform: rotate(14deg);  animation: floatSpin 6.2s ease-in-out infinite 0.5s; }
+.ad-6  { top: 42%;   left: 60%;  transform: rotate(-8deg);  animation: floatBob 5.0s ease-in-out infinite 0.3s; }
+.ad-7  { top: 54%;   right: 3%;  transform: rotate(-14deg); animation: floatSpin 6.6s ease-in-out infinite 0.7s; }
+.ad-8  { bottom: 52px; left: 7%;  transform: rotate(-11deg); animation: floatBob 5.4s ease-in-out infinite 0.8s; }
+.ad-9  { bottom: 40px; left: 48%; transform: rotate(11deg);  animation: floatSpin 6.0s ease-in-out infinite 0.2s; }
+.ad-10 { bottom: 48px; right: 8%; transform: rotate(15deg);  animation: floatBob 5.8s ease-in-out infinite 0.5s; }
 
 /* ==================== 2. ABOUT BROWSER WINDOW ==================== */
 .about-layout {
