@@ -926,8 +926,8 @@ button { cursor: pointer; }
   height: 108px;
   display: flex;
   align-items: center;
-  /* Pure mathematical seamless repeating SVG — ZERO seams on any screen width! */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='108' viewBox='0 0 56 108'%3E%3Cpath d='M0 24 A28 22 0 0 1 56 24 L56 84 A28 22 0 0 1 0 84 Z' fill='%23A3B08D'/%3E%3Cpath d='M0 24 A28 22 0 0 1 56 24' fill='none' stroke='%237D8A69' stroke-width='3.2'/%3E%3Cpath d='M0 84 A28 22 0 0 0 56 84' fill='none' stroke='%237D8A69' stroke-width='3.2'/%3E%3Cpath d='M0 36 A28 19 0 0 1 56 36 L56 72 A28 19 0 0 1 0 72 Z' fill='%23FDF7E3'/%3E%3C/svg%3E");
+  /* Pure mathematical seamless repeating SVG — fresh airy sage matching chibi! */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='108' viewBox='0 0 56 108'%3E%3Cpath d='M0 24 A28 22 0 0 1 56 24 L56 84 A28 22 0 0 1 0 84 Z' fill='%23B9CAA9'/%3E%3Cpath d='M0 24 A28 22 0 0 1 56 24' fill='none' stroke='%238FA37E' stroke-width='2.6'/%3E%3Cpath d='M0 84 A28 22 0 0 0 56 84' fill='none' stroke='%238FA37E' stroke-width='2.6'/%3E%3Cpath d='M0 36 A28 19 0 0 1 56 36 L56 72 A28 19 0 0 1 0 72 Z' fill='%23FCF9EE'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: center;
   background-size: 56px 108px;
@@ -1511,17 +1511,17 @@ button { cursor: pointer; }
 .nav-link[href="#achievements"].active { background: var(--milktea-soft); color: var(--ink); }
 .nav-link[href="#contact"].active { background: var(--blue-soft); color: var(--ink); }
 
-/* 2. Tentangku — Soft Olive Sage (#EBF0E4, matches scalloped ribbon #A3B08D!) */
+/* 2. Tentangku — Fresh Airy Sage Cream (#F1F5EC, matches sage chibi & #B9CAA9 ribbon!) */
 #about {
-  background-color: #EBF0E4;
+  background-color: #F1F5EC;
   background-image:
-    linear-gradient(to right, rgba(142, 158, 118, 0.28) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(142, 158, 118, 0.28) 1px, transparent 1px);
+    linear-gradient(to right, rgba(160, 180, 142, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(160, 180, 142, 0.28) 1px, transparent 1px);
   background-size: 28px 28px;
 }
-#about .about-halimun-title { color: #536541; }
-#about .browser-window { border-color: #B4C2A0; box-shadow: 5px 5px 0 rgba(163, 176, 141, 0.45), var(--shadow-soft); }
-#about .browser-topbar { background: #E1E8D7; border-bottom-color: #BFCBA9; }
+#about .about-halimun-title { color: #566B47; }
+#about .browser-window { border-color: #B9CAA9; box-shadow: 5px 5px 0 rgba(185, 202, 169, 0.45), var(--shadow-soft); }
+#about .browser-topbar { background: #E7EEE0; border-bottom-color: #C3D2B6; }
 
 /* 3. Keahlian — Warm Soft Butter Yellow */
 #skills {
