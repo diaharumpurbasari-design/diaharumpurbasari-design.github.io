@@ -1688,7 +1688,10 @@ button { cursor: pointer; }
   box-shadow: 14px 18px 0 rgba(125, 148, 108, 0.42), 0 24px 40px rgba(74, 59, 50, 0.24);
 }
 .mission-book.is-open {
-  transform: rotate(0deg) scale(1.04);
+  opacity: 0;
+  transform: rotate(0deg) scale(0.92) translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.28s ease;
 }
 
 .book-spine {
