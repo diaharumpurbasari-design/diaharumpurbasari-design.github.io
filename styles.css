@@ -1019,13 +1019,19 @@ button { cursor: pointer; }
 .ad-8  { bottom: 52px; left: 7%;  transform: rotate(-11deg); animation: floatBob 5.4s ease-in-out infinite 0.8s; }
 .ad-9  { bottom: 40px; left: 48%; transform: rotate(11deg);  animation: floatSpin 6.0s ease-in-out infinite 0.2s; }
 .ad-10 { bottom: 48px; right: 8%; transform: rotate(15deg);  animation: floatBob 5.8s ease-in-out infinite 0.5s; }
+.ad-11 { top: 28%;   left: 49%; transform: rotate(-10deg); animation: floatSpin 6.1s ease-in-out infinite 0.4s; }
+.ad-12 { top: 72%;   left: 47%; transform: rotate(8deg);   animation: floatBob 5.5s ease-in-out infinite 0.6s; }
+.ad-13 { top: 24%;   left: 16%; transform: rotate(-12deg); animation: floatBob 5.1s ease-in-out infinite 0.3s; }
+.ad-14 { bottom: 26%; right: 14%; transform: rotate(11deg); animation: floatSpin 6.3s ease-in-out infinite 0.5s; }
 
 /* ==================== 2. ABOUT BROWSER WINDOW ==================== */
 .about-layout {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 36px;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
   align-items: center;
+  max-width: 960px;
+  margin-inline: auto;
 }
 
 .browser-window {
@@ -1122,10 +1128,10 @@ button { cursor: pointer; }
 
 .about-stickers-col { display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .about-id-card {
-  width: min(330px, 88%);
+  width: min(392px, 100%);
   height: auto;
   filter: drop-shadow(0 16px 24px rgba(74, 59, 50, 0.2));
-  transform: rotate(2deg);
+  transform: rotate(1deg);
   animation: floatBob 5.2s ease-in-out infinite;
 }
 
@@ -1613,8 +1619,8 @@ button { cursor: pointer; }
 
 .mission-book {
   position: relative;
-  width: min(232px, 76vw);
-  min-height: 278px;
+  width: min(262px, 82vw);
+  min-height: 314px;
   background: linear-gradient(155deg, #B6C9A5 0%, #9EB38C 100%);
   border: 2.4px solid #4A3B32;
   border-radius: 10px 20px 20px 10px;
