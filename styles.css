@@ -1515,69 +1515,69 @@ button { cursor: pointer; }
 
 /* 2. Tentangku — Warm Soft Sage Green */
 #about {
-  background-color: #FCFDFB;
+  background-color: #EEF4EE;
   background-image:
-    linear-gradient(to right, rgba(186, 206, 186, 0.36) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(186, 206, 186, 0.36) 1px, transparent 1px);
+    linear-gradient(to right, rgba(130, 165, 130, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(130, 165, 130, 0.28) 1px, transparent 1px);
   background-size: 28px 28px;
 }
-#about .about-halimun-title { color: var(--sage-ink); }
-#about .browser-window { border-color: #BACAB9; box-shadow: 5px 5px 0 rgba(212, 226, 212, 0.65), var(--shadow-soft); }
-#about .browser-topbar { background: #F1F6F0; border-bottom-color: #C9D8C8; }
+#about .about-halimun-title { color: #4A6A4A; }
+#about .browser-window { border-color: #AEC2AD; box-shadow: 5px 5px 0 rgba(162, 188, 162, 0.48), var(--shadow-soft); }
+#about .browser-topbar { background: #E3EDE2; border-bottom-color: #B8CBB7; }
 
 /* 3. Keahlian — Warm Soft Butter Yellow */
 #skills {
-  background-color: #FFFDF6;
+  background-color: #FDF6DC;
   background-image:
-    linear-gradient(to right, rgba(235, 215, 138, 0.34) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(235, 215, 138, 0.34) 1px, transparent 1px);
+    linear-gradient(to right, rgba(210, 178, 86, 0.26) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(210, 178, 86, 0.26) 1px, transparent 1px);
   background-size: 28px 28px;
-  border-top: 1.5px dashed #E5D49B;
-  border-bottom: 1.5px dashed #E5D49B;
+  border-top: 1.5px dashed #DEC77C;
+  border-bottom: 1.5px dashed #DEC77C;
 }
-#skills .script-kicker { color: var(--butter-ink); }
-#skills .tab-pill.active { background: var(--butter-soft); border-color: #D8C07A; }
+#skills .script-kicker { color: #8A651C; }
+#skills .tab-pill.active { background: #FCEEA6; border-color: #CCB15D; }
 
 /* 4. Projek — Warm Soft Lavender Pastel */
 #projects {
-  background-color: #FCF9FE;
+  background-color: #F2ECF9;
   background-image:
-    linear-gradient(to right, rgba(212, 198, 228, 0.38) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 198, 228, 0.38) 1px, transparent 1px);
+    linear-gradient(to right, rgba(165, 138, 198, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(165, 138, 198, 0.28) 1px, transparent 1px);
   background-size: 28px 28px;
 }
-#projects .script-kicker { color: var(--lavender-ink); }
-#projects .proj-tab.active { background: var(--lavender-soft); border-color: #C4B3D6; }
-#projects .proj-card { border-color: #D6C9E3; box-shadow: 5px 5px 0 rgba(229, 217, 242, 0.65), var(--shadow-soft); }
+#projects .script-kicker { color: #604478; }
+#projects .proj-tab.active { background: #E3D4F2; border-color: #B49BCE; }
+#projects .proj-card { border-color: #CBB7DF; box-shadow: 5px 5px 0 rgba(196, 176, 220, 0.5), var(--shadow-soft); }
 
 /* 5. Jejak — Warm Soft Milk Tea Brown */
 #achievements {
-  background-color: #FDF9F4;
+  background-color: #F4EAE0;
   background-image:
-    linear-gradient(to right, rgba(212, 191, 162, 0.36) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 191, 162, 0.36) 1px, transparent 1px);
+    linear-gradient(to right, rgba(180, 148, 114, 0.26) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(180, 148, 114, 0.26) 1px, transparent 1px);
   background-size: 28px 28px;
-  border-top: 1.5px dashed #D7C2A8;
-  border-bottom: 1.5px dashed #D7C2A8;
+  border-top: 1.5px dashed #CCAFA0;
+  border-bottom: 1.5px dashed #CCAFA0;
 }
-#achievements .script-kicker { color: var(--milktea-ink); }
-#achievements .tl-year { background: var(--milktea-soft); color: var(--milktea-ink); }
-#achievements .timeline-list { border-left-color: #D0B89C; }
-#achievements .ach-side-col .btn-pink { background: var(--milktea-soft); border-color: #BFA587; }
+#achievements .script-kicker { color: #6B4D31; }
+#achievements .tl-year { background: #E5D1BA; color: #5B3E24; }
+#achievements .timeline-list { border-left-color: #C5AA8C; }
+#achievements .ach-side-col .btn-pink { background: #E6D3BD; border-color: #B49674; }
 
 /* 6. Kontak — Warm Soft Baby Blue */
 #contact {
-  background-color: #F7FBFE;
+  background-color: #EAF3FA;
   background-image:
-    linear-gradient(to right, rgba(182, 210, 230, 0.38) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(182, 210, 230, 0.38) 1px, transparent 1px);
+    linear-gradient(to right, rgba(128, 168, 200, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 168, 200, 0.28) 1px, transparent 1px);
   background-size: 28px 28px;
 }
-#contact .script-kicker { color: var(--blue-ink); }
+#contact .script-kicker { color: #3D6380; }
 #contact .contact-box {
-  background: var(--blue-soft);
-  border-color: #B2CBE0;
-  box-shadow: 5px 5px 0 rgba(182, 210, 230, 0.55), var(--shadow-soft);
+  background: #D4E6F4;
+  border-color: #A2C0D9;
+  box-shadow: 5px 5px 0 rgba(154, 189, 218, 0.52), var(--shadow-soft);
 }
 #contact .contact-email-card, #contact .contact-form { border-color: #B8CFE0; }
 #contact .contact-form input:focus, #contact .contact-form textarea:focus {
