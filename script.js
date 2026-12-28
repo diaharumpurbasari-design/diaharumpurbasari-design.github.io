@@ -358,7 +358,7 @@ function renderTicker() {
   if (!track) return;
   const items = I18N[currentLang].ticker;
   const full = [...items, ...items, ...items];
-  track.innerHTML = full.map((txt, i) => `<span>${txt}</span><span>${i % 2 === 0 ? '✦' : '♡'}</span>`).join('');
+  track.innerHTML = full.map((txt) => `<span>${txt}</span><span>✦</span>`).join('');
 }
 
 function applyLanguage(lang) {

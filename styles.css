@@ -911,11 +911,12 @@ button { cursor: pointer; }
 .ticker-band {
   position: relative;
   width: 100%;
-  padding: 38px 0 26px;
+  padding: 22px 0 0;
+  margin-bottom: -54px;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 5;
+  z-index: 6;
   overflow: visible;
 }
 
@@ -935,7 +936,7 @@ button { cursor: pointer; }
 
 .ticker-viewport {
   width: 100%;
-  margin-inline: clamp(114px, 11.5vw, 152px);
+  margin-inline: clamp(122px, 12vw, 160px);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -949,11 +950,11 @@ button { cursor: pointer; }
   width: max-content;
   gap: 32px;
   padding-inline: 18px;
-  font-family: var(--font-heading);
-  font-size: 0.96rem;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.055em;
+  letter-spacing: 0.04em;
   color: var(--ink);
   animation: tickerRun 24s linear infinite;
 }
@@ -966,29 +967,27 @@ button { cursor: pointer; }
 
 .ticker-goose {
   position: absolute;
-  height: clamp(118px, 11.5vw, 146px);
+  height: clamp(134px, 12.8vw, 166px);
   width: auto;
   z-index: 8;
   pointer-events: none;
   filter: drop-shadow(0 6px 10px rgba(91, 66, 51, 0.14));
-  animation: floatBob 4.6s ease-in-out infinite;
+  animation: gooseBob 4.6s ease-in-out infinite;
 }
-.goose-left { left: 8px; top: 50%; transform: translateY(-54%); }
-.goose-right { right: 8px; top: 50%; transform: translateY(-54%); animation-delay: 0.7s; }
+.goose-left { left: -6px; top: 50%; transform: translateY(-48%); }
+.goose-right { right: -6px; top: 50%; transform: translateY(-48%); animation-delay: 0.7s; }
 
 @keyframes gooseBob {
-  0%, 100% { transform: translateY(-54%); }
-  50% { transform: translateY(calc(-54% - 6px)); }
+  0%, 100% { transform: translateY(-48%); }
+  50% { transform: translateY(calc(-48% - 6px)); }
 }
-.ticker-goose { animation: gooseBob 4.6s ease-in-out infinite; }
-.goose-right { animation-delay: 0.7s; }
 
 /* About Section: clean landing, NO ticker visible, pixel bows + cherries + pixel planets */
 .section-about {
   position: relative;
   overflow: hidden;
   min-height: calc(100vh - 60px);
-  padding: 96px 0 82px;
+  padding: 132px 0 82px;
   scroll-margin-top: 76px;
   display: flex;
   align-items: center;
