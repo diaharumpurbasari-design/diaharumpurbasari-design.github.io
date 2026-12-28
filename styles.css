@@ -907,24 +907,110 @@ button { cursor: pointer; }
   animation: floatBob 4.2s ease-in-out infinite;
 }
 
-/* Marquee Ticker */
-.pastel-ticker {
-  background: var(--coquette-pink);
-  border-top: 1.5px solid var(--latte);
-  border-bottom: 1.5px solid var(--latte);
-  padding: 11px 0;
-  overflow: hidden;
+/* Decorative Polka-Dot Scalloped Ticker + Two Cute Sheep */
+.ticker-band {
+  position: relative;
+  width: 100%;
+  padding: 26px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
 }
+
+.pastel-ticker {
+  position: relative;
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  background-color: var(--coquette-pink);
+  background-image:
+    radial-gradient(rgba(255, 253, 251, 0.72) 2.5px, transparent 2.8px),
+    radial-gradient(rgba(255, 253, 251, 0.55) 2px, transparent 2.3px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+  border-top: 2px dashed #E59EAE;
+  border-bottom: 2px dashed #E59EAE;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(158, 71, 91, 0.08);
+}
+
+.pastel-ticker::before,
+.pastel-ticker::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background-image: radial-gradient(circle at 8px 0, #FFFDFB 5px, transparent 5.5px);
+  background-size: 16px 7px;
+  pointer-events: none;
+  z-index: 2;
+}
+.pastel-ticker::before { top: -1px; }
+.pastel-ticker::after { bottom: -1px; transform: scaleY(-1); }
+
 .ticker-track {
   display: flex;
+  align-items: center;
   width: max-content;
-  gap: 24px;
+  gap: 28px;
+  padding-inline: 14px;
   font-family: var(--font-heading);
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  animation: tickerRun 28s linear infinite;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  animation: tickerRun 26s linear infinite;
 }
+.ticker-track span {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  padding-top: 2px;
+}
+
+.ticker-sheep {
+  position: absolute;
+  width: clamp(68px, 8vw, 96px);
+  height: auto;
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(91, 66, 51, 0.14));
+  animation: floatBob 4.2s ease-in-out infinite;
+}
+.sheep-left { left: clamp(8px, 2.5vw, 32px); bottom: 16px; }
+.sheep-right { right: clamp(8px, 2.5vw, 32px); bottom: 16px; animation-delay: 0.6s; }
+
+/* About Section: clean landing, NO ticker visible, pixel bows + cherries + cat paws */
+.section-about {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - 60px);
+  padding: 96px 0 82px;
+  scroll-margin-top: 76px;
+  display: flex;
+  align-items: center;
+}
+.section-about .container { position: relative; z-index: 2; }
+.about-bow-divider {
+  width: min(210px, 60%);
+  height: auto;
+  margin: 10px auto 0;
+  opacity: 0.92;
+}
+.about-deco-layer { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.about-deco { position: absolute; }
+.ad-pbow-1 { top: 64px; left: 6%; animation: floatBob 5s ease-in-out infinite; transform: rotate(-8deg); }
+.ad-pbow-2 { bottom: 68px; right: 7%; animation: floatBob 5.6s ease-in-out infinite 0.5s; transform: rotate(7deg); }
+.ad-cherry-1 { top: 88px; right: 8%; animation: floatBob 4.8s ease-in-out infinite 0.3s; }
+.ad-cherry-2 { bottom: 92px; left: 5%; animation: floatBob 5.4s ease-in-out infinite 0.8s; }
+.ad-paw-1 { top: 44%; left: 3%; opacity: 0.85; animation: floatSpin 7s ease-in-out infinite; transform: rotate(-18deg); }
+.ad-paw-2 { top: 28%; right: 4%; opacity: 0.82; animation: floatSpin 6.5s ease-in-out infinite 0.4s; transform: rotate(16deg); }
+.ad-paw-3 { bottom: 42px; left: 46%; opacity: 0.8; animation: floatBob 5.8s ease-in-out infinite 0.7s; }
 
 /* ==================== 2. ABOUT BROWSER WINDOW ==================== */
 .about-layout {

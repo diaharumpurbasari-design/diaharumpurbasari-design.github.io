@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manjari:wght@400;700&family=Quicksand:wght@500;600;700&family=Sacramento&display=swap" rel="stylesheet" />
   <link href="https://fonts.cdnfonts.com/css/halimun" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <!-- Soft Pastel Scroll Progress Ribbon -->
@@ -271,19 +271,95 @@
           <span class="floating-badge fb-hi" data-i18n="heroBadgeHi">Hai, salam kenal</span>
         </div>
       </div>
-
-      <!-- Informative Pastel Running Ticker (Clear & Friendly!) -->
-      <div class="pastel-ticker" aria-hidden="true">
-        <div id="ticker-track" class="ticker-track"></div>
-      </div>
     </section>
 
+    <!-- ==================== DECORATIVE POLKA-DOT TICKER + TWO SHEEP ==================== -->
+    <div class="ticker-band" aria-hidden="true">
+      <img src="assets/chibi/sheep-left.png" alt="" class="ticker-sheep sheep-left" />
+      <div class="pastel-ticker">
+        <div id="ticker-track" class="ticker-track"></div>
+      </div>
+      <img src="assets/chibi/sheep-right.png" alt="" class="ticker-sheep sheep-right" />
+    </div>
+
     <!-- ==================== 2. ABOUT ME (BROWSER WINDOW WITH TABS!) ==================== -->
-    <section id="about" class="section-wrap">
+    <section id="about" class="section-wrap section-about">
+      <!-- Scattered Pastel SVGs for Tentangku: Pixel Bows, Cherries & Cat Paws -->
+      <div class="about-deco-layer" aria-hidden="true">
+        <!-- Pixel Bows -->
+        <span class="about-deco ad-pbow-1">
+          <svg viewBox="0 0 18 12" width="40" height="27" shape-rendering="crispEdges">
+            <rect x="2" y="2" width="4" height="2" fill="#F6B8C6"/><rect x="12" y="2" width="4" height="2" fill="#F6B8C6"/>
+            <rect x="1" y="4" width="6" height="4" fill="#FADADD"/><rect x="11" y="4" width="6" height="4" fill="#FADADD"/>
+            <rect x="7" y="4" width="4" height="4" fill="#E68FA3"/>
+            <rect x="5" y="8" width="2" height="2" fill="#F6B8C6"/><rect x="11" y="8" width="2" height="2" fill="#F6B8C6"/>
+            <rect x="4" y="10" width="2" height="2" fill="#FADADD"/><rect x="12" y="10" width="2" height="2" fill="#FADADD"/>
+          </svg>
+        </span>
+        <span class="about-deco ad-pbow-2">
+          <svg viewBox="0 0 18 12" width="34" height="23" shape-rendering="crispEdges">
+            <rect x="2" y="2" width="4" height="2" fill="#B6D3E8"/><rect x="12" y="2" width="4" height="2" fill="#B6D3E8"/>
+            <rect x="1" y="4" width="6" height="4" fill="#D6E6F2"/><rect x="11" y="4" width="6" height="4" fill="#D6E6F2"/>
+            <rect x="7" y="4" width="4" height="4" fill="#7EA6C4"/>
+            <rect x="5" y="8" width="2" height="2" fill="#B6D3E8"/><rect x="11" y="8" width="2" height="2" fill="#B6D3E8"/>
+            <rect x="4" y="10" width="2" height="2" fill="#D6E6F2"/><rect x="12" y="10" width="2" height="2" fill="#D6E6F2"/>
+          </svg>
+        </span>
+        <!-- Twin Cherries -->
+        <span class="about-deco ad-cherry-1">
+          <svg viewBox="0 0 36 36" width="32" height="32">
+            <path d="M18 6 C14 14 12 20 11 23" fill="none" stroke="#7A9C7A" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M18 6 C22 14 24 20 25 23" fill="none" stroke="#7A9C7A" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M18 7 C22 4 28 4 29 9 C24 10 20 9 18 7 Z" fill="#D4E2D4" stroke="#5B4233" stroke-width="1.3"/>
+            <circle cx="11" cy="26" r="6" fill="#E36E83" stroke="#8C2638" stroke-width="1.6"/>
+            <circle cx="25" cy="26" r="6" fill="#E36E83" stroke="#8C2638" stroke-width="1.6"/>
+            <circle cx="9" cy="24" r="1.5" fill="#FFFDFB" opacity="0.85"/>
+            <circle cx="23" cy="24" r="1.5" fill="#FFFDFB" opacity="0.85"/>
+          </svg>
+        </span>
+        <span class="about-deco ad-cherry-2">
+          <svg viewBox="0 0 36 36" width="26" height="26">
+            <path d="M18 6 C14 14 12 20 11 23" fill="none" stroke="#7A9C7A" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M18 6 C22 14 24 20 25 23" fill="none" stroke="#7A9C7A" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="11" cy="26" r="6" fill="#EE91A2" stroke="#9E475B" stroke-width="1.5"/>
+            <circle cx="25" cy="26" r="6" fill="#EE91A2" stroke="#9E475B" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <!-- Cat Paw Prints -->
+        <span class="about-deco ad-paw-1">
+          <svg viewBox="0 0 32 32" width="26" height="26">
+            <ellipse cx="16" cy="21" rx="7" ry="5.5" fill="#FADADD" stroke="#B66478" stroke-width="1.5"/>
+            <circle cx="8" cy="14" r="2.8" fill="#FADADD" stroke="#B66478" stroke-width="1.5"/>
+            <circle cx="13" cy="9.5" r="2.8" fill="#FADADD" stroke="#B66478" stroke-width="1.5"/>
+            <circle cx="19" cy="9.5" r="2.8" fill="#FADADD" stroke="#B66478" stroke-width="1.5"/>
+            <circle cx="24" cy="14" r="2.8" fill="#FADADD" stroke="#B66478" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="about-deco ad-paw-2">
+          <svg viewBox="0 0 32 32" width="24" height="24">
+            <ellipse cx="16" cy="21" rx="7" ry="5.5" fill="#E6D5B8" stroke="#8C7355" stroke-width="1.5"/>
+            <circle cx="8" cy="14" r="2.8" fill="#E6D5B8" stroke="#8C7355" stroke-width="1.5"/>
+            <circle cx="13" cy="9.5" r="2.8" fill="#E6D5B8" stroke="#8C7355" stroke-width="1.5"/>
+            <circle cx="19" cy="9.5" r="2.8" fill="#E6D5B8" stroke="#8C7355" stroke-width="1.5"/>
+            <circle cx="24" cy="14" r="2.8" fill="#E6D5B8" stroke="#8C7355" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="about-deco ad-paw-3">
+          <svg viewBox="0 0 32 32" width="22" height="22">
+            <ellipse cx="16" cy="21" rx="7" ry="5.5" fill="#FFF3B0" stroke="#C4962C" stroke-width="1.5"/>
+            <circle cx="8" cy="14" r="2.8" fill="#FFF3B0" stroke="#C4962C" stroke-width="1.5"/>
+            <circle cx="13" cy="9.5" r="2.8" fill="#FFF3B0" stroke="#C4962C" stroke-width="1.5"/>
+            <circle cx="19" cy="9.5" r="2.8" fill="#FFF3B0" stroke="#C4962C" stroke-width="1.5"/>
+            <circle cx="24" cy="14" r="2.8" fill="#FFF3B0" stroke="#C4962C" stroke-width="1.5"/>
+          </svg>
+        </span>
+      </div>
+
       <div class="container">
         <div class="section-head reveal-up">
           <span class="script-kicker" data-i18n="aboutKicker">yuk kenalan lebih dekat</span>
           <h2 class="section-title" data-i18n="aboutTitle">Tentang Aku</h2>
+          <img src="assets/chibi/bow-divider.png" alt="" class="about-bow-divider" aria-hidden="true" />
         </div>
 
         <div class="about-layout">
@@ -554,6 +630,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden>Disalin!</div>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

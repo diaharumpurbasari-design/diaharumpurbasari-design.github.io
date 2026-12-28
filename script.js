@@ -93,11 +93,9 @@ const I18N = {
   "status": "Terbuka untuk magang & kolaborasi"
 }`,
     ticker: [
-      'MAHASISWA TEKNIK INFORMATIKA · UNIVERSITAS BUDI LUHUR',
-      'BELAJAR WEB, DATA & AI',
-      'TERBUKA UNTUK MAGANG & KOLABORASI',
-      '9 REPO LIVE DI GITHUB',
-      '18 SERTIFIKAT RESMI'
+      'MAHASISWA TEKNIK INFORMATIKA',
+      'UNIVERSITAS BUDI LUHUR',
+      'TERBUKA UNTUK MAGANG & KOLABORASI'
     ]
   },
   en: {
@@ -194,11 +192,9 @@ const I18N = {
   "status": "Open for internships & collaborations"
 }`,
     ticker: [
-      'INFORMATICS STUDENT · UNIVERSITAS BUDI LUHUR',
-      'LEARNING WEB, DATA & AI',
-      'OPEN FOR INTERNSHIP & COLLABORATION',
-      '9 LIVE REPOS ON GITHUB',
-      '18 OFFICIAL CERTIFICATES'
+      'INFORMATICS STUDENT',
+      'UNIVERSITAS BUDI LUHUR',
+      'OPEN FOR INTERNSHIPS & COLLABORATION'
     ]
   }
 };
@@ -700,7 +696,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.querySelectorAll('.nav-link');
   window.addEventListener('scroll', () => {
     let cur = 'home';
-    sections.forEach((s) => { if (window.scrollY >= s.offsetTop - 160) cur = s.id; });
+    sections.forEach((s) => {
+      if (window.scrollY >= s.offsetTop - window.innerHeight * 0.34) cur = s.id;
+    });
     navLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${cur}`));
   }, { passive: true });
 });
