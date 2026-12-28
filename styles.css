@@ -988,7 +988,7 @@ button { cursor: pointer; }
   overflow: hidden;
   min-height: calc(100vh - 96px);
   padding: 76px 0 40px;
-  scroll-margin-top: 10px;
+  scroll-margin-top: 64px;
   display: flex;
   align-items: center;
 }
@@ -1515,13 +1515,13 @@ button { cursor: pointer; }
   --blue-ink: #4A6F8A;
 }
 
-/* Dynamic active navbar pill color per menu! */
-.nav-link[href="#home"].active { background: #FADADD; color: var(--ink); }
-.nav-link[href="#about"].active { background: var(--sage-soft); color: var(--ink); }
-.nav-link[href="#skills"].active { background: var(--butter-soft); color: var(--ink); }
-.nav-link[href="#projects"].active { background: var(--lavender-soft); color: var(--ink); }
-.nav-link[href="#achievements"].active { background: var(--milktea-soft); color: var(--ink); }
-.nav-link[href="#contact"].active { background: var(--blue-soft); color: var(--ink); }
+/* Dynamic active & hover navbar pill color per menu! */
+.nav-link[href="#home"]:hover, .nav-link[href="#home"].active { background: #FADADD; color: var(--ink); }
+.nav-link[href="#about"]:hover, .nav-link[href="#about"].active { background: var(--sage-soft); color: var(--ink); }
+.nav-link[href="#skills"]:hover, .nav-link[href="#skills"].active { background: var(--butter-soft); color: var(--ink); }
+.nav-link[href="#projects"]:hover, .nav-link[href="#projects"].active { background: var(--lavender-soft); color: var(--ink); }
+.nav-link[href="#achievements"]:hover, .nav-link[href="#achievements"].active { background: var(--milktea-soft); color: var(--ink); }
+.nav-link[href="#contact"]:hover, .nav-link[href="#contact"].active { background: var(--blue-soft); color: var(--ink); }
 
 /* 2. Tentangku — Fresh Airy Sage Cream (#F1F5EC, matches sage chibi & #B9CAA9 ribbon!) */
 #about {
