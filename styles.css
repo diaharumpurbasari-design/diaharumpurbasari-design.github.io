@@ -1491,6 +1491,100 @@ button { cursor: pointer; }
   100% { box-shadow: 0 0 0 0 rgba(223, 123, 147, 0); }
 }
 
+/* ==================== WARM SOFT 6-MENU COLOR THEMES ==================== */
+:root {
+  --lavender-soft: #EAE2F2;
+  --lavender-ink: #6E5485;
+  --sage-soft: #DCE6DC;
+  --sage-ink: #5A765A;
+  --butter-soft: #FBF2C4;
+  --butter-ink: #9A7426;
+  --milktea-soft: #ECE0CE;
+  --milktea-ink: #7A5B3E;
+  --blue-soft: #DCE9F2;
+  --blue-ink: #4A6F8A;
+}
+
+/* Dynamic active navbar pill color per menu! */
+.nav-link[href="#home"].active { background: #FADADD; color: var(--ink); }
+.nav-link[href="#about"].active { background: var(--sage-soft); color: var(--ink); }
+.nav-link[href="#skills"].active { background: var(--butter-soft); color: var(--ink); }
+.nav-link[href="#projects"].active { background: var(--lavender-soft); color: var(--ink); }
+.nav-link[href="#achievements"].active { background: var(--milktea-soft); color: var(--ink); }
+.nav-link[href="#contact"].active { background: var(--blue-soft); color: var(--ink); }
+
+/* 2. Tentangku — Warm Soft Sage Green */
+#about {
+  background-color: #FCFDFB;
+  background-image:
+    linear-gradient(to right, rgba(186, 206, 186, 0.36) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(186, 206, 186, 0.36) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+#about .about-halimun-title { color: var(--sage-ink); }
+#about .browser-window { border-color: #BACAB9; box-shadow: 5px 5px 0 rgba(212, 226, 212, 0.65), var(--shadow-soft); }
+#about .browser-topbar { background: #F1F6F0; border-bottom-color: #C9D8C8; }
+
+/* 3. Keahlian — Warm Soft Butter Yellow */
+#skills {
+  background-color: #FFFDF6;
+  background-image:
+    linear-gradient(to right, rgba(235, 215, 138, 0.34) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(235, 215, 138, 0.34) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border-top: 1.5px dashed #E5D49B;
+  border-bottom: 1.5px dashed #E5D49B;
+}
+#skills .script-kicker { color: var(--butter-ink); }
+#skills .tab-pill.active { background: var(--butter-soft); border-color: #D8C07A; }
+
+/* 4. Projek — Warm Soft Lavender Pastel */
+#projects {
+  background-color: #FCF9FE;
+  background-image:
+    linear-gradient(to right, rgba(212, 198, 228, 0.38) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 198, 228, 0.38) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+#projects .script-kicker { color: var(--lavender-ink); }
+#projects .proj-tab.active { background: var(--lavender-soft); border-color: #C4B3D6; }
+#projects .proj-card { border-color: #D6C9E3; box-shadow: 5px 5px 0 rgba(229, 217, 242, 0.65), var(--shadow-soft); }
+
+/* 5. Jejak — Warm Soft Milk Tea Brown */
+#achievements {
+  background-color: #FDF9F4;
+  background-image:
+    linear-gradient(to right, rgba(212, 191, 162, 0.36) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 191, 162, 0.36) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border-top: 1.5px dashed #D7C2A8;
+  border-bottom: 1.5px dashed #D7C2A8;
+}
+#achievements .script-kicker { color: var(--milktea-ink); }
+#achievements .tl-year { background: var(--milktea-soft); color: var(--milktea-ink); }
+#achievements .timeline-list { border-left-color: #D0B89C; }
+#achievements .ach-side-col .btn-pink { background: var(--milktea-soft); border-color: #BFA587; }
+
+/* 6. Kontak — Warm Soft Baby Blue */
+#contact {
+  background-color: #F7FBFE;
+  background-image:
+    linear-gradient(to right, rgba(182, 210, 230, 0.38) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(182, 210, 230, 0.38) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+#contact .script-kicker { color: var(--blue-ink); }
+#contact .contact-box {
+  background: var(--blue-soft);
+  border-color: #B2CBE0;
+  box-shadow: 5px 5px 0 rgba(182, 210, 230, 0.55), var(--shadow-soft);
+}
+#contact .contact-email-card, #contact .contact-form { border-color: #B8CFE0; }
+#contact .contact-form input:focus, #contact .contact-form textarea:focus {
+  border-color: var(--blue-ink);
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
+
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1020px) {
   .nav-links { display: none; }
