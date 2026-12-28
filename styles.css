@@ -988,7 +988,7 @@ button { cursor: pointer; }
   overflow: hidden;
   min-height: calc(100vh - 96px);
   padding: 76px 0 40px;
-  scroll-margin-top: 108px;
+  scroll-margin-top: 184px;
   display: flex;
   align-items: center;
 }
