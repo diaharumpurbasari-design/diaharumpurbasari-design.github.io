@@ -667,14 +667,30 @@ document.addEventListener('DOMContentLoaded', () => {
   const missionContent = document.getElementById('mission-page-content');
   const missionCount = document.getElementById('mission-page-count');
   const missionBody = document.getElementById('mission-page-body');
-  const missionDots = document.getElementById('mission-dots');
+  const missionTabs = document.getElementById('mission-tabs');
+  const missionProgressFill = document.getElementById('mission-progress-fill');
   const missionPrev = document.getElementById('mission-prev');
   const missionNext = document.getElementById('mission-next');
+  const SWIPE_MS = 3800;
   let missionIdx = 0;
   let missionTimer = null;
   let missionOpen = false;
   let missionPaused = false;
   let openScrollY = 0;
+
+  function triggerProgressFill() {
+    if (!missionProgressFill) return;
+    missionProgressFill.style.transition = 'none';
+    missionProgressFill.style.width = '0%';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (!missionPaused) {
+          missionProgressFill.style.transition = `width ${SWIPE_MS}ms linear`;
+          missionProgressFill.style.width = '100%';
+        }
+      });
+    });
+  }
 
   function renderMissionPage(idx, animate = false) {
     if (!missionBadge || !missionTitle || !missionContent) return;
@@ -684,22 +700,22 @@ document.addEventListener('DOMContentLoaded', () => {
       missionBadge.textContent = loc.badge;
       missionTitle.textContent = loc.title;
       missionContent.innerHTML = loc.html;
-      if (missionCount) missionCount.textContent = `${missionIdx + 1} / ${MISSION_PAGES.length}`;
-      if (missionDots) {
-        missionDots.innerHTML = MISSION_PAGES.map((_, i) =>
-          `<button type="button" class="mission-dot ${i === missionIdx ? 'active' : ''}" data-mp="${i}" aria-label="Halaman ${i + 1}"></button>`
+      if (missionTabs) {
+        missionTabs.innerHTML = MISSION_PAGES.map((_, i) =>
+          `<button type="button" class="mission-tab-btn ${i === missionIdx ? 'active' : ''}" data-mp="${i}">#0${i + 1}</button>`
         ).join('');
-        missionDots.querySelectorAll('.mission-dot').forEach((d) => {
-          d.addEventListener('click', () => {
-            renderMissionPage(parseInt(d.dataset.mp, 10), true);
+        missionTabs.querySelectorAll('.mission-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            renderMissionPage(parseInt(btn.dataset.mp, 10), true);
             restartMissionTimer();
           });
         });
       }
+      triggerProgressFill();
     };
     if (animate && missionBody) {
       missionBody.classList.add('is-swiping');
-      setTimeout(() => { apply(); missionBody.classList.remove('is-swiping'); }, 180);
+      setTimeout(() => { apply(); missionBody.classList.remove('is-swiping'); }, 170);
     } else {
       apply();
     }
@@ -708,9 +724,10 @@ document.addEventListener('DOMContentLoaded', () => {
   function restartMissionTimer() {
     clearInterval(missionTimer);
     if (!missionOpen) return;
+    triggerProgressFill();
     missionTimer = setInterval(() => {
       if (!missionPaused && missionOpen) renderMissionPage(missionIdx + 1, true);
-    }, 6000);
+    }, SWIPE_MS);
   }
 
   function openMissionBook() {

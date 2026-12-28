@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manjari:wght@400;700&family=Quicksand:wght@500;600;700&family=Sacramento&display=swap" rel="stylesheet" />
   <link href="https://fonts.cdnfonts.com/css/halimun" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <!-- Soft Pastel Scroll Progress Ribbon -->
@@ -376,13 +376,11 @@
               <span class="book-pages-edge" aria-hidden="true"></span>
               <span class="book-ribbon" aria-hidden="true"></span>
               <span class="book-cover-inner">
-                <span class="book-kicker" data-i18n="bookKicker">BUKU CATATAN HARUM</span>
-                <svg class="book-emblem" viewBox="0 0 32 32" width="44" height="44" aria-hidden="true">
+                <svg class="book-emblem" viewBox="0 0 32 32" width="42" height="42" aria-hidden="true">
                   <path d="M16 15 C16 9 10 6 8 10 C6 13 10 15 15 16 C10 16 6 19 8 22 C10 26 15 22 16 17 C16 22 21 26 24 22 C26 19 22 16 17 16 C22 15 26 13 24 10 C22 6 16 9 16 15 Z" fill="#FCF9EE" stroke="#4A3B32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                   <path d="M16 17 Q17 24 20 29" fill="none" stroke="#4A3B32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 <span class="book-title" data-i18n="bookTitle">Arsip Misi</span>
-                <span class="book-sub" data-i18n="bookSub">4 halaman cerita &amp; target</span>
                 <span class="book-cta-pill" data-i18n="bookHint">Ketuk untuk membuka</span>
               </span>
             </button>
@@ -579,57 +577,48 @@
     </div>
   </div>
 
-  <!-- Interactive Open Book + Golden Rays + Floating Translucent Diary Card (Arsip Misi) -->
+  <!-- Interactive Open Book + Soft Light Beam + Ruled Notebook Floating Card (Arsip Misi) -->
   <div id="mission-overlay" class="mission-overlay" hidden aria-hidden="true">
     <div class="mission-stage">
-      <!-- Floating Translucent Info Card hovering ABOVE the open book rays -->
+      <!-- Floating Ruled Scrapbook Diary Card hovering cleanly ABOVE the light beam -->
       <div class="mission-card" id="mission-card" role="dialog" aria-modal="true" aria-labelledby="mission-page-title">
+        <div class="mission-binder-rings" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
         <div class="mission-card-top">
-          <span id="mission-page-badge" class="mission-badge">MISI #01</span>
+          <div class="mission-tabs" id="mission-tabs" aria-label="Pilih misi"></div>
           <div class="mission-nav-controls">
             <button type="button" id="mission-prev" class="mission-arrow" aria-label="Halaman sebelumnya">‹</button>
-            <span id="mission-page-count" class="mission-count">1 / 4</span>
             <button type="button" id="mission-next" class="mission-arrow" aria-label="Halaman berikutnya">›</button>
           </div>
         </div>
 
         <div id="mission-page-body" class="mission-page-body">
+          <span id="mission-page-badge" class="mission-badge">MISI #01</span>
           <h3 id="mission-page-title">Tentangku (Who Am I?)</h3>
           <div id="mission-page-content"></div>
         </div>
 
-        <div class="mission-dots" id="mission-dots" aria-label="Pilih halaman"></div>
+        <div class="mission-progress-bar" aria-hidden="true">
+          <div id="mission-progress-fill" class="mission-progress-fill"></div>
+        </div>
       </div>
 
-      <!-- Open Book with Golden Rays & Sparkles (matching Harum's Canva concept!) -->
+      <!-- Smooth Conical Golden Light Beam (no stars, no collision!) -->
+      <div class="book-light-beam" aria-hidden="true"></div>
+
+      <!-- Clean Open Sage Book -->
       <div class="open-book-illustration" aria-hidden="true">
-        <svg viewBox="0 0 360 150" width="320" height="133">
-          <!-- Soft golden glow rays radiating UP -->
-          <g class="book-rays">
-            <path d="M180 96 L108 10" stroke="#F4CF5B" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
-            <path d="M180 96 L142 6" stroke="#FCE588" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
-            <path d="M180 96 L180 2" stroke="#F4CF5B" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
-            <path d="M180 96 L218 6" stroke="#FCE588" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
-            <path d="M180 96 L252 10" stroke="#F4CF5B" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
-            <path d="M180 96 L72 34" stroke="#FCE588" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
-            <path d="M180 96 L288 34" stroke="#FCE588" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
-            <!-- Twinkling golden sparkles -->
-            <path d="M116 32 L119 41 L128 44 L119 47 L116 56 L113 47 L104 44 L113 41 Z" fill="#F4CF5B"/>
-            <path d="M244 26 L247 36 L257 39 L247 42 L244 52 L241 42 L231 39 L241 36 Z" fill="#F4CF5B"/>
-            <path d="M180 18 L184 28 L194 32 L184 36 L180 46 L176 36 L166 32 L176 28 Z" fill="#FCE588"/>
-          </g>
-          <!-- Sage Open Book Cover -->
-          <path d="M36 122 Q108 106 180 128 Q252 106 324 122 L332 132 Q256 116 180 138 Q104 116 28 132 Z" fill="#7D936B" stroke="#4A3B32" stroke-width="2.2" stroke-linejoin="round"/>
-          <!-- Fanned Cream Left Pages -->
-          <path d="M44 118 Q112 94 180 122 L180 100 Q114 70 54 90 Z" fill="#F2EAD4" stroke="#4A3B32" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M54 90 Q116 68 180 98 Q120 76 62 102 Z" fill="#FFFDF8" stroke="#4A3B32" stroke-width="1.4"/>
-          <path d="M48 108 Q114 84 180 112" fill="none" stroke="#C8BCA0" stroke-width="1.3"/>
-          <!-- Fanned Cream Right Pages -->
-          <path d="M316 118 Q248 94 180 122 L180 100 Q246 70 306 90 Z" fill="#F2EAD4" stroke="#4A3B32" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M306 90 Q244 68 180 98 Q240 76 298 102 Z" fill="#FFFDF8" stroke="#4A3B32" stroke-width="1.4"/>
-          <path d="M312 108 Q246 84 180 112" fill="none" stroke="#C8BCA0" stroke-width="1.3"/>
-          <!-- Center Spine Knot -->
-          <ellipse cx="180" cy="127" rx="11" ry="6" fill="#B6C9A5" stroke="#4A3B32" stroke-width="2"/>
+        <svg viewBox="0 0 360 110" width="290" height="88">
+          <path d="M36 74 Q108 58 180 80 Q252 58 324 74 L332 84 Q256 68 180 90 Q104 68 28 84 Z" fill="#7D936B" stroke="#4A3B32" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M44 70 Q112 46 180 74 L180 52 Q114 22 54 42 Z" fill="#F2EAD4" stroke="#4A3B32" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M54 42 Q116 20 180 50 Q120 28 62 54 Z" fill="#FFFDF8" stroke="#4A3B32" stroke-width="1.4"/>
+          <path d="M48 60 Q114 36 180 64" fill="none" stroke="#C8BCA0" stroke-width="1.3"/>
+          <path d="M316 70 Q248 46 180 74 L180 52 Q246 22 306 42 Z" fill="#F2EAD4" stroke="#4A3B32" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M306 42 Q244 20 180 50 Q240 28 298 54 Z" fill="#FFFDF8" stroke="#4A3B32" stroke-width="1.4"/>
+          <path d="M312 60 Q246 36 180 64" fill="none" stroke="#C8BCA0" stroke-width="1.3"/>
+          <ellipse cx="180" cy="79" rx="11" ry="6" fill="#B6C9A5" stroke="#4A3B32" stroke-width="2"/>
         </svg>
       </div>
 
@@ -639,6 +628,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden>Disalin!</div>
 
-  <script src="script.js?v=16"></script>
+  <script src="script.js?v=18"></script>
 </body>
 </html>
