@@ -706,7 +706,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         apply();
         missionCard.classList.remove('is-flipping');
-      }, 220);
+      }, 330);
     } else {
       apply();
     }
