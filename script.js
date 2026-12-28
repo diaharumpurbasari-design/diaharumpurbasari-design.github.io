@@ -700,22 +700,13 @@ document.addEventListener('DOMContentLoaded', () => {
       missionBadge.textContent = loc.badge;
       missionTitle.textContent = loc.title;
       missionContent.innerHTML = loc.html;
-      if (missionTabs) {
-        missionTabs.innerHTML = MISSION_PAGES.map((_, i) =>
-          `<button type="button" class="mission-tab-btn ${i === missionIdx ? 'active' : ''}" data-mp="${i}">#0${i + 1}</button>`
-        ).join('');
-        missionTabs.querySelectorAll('.mission-tab-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            renderMissionPage(parseInt(btn.dataset.mp, 10), true);
-            restartMissionTimer();
-          });
-        });
-      }
-      triggerProgressFill();
     };
-    if (animate && missionBody) {
-      missionBody.classList.add('is-swiping');
-      setTimeout(() => { apply(); missionBody.classList.remove('is-swiping'); }, 170);
+    if (animate && missionCard) {
+      missionCard.classList.add('is-flipping');
+      setTimeout(() => {
+        apply();
+        missionCard.classList.remove('is-flipping');
+      }, 220);
     } else {
       apply();
     }
