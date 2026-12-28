@@ -849,11 +849,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const sections = document.querySelectorAll('main section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
-  window.addEventListener('scroll', () => {
+  function updateActiveNav() {
     let cur = 'home';
     sections.forEach((s) => {
-      if (window.scrollY >= s.offsetTop - window.innerHeight * 0.34) cur = s.id;
+      if (window.scrollY >= s.offsetTop - 160) cur = s.id;
     });
     navLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${cur}`));
-  }, { passive: true });
+  }
+  navLinks.forEach((l) => {
+    l.addEventListener('click', () => {
+      const targetHref = l.getAttribute('href');
+      navLinks.forEach((x) => x.classList.toggle('active', x.getAttribute('href') === targetHref));
+    });
+  });
+  updateActiveNav();
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
 });

@@ -911,32 +911,50 @@ button { cursor: pointer; }
 .ticker-band {
   position: relative;
   width: 100%;
-  padding: 18px 0 0;
-  margin-bottom: -44px;
+  padding: 20px 0 0;
+  margin-bottom: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 6;
   overflow: visible;
+  flex-shrink: 0;
+}
+/* Top half keeps Beranda's soft cream-pink grid seamlessly behind the scalloped ribbon! */
+.ticker-band::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(to right, rgba(250, 218, 221, 0.42) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 218, 221, 0.42) 1px, transparent 1px);
+  background-size: 28px 28px;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .scallop-ticker {
   position: relative;
+  z-index: 2;
   width: 100%;
-  height: 108px;
+  height: 92px;
   display: flex;
   align-items: center;
   /* Pure mathematical seamless repeating SVG — fresh airy sage matching chibi! */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='108' viewBox='0 0 56 108'%3E%3Cpath d='M0 24 A28 22 0 0 1 56 24 L56 84 A28 22 0 0 1 0 84 Z' fill='%23B9CAA9'/%3E%3Cpath d='M0 24 A28 22 0 0 1 56 24' fill='none' stroke='%238FA37E' stroke-width='2.6'/%3E%3Cpath d='M0 84 A28 22 0 0 0 56 84' fill='none' stroke='%238FA37E' stroke-width='2.6'/%3E%3Cpath d='M0 36 A28 19 0 0 1 56 36 L56 72 A28 19 0 0 1 0 72 Z' fill='%23FCF9EE'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: center;
-  background-size: 56px 108px;
+  background-size: 48px 92px;
   overflow: visible;
 }
 
 .ticker-viewport {
   width: 100%;
-  margin-inline: clamp(122px, 12vw, 160px);
+  margin-inline: clamp(114px, 11vw, 148px);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -948,10 +966,10 @@ button { cursor: pointer; }
   flex-shrink: 0;
   white-space: nowrap;
   width: max-content;
-  gap: 32px;
+  gap: 30px;
   padding-inline: 18px;
   font-family: var(--font-body);
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.04em;
@@ -967,38 +985,47 @@ button { cursor: pointer; }
 
 .ticker-goose {
   position: absolute;
-  height: clamp(134px, 12.8vw, 166px);
+  height: clamp(112px, 10.6vw, 134px);
   width: auto;
   z-index: 8;
   pointer-events: none;
   filter: drop-shadow(0 6px 10px rgba(91, 66, 51, 0.14));
   animation: gooseBob 4.6s ease-in-out infinite;
 }
-.goose-left { left: -6px; top: 50%; transform: translateY(-48%); }
-.goose-right { right: -6px; top: 50%; transform: translateY(-48%); animation-delay: 0.7s; }
+.goose-left { left: -4px; top: calc(50% + 10px); transform: translateY(-50%); }
+.goose-right { right: -4px; top: calc(50% + 10px); transform: translateY(-50%); animation-delay: 0.7s; }
 
 @keyframes gooseBob {
-  0%, 100% { transform: translateY(-48%); }
-  50% { transform: translateY(calc(-48% - 6px)); }
+  0%, 100% { transform: translateY(-50%); }
+  50% { transform: translateY(calc(-50% - 5px)); }
 }
 
-/* About Section: generous air below scalloped ribbon so title, book & double lanyard NEVER overlap! */
+/* About Section: starts with scalloped ticker + geese, fits title + full book + full double lanyard cleanly! */
 .section-about {
   position: relative;
   overflow: hidden;
-  min-height: calc(100vh - 96px);
-  padding: 76px 0 40px;
-  scroll-margin-top: 184px;
+  min-height: calc(100vh - 76px);
+  padding: 0 0 28px;
+  scroll-margin-top: 76px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: flex-start;
 }
-.section-about .container { position: relative; z-index: 2; }
-.section-about .section-head { margin: 0 auto 20px; }
+.section-about .container {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 10px;
+}
+.section-about .section-head { margin: 0 auto 14px; }
 .about-halimun-title {
   font-family: 'Halimun', 'Sacramento', cursive;
-  font-size: clamp(1.7rem, 2.7vw, 2.18rem);
+  font-size: clamp(1.62rem, 2.5vw, 2.05rem);
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.3;
   color: var(--rose-ink);
   margin: 0;
 }
@@ -1128,8 +1155,10 @@ button { cursor: pointer; }
 
 .about-stickers-col { display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .about-id-card {
-  width: min(392px, 100%);
+  width: min(344px, 100%);
+  max-height: 312px;
   height: auto;
+  object-fit: contain;
   filter: drop-shadow(0 16px 24px rgba(74, 59, 50, 0.2));
   transform: rotate(1deg);
   animation: floatBob 5.2s ease-in-out infinite;
@@ -1600,13 +1629,13 @@ button { cursor: pointer; }
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 310px;
+  min-height: 274px;
 }
 
 .diary-glow-ring {
   position: absolute;
-  width: 280px;
-  height: 280px;
+  width: 260px;
+  height: 260px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 243, 176, 0.5) 0%, rgba(185, 202, 169, 0.28) 45%, transparent 72%);
   pointer-events: none;
@@ -1619,8 +1648,8 @@ button { cursor: pointer; }
 
 .mission-book {
   position: relative;
-  width: min(262px, 82vw);
-  min-height: 314px;
+  width: min(236px, 78vw);
+  min-height: 280px;
   background: linear-gradient(155deg, #B6C9A5 0%, #9EB38C 100%);
   border: 2.4px solid #4A3B32;
   border-radius: 10px 20px 20px 10px;
