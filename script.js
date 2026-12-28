@@ -358,7 +358,7 @@ function renderTicker() {
   if (!track) return;
   const items = I18N[currentLang].ticker;
   const full = [...items, ...items, ...items];
-  track.innerHTML = full.map((txt) => `<span>${txt}</span><span>✦</span>`).join('');
+  track.innerHTML = full.map((txt, i) => `<span class="tk-c${i % 3}">${txt}</span><span class="tk-star">✦</span>`).join('');
 }
 
 function applyLanguage(lang) {

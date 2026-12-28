@@ -1001,15 +1001,20 @@ button { cursor: pointer; }
   color: var(--rose-ink);
   margin: 0;
 }
+.tk-c0 { color: #A8445A; }
+.tk-c1 { color: #4A7596; }
+.tk-c2 { color: #5E7546; }
+.tk-star { color: #C4922A; font-size: 0.92rem; }
+
 .about-deco-layer { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 .about-deco { position: absolute; }
-.ad-pbow-1 { top: 64px; left: 6%; animation: floatBob 5s ease-in-out infinite; transform: rotate(-8deg); }
-.ad-pbow-2 { bottom: 68px; right: 7%; animation: floatBob 5.6s ease-in-out infinite 0.5s; transform: rotate(7deg); }
-.ad-cherry-1 { top: 88px; right: 8%; animation: floatBob 4.8s ease-in-out infinite 0.3s; }
-.ad-cherry-2 { bottom: 92px; left: 5%; animation: floatBob 5.4s ease-in-out infinite 0.8s; }
-.ad-planet-1 { top: 44%; left: 3%; opacity: 0.92; animation: floatBob 6s ease-in-out infinite; transform: rotate(-10deg); }
-.ad-planet-2 { top: 28%; right: 4%; opacity: 0.9; animation: floatBob 6.4s ease-in-out infinite 0.4s; transform: rotate(10deg); }
-.ad-planet-3 { bottom: 40px; left: 45%; opacity: 0.88; animation: floatBob 5.8s ease-in-out infinite 0.7s; transform: rotate(-6deg); }
+.ad-clover-1 { top: 108px; left: 5%; animation: floatBob 5s ease-in-out infinite; transform: rotate(-6deg); }
+.ad-clover-2 { bottom: 68px; right: 7%; animation: floatBob 5.6s ease-in-out infinite 0.5s; transform: rotate(8deg); }
+.ad-sprout-1 { top: 122px; right: 7%; animation: floatBob 4.8s ease-in-out infinite 0.3s; }
+.ad-sprout-2 { bottom: 86px; left: 6%; animation: floatBob 5.4s ease-in-out infinite 0.8s; }
+.ad-spark-1 { top: 44%; left: 3%; animation: floatSpin 6.2s ease-in-out infinite; }
+.ad-spark-2 { top: 28%; right: 4%; animation: floatSpin 6.6s ease-in-out infinite 0.4s; }
+.ad-spark-3 { bottom: 42px; left: 46%; animation: floatSpin 5.8s ease-in-out infinite 0.7s; }
 
 /* ==================== 2. ABOUT BROWSER WINDOW ==================== */
 .about-layout {
@@ -1506,17 +1511,17 @@ button { cursor: pointer; }
 .nav-link[href="#achievements"].active { background: var(--milktea-soft); color: var(--ink); }
 .nav-link[href="#contact"].active { background: var(--blue-soft); color: var(--ink); }
 
-/* 2. Tentangku — Warm Soft Sage Green */
+/* 2. Tentangku — Soft Olive Sage (#EBF0E4, matches scalloped ribbon #A3B08D!) */
 #about {
-  background-color: #EEF4EE;
+  background-color: #EBF0E4;
   background-image:
-    linear-gradient(to right, rgba(130, 165, 130, 0.28) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(130, 165, 130, 0.28) 1px, transparent 1px);
+    linear-gradient(to right, rgba(142, 158, 118, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(142, 158, 118, 0.28) 1px, transparent 1px);
   background-size: 28px 28px;
 }
-#about .about-halimun-title { color: #4A6A4A; }
-#about .browser-window { border-color: #AEC2AD; box-shadow: 5px 5px 0 rgba(162, 188, 162, 0.48), var(--shadow-soft); }
-#about .browser-topbar { background: #E3EDE2; border-bottom-color: #B8CBB7; }
+#about .about-halimun-title { color: #536541; }
+#about .browser-window { border-color: #B4C2A0; box-shadow: 5px 5px 0 rgba(163, 176, 141, 0.45), var(--shadow-soft); }
+#about .browser-topbar { background: #E1E8D7; border-bottom-color: #BFCBA9; }
 
 /* 3. Keahlian — Warm Soft Butter Yellow */
 #skills {
