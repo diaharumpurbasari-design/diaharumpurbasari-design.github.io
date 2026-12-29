@@ -1177,8 +1177,8 @@ button { cursor: pointer; }
 
 .about-stickers-col { display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
 .about-id-card {
-  width: min(404px, 100%);
-  max-height: 368px;
+  width: min(448px, 100%);
+  max-height: 406px;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 16px 24px rgba(74, 59, 50, 0.2));
@@ -2045,21 +2045,28 @@ button { cursor: pointer; }
 
 /* ==================== INTERACTIVE POLAROID CAMERA & PINBOARD ==================== */
 .about-layout-with-cam {
-  grid-template-columns: 0.72fr 0.92fr 1.18fr;
-  max-width: 1240px;
+  grid-template-columns: 1fr auto;
+  max-width: 1260px;
   width: 100%;
-  gap: 18px;
+  gap: 28px;
   align-items: center;
   margin-top: 6px;
+}
+
+.about-right-pair {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
 }
 
 .polaroid-dock {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: flex-start;
   align-self: start;
-  padding-top: 14px;
+  padding: 12px 0 0 18px;
   gap: 10px;
   position: relative;
   z-index: 8;
@@ -2267,6 +2274,8 @@ button { cursor: pointer; }
   .nav-links { display: none; }
   .mobile-menu-btn { display: grid; place-items: center; }
   .hero-grid, .about-layout, .about-layout-with-cam, .ach-layout, .contact-box { grid-template-columns: 1fr; }
+  .about-right-pair { flex-direction: column; justify-content: center; }
+  .polaroid-dock { align-items: center; padding-left: 0; }
   .skills-grid, .projects-grid { grid-template-columns: repeat(2, 1fr); }
   .skills-head-wrap, .projects-head-wrap { flex-direction: column; align-items: flex-start; }
   .polaroid-card { width: 124px; }
