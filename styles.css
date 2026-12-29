@@ -1607,15 +1607,15 @@ button { cursor: pointer; }
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding-top: 6px;
+  padding-top: 0;
   padding-bottom: 44px;
 }
 
 .meadow-divider {
   position: relative;
   width: 100%;
-  height: clamp(168px, 19vw, 240px);
-  margin-bottom: -56px;
+  height: 224px;
+  margin-bottom: -36px;
   flex-shrink: 0;
   background: transparent;
   overflow: visible;
@@ -1627,27 +1627,24 @@ button { cursor: pointer; }
   position: relative;
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .meadow-vines-img {
   position: absolute;
-  top: -4px;
+  top: -2px;
   left: -2%;
   width: 104%;
-  height: auto;
-  max-height: 102%;
-  object-fit: cover;
-  object-position: top center;
+  height: 224px;
+  background: url("assets/skills/yellow-vines.png") top center / auto 224px repeat-x;
   transform-origin: top center;
   pointer-events: none;
   z-index: 2;
-  filter: drop-shadow(0 6px 10px rgba(154, 132, 68, 0.14));
   animation: vineBreeze 6.2s ease-in-out infinite;
 }
 @keyframes vineBreeze {
-  0%, 100% { transform: translateX(0) translateY(0) skewX(-0.9deg); }
-  50% { transform: translateX(6px) translateY(2px) skewX(1.1deg); }
+  0%, 100% { transform: translateX(0) skewX(-0.7deg); }
+  50% { transform: translateX(4px) skewX(0.9deg); }
 }
 
 .meadow-flyer {
