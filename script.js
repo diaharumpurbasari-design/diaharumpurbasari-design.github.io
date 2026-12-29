@@ -916,7 +916,8 @@ document.addEventListener('DOMContentLoaded', () => {
     'assets/polaroid/pin-pink.png',
     'assets/polaroid/pin-yellow.png',
     'assets/polaroid/pin-blue.png',
-    'assets/polaroid/pin-sage.png'
+    'assets/polaroid/pin-sage.png',
+    'assets/polaroid/pin-lavender.png'
   ];
   const MAX_POLAROIDS = POLAROID_SHOTS.length;
   let shotIdx = 0;
