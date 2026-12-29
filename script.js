@@ -975,7 +975,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const stagger = (existing.length % 3) * 16;
     const startLeft = Math.min(bounds.maxLeft, Math.max(bounds.minLeft, (camRect.left - secRect.left) + (camRect.width - cardW) / 2 + stagger));
-    const startTop = Math.min(bounds.maxTop, Math.max(bounds.minTop, (camRect.bottom - secRect.top) - 34 + Math.min(22, stagger)));
+    const startTop = Math.min(bounds.maxTop, Math.max(bounds.minTop, (camRect.bottom - secRect.top) + 8 + Math.min(18, stagger)));
     card.style.left = `${startLeft}px`;
     card.style.top = `${startTop}px`;
 
