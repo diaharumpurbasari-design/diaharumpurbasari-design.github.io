@@ -1636,7 +1636,7 @@ button { cursor: pointer; }
   left: -2%;
   width: 104%;
   height: 224px;
-  background: url("assets/skills/yellow-vines.png") top center / auto 224px repeat-x;
+  background: url("assets/skills/yellow-vines.png?v=2") top center / auto 224px repeat-x;
   transform-origin: top center;
   pointer-events: none;
   z-index: 2;
