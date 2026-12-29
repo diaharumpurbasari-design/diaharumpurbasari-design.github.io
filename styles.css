@@ -1812,13 +1812,11 @@ button { cursor: pointer; }
   width: 100%;
   min-height: 232px;
   background-color: #FFFDF7;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 27px,
-    rgba(185, 202, 169, 0.34) 28px
-  );
-  background-position: 0 54px;
+  background-image:
+    radial-gradient(rgba(154, 176, 134, 0.42) 2.2px, transparent 2.4px),
+    radial-gradient(rgba(154, 176, 134, 0.28) 2.2px, transparent 2.4px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
   border: 2.2px solid #8EA47B;
   border-radius: 22px;
   padding: 22px 26px 22px;
