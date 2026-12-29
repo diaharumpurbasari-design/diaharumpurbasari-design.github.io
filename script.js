@@ -910,7 +910,8 @@ document.addEventListener('DOMContentLoaded', () => {
     { src: 'assets/polaroid/photo-1.jpg', id: 'Ketemu bug...', en: 'Found a bug...' },
     { src: 'assets/polaroid/photo-2.jpg', id: 'Milk tea time!', en: 'Tea break!' },
     { src: 'assets/polaroid/photo-3.jpg', id: 'Semangat terus!', en: "Let's go!" },
-    { src: 'assets/polaroid/photo-4.jpg', id: 'Kaget juga!', en: 'Wait, what?!' }
+    { src: 'assets/polaroid/photo-4.jpg', id: 'Kaget juga!', en: 'Wait, what?!' },
+    { src: 'assets/polaroid/photo-5.jpg', id: 'Malu-malu...', en: 'A bit shy...' }
   ];
   const PIN_IMGS = [
     'assets/polaroid/pin-pink.png',
