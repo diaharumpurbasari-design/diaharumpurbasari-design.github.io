@@ -1946,14 +1946,14 @@ button { cursor: pointer; }
 }
 .mission-badge {
   font-family: var(--font-heading);
-  font-size: 0.74rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #4F6340;
-  background: #E4ECDC;
-  border: 1.4px solid #B9CAA9;
-  padding: 4px 12px;
-  border-radius: 9999px;
+  letter-spacing: 0.14em;
+  color: #6B8259;
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  border-radius: 0;
 }
 
 .mission-nav-controls {
