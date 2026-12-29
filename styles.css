@@ -1601,51 +1601,53 @@ button { cursor: pointer; }
   border-bottom: 1.5px dashed #DEC77C;
 }
 #skills > .container {
+  position: relative;
+  z-index: 5;
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding-top: 22px;
+  justify-content: flex-start;
+  padding-top: 6px;
   padding-bottom: 44px;
 }
 
 .meadow-divider {
   position: relative;
   width: 100%;
-  height: clamp(138px, 16vw, 188px);
+  height: clamp(168px, 19vw, 240px);
+  margin-bottom: -56px;
   flex-shrink: 0;
-  /* Continues Tentangku's fresh sage grid behind the lush watercolor flowers & bees! */
-  background-color: #F1F5EC;
-  background-image:
-    linear-gradient(to right, rgba(160, 180, 142, 0.28) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(160, 180, 142, 0.28) 1px, transparent 1px);
-  background-size: 28px 28px;
-  overflow: hidden;
+  background: transparent;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .meadow-garden {
   position: relative;
   width: 100%;
   height: 100%;
+  overflow: hidden;
 }
 
-.meadow-border-img {
+.meadow-vines-img {
   position: absolute;
-  left: -1.5%;
-  bottom: 4px;
-  width: 103%;
+  top: -4px;
+  left: -2%;
+  width: 104%;
   height: auto;
-  max-height: 94%;
+  max-height: 102%;
   object-fit: cover;
-  object-position: bottom center;
-  transform-origin: bottom center;
+  object-position: top center;
+  transform-origin: top center;
   pointer-events: none;
   z-index: 2;
-  animation: meadowImgSway 6.4s ease-in-out infinite;
+  filter: drop-shadow(0 6px 10px rgba(154, 132, 68, 0.14));
+  animation: vineBreeze 6.2s ease-in-out infinite;
 }
-@keyframes meadowImgSway {
-  0%, 100% { transform: translateX(0) skewX(-0.7deg); }
-  50% { transform: translateX(4px) skewX(0.7deg); }
+@keyframes vineBreeze {
+  0%, 100% { transform: translateX(0) translateY(0) skewX(-0.9deg); }
+  50% { transform: translateX(6px) translateY(2px) skewX(1.1deg); }
 }
 
 .meadow-flyer {
