@@ -34,6 +34,8 @@ const I18N = {
     bookSub: '4 halaman cerita & target',
     bookHint: 'Ketuk untuk membuka',
     missionCloseHint: 'Klik di luar buku untuk menutup',
+    camSnapHint: 'Klik untuk foto',
+    camClearBtn: 'Rapikan',
     aboutTitle: 'Tentang Aku',
     aboutText: 'Hai! Aku <strong>Dia Harum Purbasari</strong> (bisa dipanggil <strong>Harum</strong>), mahasiswa Teknik Informatika di <strong>Universitas Budi Luhur</strong>. Aku masih aktif belajar, ngoding, dan mencoba banyak hal di dunia teknologi. Aku belum sampai di tahap ahli—portofolio ini berisi rangkuman perjalanan kuliahku, tempat aku berbagi hal-hal menarik yang pernah aku buat dan pelajari sejauh ini.',
     statRepos: 'Repo GitHub',
@@ -138,6 +140,8 @@ const I18N = {
     bookSub: '4 pages of stories & goals',
     bookHint: 'Tap to open',
     missionCloseHint: 'Tap outside the card to close',
+    camSnapHint: 'Tap to snap',
+    camClearBtn: 'Clear',
     aboutTitle: 'About Me',
     aboutText: "Hi! I'm <strong>Dia Harum Purbasari</strong> (you can call me <strong>Harum</strong>), an Informatics Engineering student at <strong>Universitas Budi Luhur</strong>. I'm actively learning, coding, and exploring many areas of technology. I'm not an expert yet—this portfolio captures my college journey and the exciting things I've built so far.",
     statRepos: 'GitHub Repos',
@@ -891,5 +895,149 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     updateActiveNav();
   }
+  updateActiveNav();
   window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+  // 10. Interactive Polaroid Camera + Ejecting Film + Bounded Drag & Animated 3D Pushpin
+  const aboutSec = document.getElementById('about');
+  const tickerBand = aboutSec ? aboutSec.querySelector('.ticker-band') : null;
+  const camBtn = document.getElementById('polaroid-cam-btn');
+  const clearBtn = document.getElementById('polaroid-clear-btn');
+  const flashEl = document.getElementById('polaroid-flash');
+  const boardEl = document.getElementById('polaroid-board');
+
+  const POLAROID_SHOTS = [
+    { src: 'assets/polaroid/photo-1.jpg', id: 'Ketemu bug...', en: 'Found a bug...' },
+    { src: 'assets/polaroid/photo-2.jpg', id: 'Milk tea time!', en: 'Tea break!' },
+    { src: 'assets/polaroid/photo-3.jpg', id: 'Semangat terus!', en: "Let's go!" }
+  ];
+  const PIN_IMGS = [
+    'assets/polaroid/pin-pink.png',
+    'assets/polaroid/pin-yellow.png',
+    'assets/polaroid/pin-blue.png',
+    'assets/polaroid/pin-sage.png'
+  ];
+  const MAX_POLAROIDS = 6;
+  let shotIdx = 0;
+  let pinIdx = 0;
+  let zCounter = 22;
+
+  function getBoardBounds(cardW, cardH) {
+    const secRect = aboutSec.getBoundingClientRect();
+    const minTop = tickerBand ? (tickerBand.offsetTop + tickerBand.offsetHeight + 16) : 20;
+    const minLeft = 14;
+    const maxLeft = Math.max(minLeft, secRect.width - cardW - 14);
+    const maxTop = Math.max(minTop, secRect.height - cardH - 18);
+    return { minLeft, maxLeft, minTop, maxTop };
+  }
+
+  function spawnPolaroid() {
+    if (!aboutSec || !camBtn || !boardEl) return;
+    const existing = boardEl.querySelectorAll('.polaroid-card');
+    if (existing.length >= MAX_POLAROIDS) {
+      showToast(currentLang === 'id' ? 'Papan penuh! Klik Rapikan dulu ya.' : 'Board is full! Tap Clear first.');
+      return;
+    }
+
+    // Trigger flash + camera recoil
+    camBtn.classList.remove('is-snapping');
+    void camBtn.offsetWidth;
+    camBtn.classList.add('is-snapping');
+    if (flashEl) {
+      flashEl.classList.remove('is-flashing');
+      void flashEl.offsetWidth;
+      flashEl.classList.add('is-flashing');
+    }
+
+    const shot = POLAROID_SHOTS[shotIdx % POLAROID_SHOTS.length];
+    const pinSrc = PIN_IMGS[pinIdx % PIN_IMGS.length];
+    shotIdx += 1;
+    pinIdx += 1;
+
+    const card = document.createElement('div');
+    const rot = ((Math.random() - 0.5) * 10).toFixed(1);
+    card.className = 'polaroid-card is-ejecting';
+    card.style.setProperty('--rot', `${rot}deg`);
+    card.style.zIndex = String(++zCounter);
+    card.innerHTML = `
+      <div class="polaroid-img-wrap"><img src="${shot.src}" alt="${shot[currentLang]}" draggable="false" /></div>
+      <div class="polaroid-caption">${shot[currentLang]}</div>
+      <span class="polaroid-drag-badge">${currentLang === 'id' ? 'Geser aku!' : 'Drag me!'}</span>
+    `;
+    boardEl.appendChild(card);
+
+    // Position neatly right below the camera
+    const secRect = aboutSec.getBoundingClientRect();
+    const camRect = camBtn.getBoundingClientRect();
+    const cardW = card.offsetWidth || 146;
+    const cardH = card.offsetHeight || 190;
+    const bounds = getBoardBounds(cardW, cardH);
+
+    const stagger = (existing.length % 3) * 18;
+    const startLeft = Math.min(bounds.maxLeft, Math.max(bounds.minLeft, (camRect.left - secRect.left) + (camRect.width - cardW) / 2 + stagger));
+    const startTop = Math.min(bounds.maxTop, Math.max(bounds.minTop, (camRect.bottom - secRect.top) - 18 + Math.min(28, stagger)));
+    card.style.left = `${startLeft}px`;
+    card.style.top = `${startTop}px`;
+
+    if (clearBtn) clearBtn.hidden = false;
+
+    // Make draggable strictly inside green #about area + animated pushpin on drop!
+    let dragging = false;
+    let offsetX = 0;
+    let offsetY = 0;
+    let pinEl = null;
+
+    card.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      dragging = true;
+      card.setPointerCapture(e.pointerId);
+      card.classList.remove('is-ejecting');
+      card.classList.add('is-dragging');
+      card.style.zIndex = String(++zCounter);
+
+      const badge = card.querySelector('.polaroid-drag-badge');
+      if (badge) badge.remove();
+      if (pinEl) pinEl.remove();
+
+      const cRect = card.getBoundingClientRect();
+      offsetX = e.clientX - cRect.left;
+      offsetY = e.clientY - cRect.top;
+    });
+
+    card.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const sRect = aboutSec.getBoundingClientRect();
+      const b = getBoardBounds(card.offsetWidth, card.offsetHeight);
+      const nextLeft = Math.min(b.maxLeft, Math.max(b.minLeft, e.clientX - sRect.left - offsetX));
+      const nextTop = Math.min(b.maxTop, Math.max(b.minTop, e.clientY - sRect.top - offsetY));
+      card.style.left = `${nextLeft}px`;
+      card.style.top = `${nextTop}px`;
+    });
+
+    function finishDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      try { card.releasePointerCapture(e.pointerId); } catch {}
+      card.classList.remove('is-dragging');
+
+      // Fly in a glossy 3D pastel pushpin from the side!
+      pinEl = document.createElement('img');
+      pinEl.src = pinSrc;
+      pinEl.alt = '';
+      pinEl.className = 'polaroid-pin is-flying';
+      pinEl.draggable = false;
+      card.appendChild(pinEl);
+    }
+
+    card.addEventListener('pointerup', finishDrag);
+    card.addEventListener('pointercancel', finishDrag);
+  }
+
+  if (camBtn) camBtn.addEventListener('click', spawnPolaroid);
+  if (clearBtn && boardEl) {
+    clearBtn.addEventListener('click', () => {
+      boardEl.innerHTML = '';
+      clearBtn.hidden = true;
+    });
+  }
 });
