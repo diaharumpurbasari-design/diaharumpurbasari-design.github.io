@@ -2117,19 +2117,10 @@ button { cursor: pointer; }
   white-space: nowrap;
 }
 
-.polaroid-clear-btn {
-  padding: 4px 12px;
-  border-radius: 9999px;
-  background: #FCF9EE;
-  border: 1.4px solid #8FA37E;
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #4F6340;
-  box-shadow: 0 2px 6px rgba(74, 59, 50, 0.12);
-  transition: background 0.16s ease, transform 0.16s ease;
+.polaroid-cam-btn.is-ready-clear .polaroid-cam-label {
+  background: #FADADD;
+  border-color: #9E475B;
 }
-.polaroid-clear-btn:hover { background: #FADADD; border-color: #9E475B; color: #3A2E2B; transform: translateY(-1px); }
 
 /* Soft warm camera flash inside #about only */
 .polaroid-flash {

@@ -35,7 +35,7 @@ const I18N = {
     bookHint: 'Ketuk untuk membuka',
     missionCloseHint: 'Klik di luar buku untuk menutup',
     camSnapHint: 'Klik untuk foto',
-    camClearBtn: 'Rapikan',
+    camClearBtn: 'Bereskan Foto',
     aboutTitle: 'Tentang Aku',
     aboutText: 'Hai! Aku <strong>Dia Harum Purbasari</strong> (bisa dipanggil <strong>Harum</strong>), mahasiswa Teknik Informatika di <strong>Universitas Budi Luhur</strong>. Aku masih aktif belajar, ngoding, dan mencoba banyak hal di dunia teknologi. Aku belum sampai di tahap ahli—portofolio ini berisi rangkuman perjalanan kuliahku, tempat aku berbagi hal-hal menarik yang pernah aku buat dan pelajari sejauh ini.',
     statRepos: 'Repo GitHub',
@@ -141,7 +141,7 @@ const I18N = {
     bookHint: 'Tap to open',
     missionCloseHint: 'Tap outside the card to close',
     camSnapHint: 'Tap to snap',
-    camClearBtn: 'Clear',
+    camClearBtn: 'Tidy Photos',
     aboutTitle: 'About Me',
     aboutText: "Hi! I'm <strong>Dia Harum Purbasari</strong> (you can call me <strong>Harum</strong>), an Informatics Engineering student at <strong>Universitas Budi Luhur</strong>. I'm actively learning, coding, and exploring many areas of technology. I'm not an expert yet—this portfolio captures my college journey and the exciting things I've built so far.",
     statRepos: 'GitHub Repos',
@@ -902,14 +902,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const aboutSec = document.getElementById('about');
   const tickerBand = aboutSec ? aboutSec.querySelector('.ticker-band') : null;
   const camBtn = document.getElementById('polaroid-cam-btn');
-  const clearBtn = document.getElementById('polaroid-clear-btn');
+  const camLabel = document.getElementById('polaroid-cam-label');
   const flashEl = document.getElementById('polaroid-flash');
   const boardEl = document.getElementById('polaroid-board');
 
   const POLAROID_SHOTS = [
     { src: 'assets/polaroid/photo-1.jpg', id: 'Ketemu bug...', en: 'Found a bug...' },
     { src: 'assets/polaroid/photo-2.jpg', id: 'Milk tea time!', en: 'Tea break!' },
-    { src: 'assets/polaroid/photo-3.jpg', id: 'Semangat terus!', en: "Let's go!" }
+    { src: 'assets/polaroid/photo-3.jpg', id: 'Semangat terus!', en: "Let's go!" },
+    { src: 'assets/polaroid/photo-4.jpg', id: 'Kaget juga!', en: 'Wait, what?!' }
   ];
   const PIN_IMGS = [
     'assets/polaroid/pin-pink.png',
@@ -917,10 +918,17 @@ document.addEventListener('DOMContentLoaded', () => {
     'assets/polaroid/pin-blue.png',
     'assets/polaroid/pin-sage.png'
   ];
-  const MAX_POLAROIDS = 6;
+  const MAX_POLAROIDS = POLAROID_SHOTS.length;
   let shotIdx = 0;
   let pinIdx = 0;
   let zCounter = 22;
+
+  function syncCamLabel() {
+    if (!camLabel) return;
+    const isFull = boardEl && boardEl.querySelectorAll('.polaroid-card').length >= MAX_POLAROIDS;
+    camLabel.textContent = isFull ? I18N[currentLang].camClearBtn : I18N[currentLang].camSnapHint;
+    if (camBtn) camBtn.classList.toggle('is-ready-clear', Boolean(isFull));
+  }
 
   function getBoardBounds(cardW, cardH) {
     const secRect = aboutSec.getBoundingClientRect();
@@ -935,7 +943,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!aboutSec || !camBtn || !boardEl) return;
     const existing = boardEl.querySelectorAll('.polaroid-card');
     if (existing.length >= MAX_POLAROIDS) {
-      showToast(currentLang === 'id' ? 'Papan penuh! Klik Rapikan dulu ya.' : 'Board is full! Tap Clear first.');
+      // Clear all 4 photos cleanly and reset back to snap mode!
+      boardEl.innerHTML = '';
+      shotIdx = 0;
+      pinIdx = 0;
+      syncCamLabel();
       return;
     }
 
@@ -969,17 +981,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // Position neatly right below the camera
     const secRect = aboutSec.getBoundingClientRect();
     const camRect = camBtn.getBoundingClientRect();
-    const cardW = card.offsetWidth || 146;
-    const cardH = card.offsetHeight || 190;
+    const cardW = card.offsetWidth || 136;
+    const cardH = card.offsetHeight || 180;
     const bounds = getBoardBounds(cardW, cardH);
 
-    const stagger = (existing.length % 3) * 16;
+    const stagger = (existing.length % 4) * 16;
     const startLeft = Math.min(bounds.maxLeft, Math.max(bounds.minLeft, (camRect.left - secRect.left) + (camRect.width - cardW) / 2 + stagger));
     const startTop = Math.min(bounds.maxTop, Math.max(bounds.minTop, (camRect.bottom - secRect.top) + 8 + Math.min(18, stagger)));
     card.style.left = `${startLeft}px`;
     card.style.top = `${startTop}px`;
 
-    if (clearBtn) clearBtn.hidden = false;
+    syncCamLabel();
 
     // Make draggable strictly inside green #about area + animated pushpin on drop!
     let dragging = false;
@@ -1034,10 +1046,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (camBtn) camBtn.addEventListener('click', spawnPolaroid);
-  if (clearBtn && boardEl) {
-    clearBtn.addEventListener('click', () => {
-      boardEl.innerHTML = '';
-      clearBtn.hidden = true;
-    });
-  }
+  document.querySelectorAll('[data-lang-set]').forEach((btn) => {
+    btn.addEventListener('click', syncCamLabel);
+  });
 });
