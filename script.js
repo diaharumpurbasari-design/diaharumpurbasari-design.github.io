@@ -973,9 +973,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const cardH = card.offsetHeight || 190;
     const bounds = getBoardBounds(cardW, cardH);
 
-    const stagger = (existing.length % 3) * 18;
+    const stagger = (existing.length % 3) * 16;
     const startLeft = Math.min(bounds.maxLeft, Math.max(bounds.minLeft, (camRect.left - secRect.left) + (camRect.width - cardW) / 2 + stagger));
-    const startTop = Math.min(bounds.maxTop, Math.max(bounds.minTop, (camRect.bottom - secRect.top) - 18 + Math.min(28, stagger)));
+    const startTop = Math.min(bounds.maxTop, Math.max(bounds.minTop, (camRect.bottom - secRect.top) - 34 + Math.min(22, stagger)));
     card.style.left = `${startLeft}px`;
     card.style.top = `${startTop}px`;
 
