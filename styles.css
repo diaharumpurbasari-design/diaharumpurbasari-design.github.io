@@ -1614,7 +1614,7 @@ button { cursor: pointer; }
 .meadow-divider {
   position: relative;
   width: 100%;
-  height: 224px;
+  height: 238px;
   margin-bottom: -36px;
   flex-shrink: 0;
   background: transparent;
@@ -1630,28 +1630,28 @@ button { cursor: pointer; }
   overflow: visible;
 }
 
-/* Soft sage wave band along the top edge behind the hanging yellow vines */
+/* Soft wavy sage arch clearly visible along the very top edge — transparent below so Butter Yellow grid shows! */
 .meadow-sage-wave {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 118px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='118' viewBox='0 0 240 118'%3E%3Cpath d='M0 0 H240 V92 Q180 116 120 92 T0 92 Z' fill='%23AAB898' fill-opacity='0.88'/%3E%3Cpath d='M0 92 Q60 68 120 92 T240 92' fill='none' stroke='%238FA37E' stroke-width='2'/%3E%3C/svg%3E");
+  height: 54px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='54' viewBox='0 0 240 54'%3E%3Cpath d='M0 0 H240 V24 Q180 0 120 24 T0 24 Z' fill='%23F1F5EC'/%3E%3Cpath d='M0 24 Q60 0 120 24 T240 24 V54 H0 Z' fill='%23B4C5A3'/%3E%3Cpath d='M0 24 Q60 0 120 24 T240 24' fill='none' stroke='%238FA37E' stroke-width='2.4'/%3E%3C/svg%3E");
   background-repeat: repeat-x;
   background-position: top center;
-  background-size: 240px 118px;
+  background-size: 240px 54px;
   z-index: 1;
   pointer-events: none;
 }
 
 .meadow-vines-img {
   position: absolute;
-  top: -2px;
+  top: 24px;
   left: -2%;
   width: 104%;
-  height: 224px;
-  background: url("assets/skills/yellow-vines.png?v=2") top center / auto 224px repeat-x;
+  height: 214px;
+  background: url("assets/skills/yellow-vines.png?v=2") top center / auto 214px repeat-x;
   transform-origin: top center;
   pointer-events: none;
   z-index: 2;
